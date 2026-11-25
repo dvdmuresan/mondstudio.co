@@ -48,6 +48,7 @@ Archive the local originals outside the site after verifying the upload.
 
 ```sh
 python3 scripts/check-site.py
+python3 scripts/check-seo.py
 python3 -m http.server 8001 --bind 127.0.0.1
 ```
 
@@ -56,6 +57,23 @@ image checks; it does not emulate production's HTTP byte-range video delivery.
 For video behavior, also check the production CDN and a physical mobile device.
 The validator checks local page/asset references, image source sets, CSS URLs,
 module imports and inline JSON data without making network requests.
+The SEO validator checks canonical URLs, Open Graph URLs, sitemap membership,
+legacy redirect destinations and the intentional unpublished-project exclusions.
+
+## URL consolidation
+
+Preferred page URLs use `https://www.mondstudio.co/<page>/`; the homepage uses `/`.
+Keep legacy root HTML files as instant meta-refresh redirects with matching
+canonical tags, JavaScript replacement and fallback links. Do not add `noindex`
+to these redirect files as a consolidation mechanism. The destination pages for
+`walk-with-me`, `olivo-bistro` and `macn` must retain `noindex` and stay outside
+the sitemap until explicitly approved for publication.
+
+GitHub Pages handles HTTPS, hostname and some directory-slash HTTP redirects.
+The current static hosting setup has no repository-level custom HTTP redirect
+rules. Legacy HTML and explicit `index.html` aliases still return HTTP 200;
+their client-side redirects must not be described as HTTP 301s. Where a legacy
+`<page>.html` exists, Pages also serves it at `/<page>` before directory routing.
 
 ## Publish
 
