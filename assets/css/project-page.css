@@ -3277,3 +3277,18 @@ html.lenis.lenis-stopped {
     bottom: 0;
   }
 }
+
+/* Project introductions share the existing page width and theme. */
+.case-summary {
+  max-width: 840px;
+  color: var(--color-fg);
+  font-size: clamp(18px, 1.5vw, 22px);
+  line-height: 1.5;
+}
+.case-summary p + p { margin-top: 16px; }
+@media (min-width: 721px) {
+  .case-summary {
+    margin-left: 150px;
+    max-width: min(840px, calc(100% - 300px));
+  }
+}

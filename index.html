@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>MOND:STUDIO — Branding &amp; Design Studio</title>
-  <meta name="description" content="MOND:STUDIO is a branding and graphic design studio and creative collective based in Cluj-Napoca, working across visual identity, art direction, motion and digital design." />
+  <title>MOND:STUDIO — Branding &amp; Visual Identity, Cluj-Napoca</title>
+  <meta name="description" content="MOND:STUDIO is a branding and design studio in Cluj-Napoca, Romania, working across visual identity, art direction, packaging and motion." />
   <meta name="robots" content="index, follow">
   <meta name="theme-color" content="#000000" />
   <link rel="canonical" href="https://www.mondstudio.co/" />
@@ -14,8 +14,8 @@
     }
   </script>
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="MOND:STUDIO" />
-  <meta property="og:description" content="MOND:STUDIO is a branding and graphic design studio and creative collective based in Cluj-Napoca, working across visual identity, art direction, motion and digital design." />
+  <meta property="og:title" content="MOND:STUDIO — Branding &amp; Visual Identity, Cluj-Napoca" />
+  <meta property="og:description" content="MOND:STUDIO is a branding and design studio in Cluj-Napoca, Romania, working across visual identity, art direction, packaging and motion." />
   <meta property="og:url" content="https://www.mondstudio.co/" />
   <meta property="og:image" content="https://cdn.sanity.io/images/sij01e0v/production/ddfacc9ed9d17f7773fd70ebc719f6fc38e656e8-1775x903.jpg?w=1775&amp;fit=max&amp;auto=format&amp;q=90&amp;fm=jpg" />
   <meta name="twitter:card" content="summary_large_image" />
@@ -26,10 +26,10 @@
         {
           "@type": "ProfessionalService",
           "@id": "https://www.mondstudio.co/#organization",
-          "name": "MOND STUDIO",
-          "alternateName": "MOND:STUDIO",
+          "name": "MOND:STUDIO",
+          "alternateName": "MOND Studio",
           "url": "https://www.mondstudio.co/",
-          "description": "MOND:STUDIO is a branding and graphic design studio and creative collective based in Cluj-Napoca, Romania, working across visual identity, art direction, brand strategy, packaging, motion design and digital design.",
+          "description": "MOND:STUDIO is a branding and design studio in Cluj-Napoca, Romania, working across visual identity, art direction, packaging and motion.",
           "founder": {
             "@type": "Person",
             "name": "David Muresan"
@@ -63,6 +63,7 @@
           "@id": "https://www.mondstudio.co/#website",
           "url": "https://www.mondstudio.co/",
           "name": "MOND:STUDIO",
+          "alternateName": "MOND Studio",
           "publisher": { "@id": "https://www.mondstudio.co/#organization" }
         }
       ]
@@ -4042,6 +4043,16 @@ body[data-theme="light"] .studio-textbox-note {
   <link rel="stylesheet" href="/assets/css/mobile-footer.css?v=20260921-mona-sans" />
   <link rel="stylesheet" href="/assets/css/home-services.css?v=20260929-scroll-rows" />
   <script>document.documentElement.classList.add("mond-mobile-footer-enabled");</script>
+  <style>
+    .hero-description { height: auto; }
+    .home-studio-intro {
+      margin: 24px 20px 0;
+      max-width: min(760px, calc(100% - 40px));
+      color: var(--color-fg);
+      font-size: clamp(18px, 1.5vw, 22px);
+      line-height: 1.5;
+    }
+  </style>
 </head>
 <body data-theme="dark">
   <header class="hero">
@@ -4145,8 +4156,9 @@ body[data-theme="light"] .studio-textbox-note {
 
   <main>
   <h1 class="hero-description">
-    We work with people who share our intention — to create meaningful identities and experiences that move people, define culture.
+    Branding and visual identity, designed with intention.
   </h1>
+  <p class="home-studio-intro">MOND:STUDIO is a branding and design studio based in Cluj-Napoca, Romania. We bring strategy, visual identity and art direction together to create meaningful identities and experiences.</p>
 
   <script>
     (() => {
@@ -4154,17 +4166,13 @@ body[data-theme="light"] .studio-textbox-note {
       if (!description) return;
 
       const preferredDesktopLines = [
-        'We work with people who share our intention —',
-        'to create meaningful identities and experiences',
-        'that move people, define culture.'
+        'Branding and visual identity,',
+        'designed with intention.'
       ];
       const preferredMobileLines = [
-        { text: 'We work with people', className: 'hero-description__line--mobile-statement-start' },
-        { text: 'who share our intention —' },
-        { text: 'to create meaningful' },
-        { text: 'identities and experiences' },
-        { text: 'that move people,' },
-        { text: 'define culture.' }
+        { text: 'Branding and' },
+        { text: 'visual identity,' },
+        { text: 'designed with intention.' }
       ];
       const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       let resizeFrame = 0;
