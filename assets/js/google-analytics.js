@@ -105,7 +105,8 @@ const initializeAnalytics = () => {
       : link.matches(".projects-sidebar__cta, .projects-sidebar__booking") && path === "/work/" ? "work_sidebar"
       : link.closest(".work-contact-links") && path === "/work/" ? "work_mobile"
       : link.closest(".inquiry-call-card") && path === "/start-a-project/" ? "inquiry_card"
-      : link.closest(".inquiry-contact-options") && path === "/start-a-project/" ? "inquiry_alternative" : null;
+      : link.closest(".inquiry-contact-options") && path === "/start-a-project/" ? "inquiry_alternative"
+      : link.closest(".service-contact") && path === "/visual-identity-art-direction/" ? "service_page" : null;
     if (!location) return;
     // A native click covers mouse, touch and Enter once. Observe at the anchor
     // before the mobile menu closes; never intercept or delay navigation.

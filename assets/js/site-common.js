@@ -140,7 +140,7 @@
       const connected = consentMode?.connectConsent();
       // P4 default and persisted update precede the opt-in-only GA4 loader.
       await import("/assets/js/consent-ui.js?v=20260921-shared-footer");
-      if (connected) return import("/assets/js/google-analytics.js?v=20261202-contact");
+      if (connected) return import("/assets/js/google-analytics.js?v=20261202-services");
     })
     .catch(() => {});
 
