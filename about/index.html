@@ -2830,7 +2830,10 @@
   <link rel="stylesheet" href="/assets/css/site-common.css?v=20260921-project-lines" />
   <link rel="stylesheet" href="/assets/css/mobile-footer.css?v=20260921-mona-sans" />
   <script>document.documentElement.classList.add("mond-mobile-footer-enabled");</script>
-  <style>.about-services-link { display: inline-flex; align-items: center; gap: 16px; min-height: 44px; margin-block: 20px; font-size: 16px; line-height: 1.5; text-decoration: underline; text-underline-offset: 4px; }</style>
+  <style>
+    .about-service-text-link { color: inherit; font: inherit; letter-spacing: inherit; text-decoration: underline; text-decoration-thickness: .035em; text-underline-offset: .15em; }
+    .about-service-text-link:focus-visible { outline: 2px solid currentColor; outline-offset: 6px; }
+  </style>
 </head>
 <body>
   <header class="page-header">
@@ -3132,8 +3135,7 @@
         <div class="about-copy">
           <h1 class="about-copy__line">A branding and design studio built around intention.</h1>
           <p class="about-copy__line">MOND:STUDIO is a multidisciplinary branding and graphic design studio based in Cluj-Napoca, Romania. Founded by David Muresan, the studio brings together collaborators across Cluj-Napoca and Budapest.</p>
-          <p class="about-copy__line">We work across brand strategy, visual identity, art direction, packaging, motion and digital design, partnering with brands, institutions and individuals in cultural and commercial sectors.</p>
-          <a class="about-services-link" href="/visual-identity-art-direction/">Explore visual identity &amp; art direction <span aria-hidden="true">↗</span></a>
+          <p class="about-copy__line">We work across brand strategy, <a class="about-service-text-link" href="/visual-identity-art-direction/">visual identity and art direction</a>, packaging, motion and digital design, partnering with brands, institutions and individuals in cultural and commercial sectors.</p>
           <p class="about-copy__line">We believe design should do more than look good. It should communicate clearly, solve problems intelligently, and create meaningful outcomes that last over time.</p>
           <p class="about-copy__line">Our approach is rooted in research, structure, and collaboration. By understanding context before aesthetics, we create identities and experiences that feel coherent, purposeful, and culturally relevant.</p>
         </div>

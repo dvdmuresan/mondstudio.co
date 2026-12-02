@@ -4053,7 +4053,12 @@ body[data-theme="light"] .studio-textbox-note {
       line-height: 1.5;
     }
   </style>
-  <style>.home-services__explore { display: inline-flex; align-items: center; gap: 16px; max-width: calc(100% - 40px); min-height: 44px; margin: 24px 20px; font-size: 16px; line-height: 1.5; text-decoration: underline; text-underline-offset: 4px; }</style>
+  <style>
+    .service-text-link { color: inherit; font: inherit; letter-spacing: inherit; text-decoration: underline; text-decoration-thickness: .035em; text-underline-offset: .15em; }
+    .pl-4-caption .service-text-link { display: block; }
+    .pl-4-caption .service-text-link span { text-decoration: underline; text-decoration-thickness: .035em; text-underline-offset: .15em; }
+    .service-text-link:focus-visible { outline: 2px solid currentColor; outline-offset: 6px; }
+  </style>
 </head>
 <body data-theme="dark">
   <header class="hero">
@@ -4282,7 +4287,7 @@ body[data-theme="light"] .studio-textbox-note {
   </div>
 
   <div class="pl-4-caption-wrapper">
-    <h2 class="pl-4-caption"><span>Design</span><span>with intention.</span></h2>
+    <h2 class="pl-4-caption"><a class="service-text-link" href="/visual-identity-art-direction/"><span>Design</span> <span>with intention.</span></a></h2>
     <div class="pl-4-services" id="pl-4-services">
       <span class="pl-4-service" tabindex="0" data-preview-image="https://cdn.sanity.io/images/sij01e0v/production/ddfacc9ed9d17f7773fd70ebc719f6fc38e656e8-1775x903.jpg?w=1775&fit=max&auto=format&q=90">Creative Direction</span>
       <span class="pl-4-service" tabindex="0" data-preview-image="https://cdn.sanity.io/images/sij01e0v/production/31e6aedab56951ee07a4d7a05b119d7a6b27bd61-4160x5547.jpg?w=1920&fit=max&auto=format&q=90">Strategy</span>
@@ -4298,7 +4303,7 @@ body[data-theme="light"] .studio-textbox-note {
   </div>
 
   <section class="home-services reveal" aria-labelledby="home-services-title">
-    <h2 id="home-services-title">Design with intention.</h2>
+    <h2 id="home-services-title"><a class="service-text-link" href="/visual-identity-art-direction/">Design with intention.</a></h2>
     <div class="home-services__list">
       <details class="home-service" name="home-services">
         <summary><span>Creative Direction</span><span class="home-service__indicator" aria-hidden="true"></span></summary>
@@ -4367,7 +4372,6 @@ body[data-theme="light"] .studio-textbox-note {
       </details>
     </div>
   </section>
-  <a class="home-services__explore" href="/visual-identity-art-direction/">Explore visual identity &amp; art direction <span aria-hidden="true">↗</span></a>
 
   <script>
     (() => {
