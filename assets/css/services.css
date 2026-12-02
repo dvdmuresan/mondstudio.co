@@ -70,3 +70,13 @@
  .expertise-contact { padding-top:32px; }
 }
 @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } }
+
+.expertise-clusters { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:56px 40px; margin:72px 0 120px; }
+.expertise-cluster { min-width:0; }
+.expertise-cluster h2,.expertise-cluster li { font-size:clamp(17px,1.35vw,23px); font-weight:500; line-height:1.35; letter-spacing:-.02em; }
+.expertise-cluster h2 { margin:0 0 4px; }
+.expertise-cluster h2 a { display:inline-block; padding-block:8px; text-decoration:underline; text-decoration-color:transparent; }
+.expertise-cluster h2 a:hover { text-decoration-color:currentColor; }
+.expertise-cluster ul { list-style:none; margin:0; padding:0; color:#aaa; }
+@media (max-width:1000px) { .expertise-clusters { grid-template-columns:repeat(2,minmax(0,1fr)); gap:40px 32px; } }
+@media (max-width:600px) { .expertise-clusters { grid-template-columns:1fr; gap:32px; margin:48px 0 64px; } }
