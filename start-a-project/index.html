@@ -4,8 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="robots" content="index, follow">
-  <title>Start a project — MOND : STUDIO</title>
-  <meta name="description" content="Tell MOND what you’re building, changing or trying to figure out. Start a conversation about strategy, design and your next project.">
+  <title>Start a Project — MOND:STUDIO</title>
+  <meta property="og:description" content="Discuss your next visual identity, art direction or design project with MOND:STUDIO. Send a project inquiry or book a conversation." />
+  <meta property="og:title" content="Start a Project — MOND:STUDIO" />
+  <meta name="description" content="Discuss your next visual identity, art direction or design project with MOND:STUDIO. Send a project inquiry or book a conversation." />
   <link rel="canonical" href="https://www.mondstudio.co/start-a-project/">
   <meta property="og:url" content="https://www.mondstudio.co/start-a-project/">
   <script>
@@ -16,10 +18,10 @@
   <link rel="icon" type="image/png" href="/assets/icons/favicon.png">
   <link rel="stylesheet" href="./shell.css?v=20260921-inquiry-desktop-panel">
   <link rel="stylesheet" href="/assets/css/site-common.css?v=20260921-project-lines">
-  <link rel="stylesheet" href="./inquiry.css?v=20260922-send-label">
+  <link rel="stylesheet" href="./inquiry.css?v=20261202-contact">
   <script defer src="./shell.js?v=20260921-inquiry-desktop-panel"></script>
-  <script defer src="/assets/js/site-common.js?v=20260921-project-lines"></script>
-  <script type="module" src="./inquiry.js?v=20260921-formspree"></script>
+  <script defer src="/assets/js/site-common.js?v=20261202-contact"></script>
+  <script type="module" src="./inquiry.js?v=20261202-contact"></script>
 </head>
 <body data-theme="dark">
   <a class="skip-link" href="#inquiry-main">Skip to inquiry</a>
@@ -42,15 +44,17 @@
       <div class="inquiry-body">
         <noscript><p class="form-notice">JavaScript is needed to send this form.</p></noscript>
         <form id="project-inquiry" method="post" novalidate>
+          <p class="inquiry-intro">Tell us what you’re building, changing or imagining. Share a few details to start the conversation.</p>
           <p class="form-status" id="form-status" role="alert" hidden></p>
           <section class="form-section identity-section" aria-label="About you"><div class="field-pair"><div class="field"><label for="name">Hello, my name is.</label><input type="text" name="name" id="name" maxlength="120" autocomplete="name" required placeholder="Your name" aria-describedby="name-error"><p class="field-error" id="name-error" hidden></p></div><div class="field"><label for="company">and I work at</label><input type="text" name="company" id="company" maxlength="120" autocomplete="organization" required placeholder="Company / organisation" aria-describedby="company-error"><p class="field-error" id="company-error" hidden></p></div></div></section>
           <fieldset class="form-section services-fieldset" aria-describedby="services-error">
             <legend>We’re looking for help with</legend>
 
             <div class="service-options">
+              <label class="service-option"><input type="checkbox" name="services" value="Visual Identity" aria-describedby="services-error"><span><span class="service-check" aria-hidden="true">+</span>Visual Identity</span></label>
+              <label class="service-option"><input type="checkbox" name="services" value="Art Direction" aria-describedby="services-error"><span><span class="service-check" aria-hidden="true">+</span>Art Direction</span></label>
               <label class="service-option"><input type="checkbox" name="services" value="Strategy" aria-describedby="services-error"><span><span class="service-check" aria-hidden="true">+</span>Strategy</span></label>
               <label class="service-option"><input type="checkbox" name="services" value="Creative Direction" aria-describedby="services-error"><span><span class="service-check" aria-hidden="true">+</span>Creative Direction</span></label>
-              <label class="service-option"><input type="checkbox" name="services" value="Visual Identity" aria-describedby="services-error"><span><span class="service-check" aria-hidden="true">+</span>Visual Identity</span></label>
               <label class="service-option"><input type="checkbox" name="services" value="Graphic Design" aria-describedby="services-error"><span><span class="service-check" aria-hidden="true">+</span>Graphic Design</span></label>
               <label class="service-option"><input type="checkbox" name="services" value="Motion Design" aria-describedby="services-error"><span><span class="service-check" aria-hidden="true">+</span>Motion Design</span></label>
               <label class="service-option"><input type="checkbox" name="services" value="Digital Design" aria-describedby="services-error"><span><span class="service-check" aria-hidden="true">+</span>Digital Design</span></label>
@@ -69,8 +73,8 @@
               <p class="field-error" id="budget-error" hidden></p>
             </div>
           </section>
-          <section class="form-section" aria-label="Contact details"><div class="field-pair"><div class="field"><label for="email">You can reach me at</label><input type="email" name="email" id="email" maxlength="254" autocomplete="email" required inputmode="email" placeholder="Email address" aria-describedby="email-error"><p class="field-error" id="email-error" hidden></p></div><div class="field"><label for="phone">and by phone</label><div class="phone-fields">
-                <select id="phoneRegion" name="phoneRegion" aria-label="Phone country or region" autocomplete="section-phone country" required aria-describedby="phoneRegion-error">
+          <section class="form-section" aria-label="Contact details"><div class="field-pair"><div class="field"><label for="email">You can reach me at</label><input type="email" name="email" id="email" maxlength="254" autocomplete="email" required inputmode="email" placeholder="Email address" aria-describedby="email-error"><p class="field-error" id="email-error" hidden></p></div><div class="field"><label for="phone">Phone number — optional</label><div class="phone-fields">
+                <select id="phoneRegion" name="phoneRegion" aria-label="Phone country or region" autocomplete="section-phone country" aria-describedby="phoneRegion-error">
                   <option value="AF" data-calling-code="+93" aria-label="Afghanistan (+93)">AF (+93)</option>
                   <option value="AX" data-calling-code="+358" aria-label="Åland Islands (+358)">AX (+358)</option>
                   <option value="AL" data-calling-code="+355" aria-label="Albania (+355)">AL (+355)</option>
@@ -317,14 +321,25 @@
                   <option value="ZM" data-calling-code="+260" aria-label="Zambia (+260)">ZM (+260)</option>
                   <option value="ZW" data-calling-code="+263" aria-label="Zimbabwe (+263)">ZW (+263)</option>
                 </select>
-                <input type="tel" name="phone" id="phone" maxlength="50" autocomplete="section-phone tel-national" required inputmode="tel" placeholder="Phone number" aria-describedby="phone-error">
+                <input type="tel" name="phone" id="phone" maxlength="50" autocomplete="section-phone tel-national" inputmode="tel" placeholder="Phone number" aria-describedby="phone-error">
               </div><p class="field-error" id="phoneRegion-error" hidden></p><p class="field-error" id="phone-error" hidden></p></div></div></section>
+          <section class="form-section" aria-label="Project details">
+            <div class="field"><label for="projectDescription">Tell us about your project <span class="field-optional">(optional)</span></label>
+              <p class="field-help" id="projectDescription-help">What are you working on, what do you need, and when would you like to begin?</p>
+              <textarea name="projectDescription" id="projectDescription" rows="4" maxlength="2000" aria-describedby="projectDescription-help projectDescription-error"></textarea>
+              <p class="field-error" id="projectDescription-error" hidden></p>
+            </div>
+          </section>
           <div class="inquiry-honeypot" aria-hidden="true" inert><label for="company-fax">Leave this field empty</label><input type="text" id="company-fax" name="company_fax" tabindex="-1" autocomplete="off"></div>
           <div class="inquiry-actions">
             <p class="inquiry-privacy">We’ll use the information you share to respond to your inquiry. Read our <a href="/privacy/">Privacy Policy</a>.</p>
             <button class="inquiry-send" type="submit" disabled>SEND INQUIRY</button>
           </div>
         </form>
+        <div class="inquiry-contact-options">
+          <p>Prefer a conversation? <a href="https://cal.eu/mondstudio">Book a call.</a></p>
+          <p>Or email <a href="mailto:hello@mondstudio.co">hello@mondstudio.co</a>.</p>
+        </div>
       </div>
     </div>
   </main>

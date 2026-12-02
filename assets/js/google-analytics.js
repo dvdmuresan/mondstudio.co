@@ -73,6 +73,7 @@ const initializeAnalytics = () => {
     project_navigation: ["direction", "project_name", "current_project"],
     email_click: ["location"],
     cal_booking_start: ["location"],
+    generate_lead: ["form_name"],
   };
   const track = (name, parameters) => {
     if (!permitted() || !Object.hasOwn(allowedParameters, name)) return;
@@ -85,6 +86,11 @@ const initializeAnalytics = () => {
     if (configured) window.gtag("event", name, clean);
     else if (pending.length < 20) pending.push([name, clean]);
   };
+  const inquiry = document.querySelector('#project-inquiry');
+  if (window.location.pathname === '/start-a-project/' && inquiry) {
+    // The form emits this only after a positive transport acknowledgement. No field values leave here.
+    inquiry.addEventListener('mond:inquiryaccepted', () => track('generate_lead', { form_name: 'project_inquiry' }));
+  }
   const editorialText = (value) => value?.replace(/\s+/g, " ").trim().slice(0, 100) || "";
 
   // Booking intent only: leaving MOND for Cal is not a completed booking.
@@ -96,7 +102,10 @@ const initializeAnalytics = () => {
     const location = link.closest(".hero__nav, .privacy-nav") ? "header"
       : link.matches(".hero__cta") && path === "/" ? "home"
       : link.matches(".hero__cta") && path === "/about/" ? "about"
-      : link.matches(".projects-sidebar__cta") && path === "/work/" ? "work_sidebar" : null;
+      : link.matches(".projects-sidebar__cta, .projects-sidebar__booking") && path === "/work/" ? "work_sidebar"
+      : link.closest(".work-contact-links") && path === "/work/" ? "work_mobile"
+      : link.closest(".inquiry-call-card") && path === "/start-a-project/" ? "inquiry_card"
+      : link.closest(".inquiry-contact-options") && path === "/start-a-project/" ? "inquiry_alternative" : null;
     if (!location) return;
     // A native click covers mouse, touch and Enter once. Observe at the anchor
     // before the mobile menu closes; never intercept or delay navigation.

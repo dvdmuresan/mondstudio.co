@@ -138,3 +138,15 @@ button, input, select, textarea { font: inherit; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* Contact copy follows the existing form column on every screen. */
+.inquiry-intro { margin: 0 0 32px; color: #ccc; font-size: 16px; line-height: 1.5; }
+.field textarea { display: block; width: 100%; min-height: 140px; margin-top: 12px; padding: 12px; border: 1px solid #666; border-radius: 4px; background: transparent; color: #fff; font-size: 16px; line-height: 1.5; resize: vertical; scroll-margin-block: 90px; }
+.field-help { margin: 10px 0 0; color: #aaa; font-size: 14px; line-height: 1.5; }
+.field-optional { font-size: .75em; color: #aaa; }
+.inquiry-contact-options { margin-top: 24px; color: #ccc; font-size: 14px; line-height: 1.7; overflow-wrap: anywhere; }
+.inquiry-contact-options p { margin: 0; }
+.inquiry-contact-options a { display: inline-block; padding-block: 8px; color: #fff; text-decoration: underline; text-underline-offset: 4px; }
+@media (min-width: 721px) {
+  .inquiry-contact-options { position: relative; left: -100px; width: max(420px, calc(100% * 2 / 3)); max-width: 100%; margin-inline: auto; }
+}

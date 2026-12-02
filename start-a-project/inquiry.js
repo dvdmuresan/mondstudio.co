@@ -1,4 +1,4 @@
-import {submitProjectInquiry} from './submission.js?v=20260921-formspree';
+import {submitProjectInquiry} from './submission.js?v=20261202-contact';
 
 const form = document.querySelector('#project-inquiry');
 const send = form.querySelector('.inquiry-send');
@@ -9,7 +9,7 @@ const serviceChoices = [...form.querySelectorAll('[name="services"]')];
 const allowedServices = new Set(serviceChoices.map(input => input.value));
 const allowedBudgets = new Map([...form.budget.options].filter(option => option.value).map(option => [option.value, option.textContent.trim()]));
 const phoneRegions = new Map([...form.phoneRegion.options].map(option => [option.value, option.dataset.callingCode]));
-const fieldOrder = ['name', 'company', 'services', 'budget', 'email', 'phoneRegion', 'phone'];
+const fieldOrder = ['name', 'company', 'services', 'budget', 'email', 'phoneRegion', 'phone', 'projectDescription'];
 let attempted = false;
 let submitting = false;
 let sent = false;
@@ -39,9 +39,8 @@ function validate(data) {
   if (!allowedBudgets.has(data.budget)) errors.budget = 'Please choose an approximate budget.';
   if (!data.email) errors.email = 'Please enter your email address.';
   else if (form.email.validity.typeMismatch) errors.email = 'Please enter a valid email address, such as name@company.com.';
-  if (!phoneRegions.has(data.phoneRegion)) errors.phoneRegion = 'Please choose your phone country or region.';
-  if (!data.phone) errors.phone = 'Please enter your phone number.';
-  for (const [key, limit] of Object.entries({name: 120, company: 120, email: 254, phone: 50})) {
+  if (data.phone && !phoneRegions.has(data.phoneRegion)) errors.phoneRegion = 'Please choose your phone country or region.';
+  for (const [key, limit] of Object.entries({name: 120, company: 120, email: 254, phone: 50, projectDescription: 2000})) {
     if (data[key].length > limit) errors[key] = `Please keep this field within ${limit} characters.`;
   }
   return errors;
@@ -100,6 +99,7 @@ form.addEventListener('submit', async event => {
     const result = await submitProjectInquiry(data);
     if (result?.status === 'accepted') {
       sent = true;
+      form.dispatchEvent(new Event('mond:inquiryaccepted'));
       status.hidden = true;
       send.textContent = 'INQUIRY SENT';
       send.setAttribute('aria-disabled', 'true');

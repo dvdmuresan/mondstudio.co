@@ -4,8 +4,8 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <base href="/">
-  <title>Selected Work — MOND:STUDIO</title>
-  <meta name="description" content="Selected branding, visual identity, motion, digital and campaign work from MOND:STUDIO and its creative collective." />
+  <title>Branding, Visual Identity &amp; Art Direction — MOND:STUDIO</title>
+  <meta name="description" content="Explore selected MOND:STUDIO projects across visual identity, art direction, motion, packaging and product design." />
   <meta name="robots" content="index, follow">
   <meta name="theme-color" content="#000000" />
   <link rel="canonical" href="https://www.mondstudio.co/work/" />
@@ -15,8 +15,8 @@
     }
   </script>
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="Selected Work — MOND:STUDIO" />
-  <meta property="og:description" content="Selected branding, visual identity, motion, digital and campaign work from MOND:STUDIO and its creative collective." />
+  <meta property="og:title" content="Branding, Visual Identity &amp; Art Direction — MOND:STUDIO" />
+  <meta property="og:description" content="Explore selected MOND:STUDIO projects across visual identity, art direction, motion, packaging and product design." />
   <meta property="og:url" content="https://www.mondstudio.co/work/" />
   <meta property="og:image" content="https://cdn.sanity.io/images/sij01e0v/production/ddfacc9ed9d17f7773fd70ebc719f6fc38e656e8-1775x903.jpg?w=1775&amp;fit=max&amp;auto=format&amp;q=90&amp;fm=jpg" />
   <meta name="twitter:card" content="summary_large_image" />
@@ -3301,6 +3301,17 @@ body[data-theme="light"] .footer-social-minimal a:focus {
   </style>
   <link rel="stylesheet" href="/assets/css/site-common.css?v=20260921-project-lines" />
   <script>document.documentElement.classList.add("mond-mobile-footer-enabled");</script>
+  <style>
+    .work-intro { max-width: 640px; margin: 0 0 28px; color: var(--color-fg); font: 400 18px/1.5 "Mona Sans", sans-serif; }
+    .work-intro p { margin: 0; }
+    .projects-sidebar__booking { display: inline-flex; align-items: center; min-height: 44px; margin-top: 8px; align-self: flex-start; text-decoration: underline; text-underline-offset: 4px; }
+    .work-contact-links { display: none; }
+    @media (max-width: 720px) {
+      .work-intro { margin-bottom: 24px; font-size: 16px; }
+      .work-contact-links { display: flex; flex-wrap: wrap; gap: 12px 24px; margin-top: 12px; }
+      .work-contact-links a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: underline; text-underline-offset: 4px; }
+    }
+  </style>
 </head>
 <body class="view-image" data-hide-footer-legal>
   <script>
@@ -3391,9 +3402,10 @@ body[data-theme="light"] .footer-social-minimal a:focus {
         <div class="projects-filter" data-desktop-filter-host aria-label="Project filters">
           <h1 class="projects-filter__title projects-sidebar-reveal" id="projects-filter-title" style="--sidebar-reveal-delay: 80ms;">WORKS</h1>
         </div>
-        <a class="projects-sidebar__cta" href="https://cal.eu/mondstudio">
-          <span class="projects-sidebar__cta-label">LET'S TALK</span>
+        <a class="projects-sidebar__cta" href="/start-a-project/">
+          <span class="projects-sidebar__cta-label">Start a project</span>
         </a>
+        <a class="projects-sidebar__booking" href="https://cal.eu/mondstudio">Book a call</a>
       </aside>
       <section class="projects-mobile-filter" aria-label="Project filters">
         <button class="projects-mobile-filter__toggle" id="projects-mobile-filter-toggle" type="button" aria-expanded="false" aria-controls="projects-mobile-filter-panel">
@@ -3420,6 +3432,10 @@ body[data-theme="light"] .footer-social-minimal a:focus {
         </div>
       </section>
       <div class="projects-left">
+        <div class="work-intro">
+          <p>Selected work across visual identity, art direction, motion, packaging and product design.</p>
+          <div class="work-contact-links"><a href="/start-a-project/">Start a project</a><a href="https://cal.eu/mondstudio">Book a call</a></div>
+        </div>
         <h1 class="projects-fallback-title" data-projects-fallback-heading>WORKS</h1>
         <p class="projects-filter-empty" data-filter-empty hidden>
           No projects match these filters.
@@ -4051,7 +4067,7 @@ body[data-theme="light"] .footer-social-minimal a:focus {
   </script>
 
   <script defer src="/assets/js/media-playback.js?v=20260922-preview-loader"></script>
-  <script defer src="/assets/js/site-common.js?v=20260921-project-lines"></script>
+  <script defer src="/assets/js/site-common.js?v=20261202-contact"></script>
   <script type="module" src="/assets/js/smooth-scroll.js?v=20260921-loading-fix"></script>
 </body>
 </html>

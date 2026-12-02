@@ -7,7 +7,8 @@ const fieldMessages = {
   phone: 'Please check your phone number.',
   phone_region: 'Please choose your phone country or region.',
   services: 'Please choose at least one service.',
-  budget: 'Please choose an approximate budget.'
+  budget: 'Please choose an approximate budget.',
+  project_description: 'Please check your project description.'
 };
 
 // Transport boundary: explicit fields only; no recipient overrides or user-built headers.
@@ -16,8 +17,9 @@ export async function submitProjectInquiry(data) {
   if (navigator.onLine === false) return {status: 'unavailable', reason: 'offline'};
   const body = new FormData();
   for (const key of ['name', 'company', 'email', 'phone']) body.set(key, data[key]);
-  body.set('phone_region', data.phoneRegion);
-  body.set('phone_calling_code', data.phoneCallingCode);
+  body.set('phone_region', data.phone ? data.phoneRegion : '');
+  body.set('phone_calling_code', data.phone ? data.phoneCallingCode : '');
+  body.set('project_description', data.projectDescription);
   body.set('services', [...new Set(data.services)].join(', '));
   body.set('budget', data.budgetLabel);
   body.set('subject', 'New project inquiry — MOND');
@@ -39,7 +41,7 @@ export async function submitProjectInquiry(data) {
       const errors = {};
       for (const error of result.errors) {
         if (Object.hasOwn(fieldMessages, error?.field)) {
-          errors[error.field === 'phone_region' ? 'phoneRegion' : error.field] = fieldMessages[error.field];
+          errors[error.field === 'phone_region' ? 'phoneRegion' : error.field === 'project_description' ? 'projectDescription' : error.field] = fieldMessages[error.field];
         }
       }
       if (Object.keys(errors).length) return {status: 'invalid', errors};
