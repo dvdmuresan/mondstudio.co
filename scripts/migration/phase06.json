@@ -1,0 +1,5 @@
+{
+  "_about": "Owner-approved final closure settings. To restore a footer link, set its verified URL and rebuild; null keeps it hidden.",
+  "video_controls": "none: owner removed Pause / Play buttons on 3 December 2026; videos autoplay in loops",
+  "footer_links": { "Behance": null, "Blog": null }
+}

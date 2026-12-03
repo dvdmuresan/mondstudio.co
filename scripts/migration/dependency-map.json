@@ -1,0 +1,596 @@
+{
+  "1x/Asset 8-8.png": {
+    "strategy": "reuse-production-identical",
+    "destination": "/assets/icons/favicon.png",
+    "bytes": 242,
+    "sha1": "f1150d332a71455e41b8187165e26c555cc86083"
+  },
+  "Mate.jpg": {
+    "strategy": "reuse-production-identical",
+    "destination": "/assets/images/team/mate-horesnyi.jpg",
+    "bytes": 107098,
+    "sha1": "45fa253bf4c8ba4cba12065cefdf02a6167c471b"
+  },
+  "Mona_Sans/MonaSans-VariableFont_wdth,wght.ttf": {
+    "strategy": "reuse-production-identical",
+    "destination": "/assets/fonts/mona-sans-variable.ttf",
+    "bytes": 348692,
+    "sha1": "810083a26899892050e76ac2714c4f67f762659a"
+  },
+  "Sergiu.webp": {
+    "strategy": "reuse-production-identical",
+    "destination": "/assets/images/team/sergiu-mara.webp",
+    "bytes": 14558,
+    "sha1": "6c6d556862c82f9090f9c9082e419e46a58ac680"
+  },
+  "about image.jpg": {
+    "strategy": "reuse-production-identical",
+    "destination": "/assets/images/studio/workspace.jpg",
+    "bytes": 994132,
+    "sha1": "58bae5c0c1382891bad3af0153fca6cceb8b669b"
+  },
+  "assets/fonts/atkinson-hyperlegible-mono.woff2": {
+    "strategy": "reuse-production-identical",
+    "destination": "/assets/fonts/atkinson-hyperlegible-mono.woff2",
+    "bytes": 10056,
+    "sha1": "7baf46dd4057302f9ed79004e709ee40a66894d6"
+  },
+  "media/images/re-mind/re-mind-calendar-interaction-poster.webp": {
+    "strategy": "copy",
+    "destination": "/assets/site/media/media/images/re-mind/re-mind-calendar-interaction-poster.webp",
+    "bytes": 61978,
+    "sha1": "83affa14d939732e45aa383baa5e4f016da03bfb"
+  },
+  "media/images/re-mind/re-mind-card-box-interaction-mobile.webp": {
+    "strategy": "copy",
+    "destination": "/assets/site/media/media/images/re-mind/re-mind-card-box-interaction-mobile.webp",
+    "bytes": 68148,
+    "sha1": "150a1613e506e469688e60df17f84cb350d75136"
+  },
+  "media/images/re-mind/re-mind-card-box-interaction.webp": {
+    "strategy": "copy",
+    "destination": "/assets/site/media/media/images/re-mind/re-mind-card-box-interaction.webp",
+    "bytes": 207280,
+    "sha1": "646cf954ec7a1118cdad820ef1e9e9d11e73da4b"
+  },
+  "media/images/re-mind/re-mind-cardboard-calendar-front-mobile.webp": {
+    "strategy": "copy",
+    "destination": "/assets/site/media/media/images/re-mind/re-mind-cardboard-calendar-front-mobile.webp",
+    "bytes": 46200,
+    "sha1": "526f0cd2106f0586bff0650a579d0a6f03408dcc"
+  },
+  "media/images/re-mind/re-mind-cardboard-calendar-front.webp": {
+    "strategy": "copy",
+    "destination": "/assets/site/media/media/images/re-mind/re-mind-cardboard-calendar-front.webp",
+    "bytes": 472162,
+    "sha1": "64e1c997ba3076f1893e9c0a63ec6c3904b46f10"
+  },
+  "media/images/re-mind/re-mind-digital-interaction-poster.webp": {
+    "strategy": "copy",
+    "destination": "/assets/site/media/media/images/re-mind/re-mind-digital-interaction-poster.webp",
+    "bytes": 198934,
+    "sha1": "3b12aaf6fe9aa2c3b60072f687efd803d009b845"
+  },
+  "media/images/re-mind/re-mind-modular-card-boxes-and-lids-mobile.webp": {
+    "strategy": "copy",
+    "destination": "/assets/site/media/media/images/re-mind/re-mind-modular-card-boxes-and-lids-mobile.webp",
+    "bytes": 48032,
+    "sha1": "e27ab5e4aa08cff21aa19fdd17843dcc97c9c04b"
+  },
+  "media/images/re-mind/re-mind-modular-card-boxes-and-lids.webp": {
+    "strategy": "copy",
+    "destination": "/assets/site/media/media/images/re-mind/re-mind-modular-card-boxes-and-lids.webp",
+    "bytes": 261646,
+    "sha1": "777b5d7ee9772ae14bb1ba1db14082aa29e60580"
+  },
+  "media/images/re-mind/re-mind-packaging-assembly-poster.webp": {
+    "strategy": "copy",
+    "destination": "/assets/site/media/media/images/re-mind/re-mind-packaging-assembly-poster.webp",
+    "bytes": 160896,
+    "sha1": "25a9c2e05eb161d74df1b9c0c0f26b02af2797eb"
+  },
+  "media/images/re-mind/re-mind-packaging-layers-poster.webp": {
+    "strategy": "copy",
+    "destination": "/assets/site/media/media/images/re-mind/re-mind-packaging-layers-poster.webp",
+    "bytes": 484160,
+    "sha1": "d00c88fe120654a8fb0ca9c32ba45b2a2f85c1ba"
+  },
+  "media/images/re-mind/re-mind-reflection-toolkit-overview-mobile.webp": {
+    "strategy": "copy",
+    "destination": "/assets/site/media/media/images/re-mind/re-mind-reflection-toolkit-overview-mobile.webp",
+    "bytes": 222254,
+    "sha1": "a237ae0111e3f741cad5de4574bfa4ce31c5202d"
+  },
+  "media/images/re-mind/re-mind-reflection-toolkit-overview.webp": {
+    "strategy": "copy",
+    "destination": "/assets/site/media/media/images/re-mind/re-mind-reflection-toolkit-overview.webp",
+    "bytes": 898588,
+    "sha1": "64b60129cd0240d4c3318f539b0ea9e2b2a6c09a"
+  },
+  "media/images/re-mind/re-mind-visual-journalling-cards-mobile.webp": {
+    "strategy": "copy",
+    "destination": "/assets/site/media/media/images/re-mind/re-mind-visual-journalling-cards-mobile.webp",
+    "bytes": 158838,
+    "sha1": "820782db460f510b88a53c496556c8471914a28f"
+  },
+  "media/images/re-mind/re-mind-visual-journalling-cards.webp": {
+    "strategy": "copy",
+    "destination": "/assets/site/media/media/images/re-mind/re-mind-visual-journalling-cards.webp",
+    "bytes": 1015862,
+    "sha1": "e3cc1c65d01826727080eb7dfa6a76ab9e36807b"
+  },
+  "media/images/walk-with-me/walk-with-me-chair-keychain-detail.webp": {
+    "strategy": "copy",
+    "destination": "/assets/site/media/media/images/walk-with-me/walk-with-me-chair-keychain-detail.webp",
+    "bytes": 190716,
+    "sha1": "13fc2bf583e376862526270b7198b80e2bb9d190"
+  },
+  "media/images/walk-with-me/walk-with-me-packaging-video-poster.webp": {
+    "strategy": "copy",
+    "destination": "/assets/site/media/media/images/walk-with-me/walk-with-me-packaging-video-poster.webp",
+    "bytes": 59616,
+    "sha1": "b4119464798d42ef297895be1739f90f66313675"
+  },
+  "media/images/walk-with-me/walk-with-me-record-animation-poster.webp": {
+    "strategy": "copy",
+    "destination": "/assets/site/media/media/images/walk-with-me/walk-with-me-record-animation-poster.webp",
+    "bytes": 180254,
+    "sha1": "e2bba13b92fb73d770e4e50e6dd4408590d0cd8d"
+  },
+  "media/images/walk-with-me/walk-with-me-turntable-portrait.webp": {
+    "strategy": "copy",
+    "destination": "/assets/site/media/media/images/walk-with-me/walk-with-me-turntable-portrait.webp",
+    "bytes": 375452,
+    "sha1": "2c4d89e762349c01d157734def68a91af9849304"
+  },
+  "media/intermezzo/intermezzo-festival-motion-identity-web.mp4": {
+    "strategy": "reuse-production-identical",
+    "destination": "/media/videos/intermezzo/intermezzo-festival-motion-identity.mp4",
+    "bytes": 8702887,
+    "sha1": "13c70e26b81df600c598744ca0a15a19dd871300"
+  },
+  "media/videos/friss-kakas/friss-kakas-animation-film-days-spot.mp4": {
+    "strategy": "reuse-production-identical",
+    "destination": "/media/videos/friss-kakas/friss-kakas-animation-film-days-spot.mp4",
+    "bytes": 12874020,
+    "sha1": "f80a652d79c4fd0e685220806f78015d19eb15f9"
+  },
+  "media/videos/home/mond-studio-branding-design-showreel-hero.mp4": {
+    "strategy": "copy",
+    "destination": "/assets/site/media/media/videos/home/mond-studio-branding-design-showreel-hero.mp4",
+    "bytes": 1694947,
+    "sha1": "cf96c2b71e9569ab68c58cd909cf8e37de7f36cb"
+  },
+  "media/videos/home/mond-studio-project-collage-animation.mp4": {
+    "strategy": "reuse-production-identical",
+    "destination": "/media/videos/home/mond-studio-project-collage-animation.mp4",
+    "bytes": 3799786,
+    "sha1": "012e642bfb36b30d83661dbced9e0b3edd5da584"
+  },
+  "media/videos/home/mond-studio-showreel-poster.webp": {
+    "strategy": "reuse-production-identical",
+    "destination": "/assets/images/posters/mond-showreel.webp",
+    "bytes": 32768,
+    "sha1": "06179cf130c6c1f721ccb58bec633cbccfe7ef83"
+  },
+  "media/videos/multitool/multitool-product-concept-portrait.mp4": {
+    "strategy": "reuse-production-identical",
+    "destination": "/media/videos/multitool/multitool-product-concept-portrait.mp4",
+    "bytes": 3411968,
+    "sha1": "3d65556334aa828140422f60a9bc6bf7391b8a61"
+  },
+  "media/videos/re-mind/re-mind-calendar-interaction.mp4": {
+    "strategy": "reuse-production-identical",
+    "destination": "/media/videos/re-mind/re-mind-calendar-interaction.mp4",
+    "bytes": 800628,
+    "sha1": "3249697c9b0d3984f14d528ec324c81a8435c525"
+  },
+  "media/videos/re-mind/re-mind-digital-interaction.mp4": {
+    "strategy": "reuse-production-identical",
+    "destination": "/media/videos/re-mind/re-mind-digital-interaction.mp4",
+    "bytes": 4883579,
+    "sha1": "96aada150c1543070c0a06de4e45a08ad5d433f2"
+  },
+  "media/videos/re-mind/re-mind-packaging-construction.mp4": {
+    "strategy": "reuse-production-identical",
+    "destination": "/media/videos/re-mind/re-mind-packaging-construction.mp4",
+    "bytes": 566459,
+    "sha1": "10d45c16bc62730947434ab12721a052fb5ad47e"
+  },
+  "media/videos/re-mind/re-mind-packaging-layers-animation.mp4": {
+    "strategy": "reuse-production-identical",
+    "destination": "/media/videos/re-mind/re-mind-packaging-layers-animation.mp4",
+    "bytes": 3081266,
+    "sha1": "d0577238adc464211561ba48ad6ca9ef9330d7e5"
+  },
+  "media/videos/walk-with-me/walk-with-me-packaging-demonstration.mp4": {
+    "strategy": "reuse-production-identical",
+    "destination": "/media/videos/walk-with-me/walk-with-me-packaging-demonstration.mp4",
+    "bytes": 827321,
+    "sha1": "97c540863f3c6ce241750afa2ca0ff3c834f1760"
+  },
+  "media/videos/walk-with-me/walk-with-me-record-animation.mp4": {
+    "strategy": "reuse-production-identical",
+    "destination": "/media/videos/walk-with-me/walk-with-me-record-animation.mp4",
+    "bytes": 8967439,
+    "sha1": "e8143196666d1139dd25309ab373c40cd4b61600"
+  },
+  "media/work-posters/lesser-of-two-evils-work-poster.webp": {
+    "strategy": "copy",
+    "destination": "/assets/site/media/media/work-posters/lesser-of-two-evils-work-poster.webp",
+    "bytes": 71774,
+    "sha1": "ab837e21703577124ca277ee16a8a2c89df29e64"
+  },
+  "media/work-posters/walk-with-me-work-poster.webp": {
+    "strategy": "copy",
+    "destination": "/assets/site/media/media/work-posters/walk-with-me-work-poster.webp",
+    "bytes": 19736,
+    "sha1": "1b245bc097e9a9916c52937fb3345e1867539753"
+  },
+  "media/work-previews/intermezzo-work-preview.mp4": {
+    "strategy": "reuse-production-identical",
+    "destination": "/media/videos/work-previews/intermezzo-work-preview.mp4",
+    "bytes": 3733513,
+    "sha1": "4a6aae32debd78c289eec8f268a4d1d15196c74b"
+  },
+  "media/work-previews/walk-with-me-work-preview.mp4": {
+    "strategy": "reuse-production-identical",
+    "destination": "/media/videos/work-previews/walk-with-me-work-preview.mp4",
+    "bytes": 468294,
+    "sha1": "e48b854163a4653be1cbc921184d0bee3ccd1b21"
+  },
+  "optimized/bencz.jpg": {
+    "strategy": "reuse-production-identical",
+    "destination": "/assets/images/team/bence-toth.jpg",
+    "bytes": 94131,
+    "sha1": "79a61e3e76041aaf4a64f2bf947e2b92bee48d55"
+  },
+  "optimized/david-2.jpg": {
+    "strategy": "reuse-production-identical",
+    "destination": "/assets/images/team/david-muresan.jpg",
+    "bytes": 111803,
+    "sha1": "6915bdc9e0bc0dd67f3623e1c452dd1c545371f4"
+  },
+  "optimized/intermezzo-festival-poster-design.jpg": {
+    "strategy": "copy",
+    "destination": "/assets/site/media/optimized/intermezzo-festival-poster-design.jpg",
+    "bytes": 323548,
+    "sha1": "9d83e35d55b7c64c6aff1bc766185ba22dda6def"
+  },
+  "optimized/intermezzo-festival-visual-identity.jpg": {
+    "strategy": "copy",
+    "destination": "/assets/site/media/optimized/intermezzo-festival-visual-identity.jpg",
+    "bytes": 149405,
+    "sha1": "0c0d7cac1a8e47ac1a8ebfad624b971ecc5c5444"
+  },
+  "projects/dream-ville-software/IMAGES/dream-ville-branded-notebook.jpg": {
+    "strategy": "sanity-original",
+    "destination": "https://cdn.sanity.io/images/sij01e0v/production/082b555ce66ad8f91b27d3fb485e506601cc913a-947x1091.jpg",
+    "bytes": 370640,
+    "sha1": "082b555ce66ad8f91b27d3fb485e506601cc913a"
+  },
+  "projects/dream-ville-software/IMAGES/dream-ville-business-cards-on-metal-grid.jpg": {
+    "strategy": "sanity-original",
+    "destination": "https://cdn.sanity.io/images/sij01e0v/production/712fb88b0eff2cd634c2c4f47c2ca3f46db2a69c-942x649.jpg",
+    "bytes": 517523,
+    "sha1": "712fb88b0eff2cd634c2c4f47c2ca3f46db2a69c"
+  },
+  "projects/dream-ville-software/IMAGES/dream-ville-campaign-billboard.jpg": {
+    "strategy": "sanity-original",
+    "destination": "https://cdn.sanity.io/images/sij01e0v/production/ca0e2babbd75557cc816b625f89fe77bfedcd0df-1920x1080.jpg",
+    "bytes": 1735644,
+    "sha1": "ca0e2babbd75557cc816b625f89fe77bfedcd0df"
+  },
+  "projects/dream-ville-software/IMAGES/dream-ville-cloud-infrastructure-campaign.jpg": {
+    "strategy": "sanity-original",
+    "destination": "https://cdn.sanity.io/images/sij01e0v/production/df8a3f3333cdffc27bd732c55e2d75a5d3c69692-1920x1080.jpg",
+    "bytes": 1266736,
+    "sha1": "df8a3f3333cdffc27bd732c55e2d75a5d3c69692"
+  },
+  "projects/dream-ville-software/IMAGES/dream-ville-employee-id-badge.jpg": {
+    "strategy": "sanity-original",
+    "destination": "https://cdn.sanity.io/images/sij01e0v/production/f026f6f1e945445ed9efcfce55e04a666f10271e-947x1091.jpg",
+    "bytes": 663873,
+    "sha1": "f026f6f1e945445ed9efcfce55e04a666f10271e"
+  },
+  "projects/dream-ville-software/IMAGES/dream-ville-identity-system.jpg": {
+    "strategy": "sanity-original",
+    "destination": "https://cdn.sanity.io/images/sij01e0v/production/59a5949cc8682f60325d303fbce1318cad1976b1-1316x1316.jpg",
+    "bytes": 282005,
+    "sha1": "59a5949cc8682f60325d303fbce1318cad1976b1"
+  },
+  "projects/dream-ville-software/IMAGES/dream-ville-pixel-cloud-symbol.jpg": {
+    "strategy": "sanity-original",
+    "destination": "https://cdn.sanity.io/images/sij01e0v/production/4e8cfa7c4d2eb2ad0a187ffa7d7732087d956aec-576x576.jpg",
+    "bytes": 17775,
+    "sha1": "4e8cfa7c4d2eb2ad0a187ffa7d7732087d956aec"
+  },
+  "projects/dream-ville-software/IMAGES/dream-ville-purple-business-cards.jpg": {
+    "strategy": "sanity-original",
+    "destination": "https://cdn.sanity.io/images/sij01e0v/production/9625894ec01fb47c876ef2438d2d24123bd64c07-942x1082.jpg",
+    "bytes": 284036,
+    "sha1": "9625894ec01fb47c876ef2438d2d24123bd64c07"
+  },
+  "projects/dream-ville-software/IMAGES/dream-ville-technology-keywords.jpg": {
+    "strategy": "sanity-original",
+    "destination": "https://cdn.sanity.io/images/sij01e0v/production/71fcbb670beebe1ef8484c9f581d72da3ae63399-1909x1074.jpg",
+    "bytes": 689764,
+    "sha1": "71fcbb670beebe1ef8484c9f581d72da3ae63399"
+  },
+  "projects/dream-ville-software/IMAGES/dream-ville-typographic-posters.jpg": {
+    "strategy": "sanity-original",
+    "destination": "https://cdn.sanity.io/images/sij01e0v/production/6b2e7173706bbcb9ac926541d61ea73f20fd7b3e-1403x1213.jpg",
+    "bytes": 1362315,
+    "sha1": "6b2e7173706bbcb9ac926541d61ea73f20fd7b3e"
+  },
+  "projects/dream-ville-software/IMAGES/dream-ville-website-projects-interface.jpg": {
+    "strategy": "sanity-original",
+    "destination": "https://cdn.sanity.io/images/sij01e0v/production/99b8e9e9fc24a7b6556a736bbf7da9b376cdae7d-1932x1087.jpg",
+    "bytes": 552194,
+    "sha1": "99b8e9e9fc24a7b6556a736bbf7da9b376cdae7d"
+  },
+  "projects/dream-ville-software/IMAGES/dream-ville-wordmark-on-black.jpg": {
+    "strategy": "sanity-original",
+    "destination": "https://cdn.sanity.io/images/sij01e0v/production/f3fba98b5f72b7ec839f7995949bfd857f832728-1915x1077.jpg",
+    "bytes": 104023,
+    "sha1": "f3fba98b5f72b7ec839f7995949bfd857f832728"
+  },
+  "projects/friss-kakas/optimized/digitalis_plakat_02.jpg": {
+    "strategy": "copy",
+    "destination": "/assets/site/media/projects/friss-kakas/optimized/digitalis_plakat_02.jpg",
+    "bytes": 1492320,
+    "sha1": "61132697c86d93e132f591fc5e31b45f47a5ee2d"
+  },
+  "projects/friss-kakas/optimized/friss-kakas-abstract-faces-illustration.jpg": {
+    "strategy": "copy",
+    "destination": "/assets/site/media/projects/friss-kakas/optimized/friss-kakas-abstract-faces-illustration.jpg",
+    "bytes": 1431477,
+    "sha1": "7c5a1823943920112c6378409b398941e5f38c3d"
+  },
+  "projects/friss-kakas/optimized/friss-kakas-annecy-competition-artwork.jpg": {
+    "strategy": "copy",
+    "destination": "/assets/site/media/projects/friss-kakas/optimized/friss-kakas-annecy-competition-artwork.jpg",
+    "bytes": 360610,
+    "sha1": "16b19860314cdd465fba995ad6bde596c9c68698"
+  },
+  "projects/friss-kakas/optimized/friss-kakas-character-development-lineup.jpg": {
+    "strategy": "copy",
+    "destination": "/assets/site/media/projects/friss-kakas/optimized/friss-kakas-character-development-lineup.jpg",
+    "bytes": 234559,
+    "sha1": "834a0ce64840136399f89b4d819e6e22432c3d50"
+  },
+  "projects/friss-kakas/optimized/friss-kakas-character-transformation-study.jpg": {
+    "strategy": "copy",
+    "destination": "/assets/site/media/projects/friss-kakas/optimized/friss-kakas-character-transformation-study.jpg",
+    "bytes": 232320,
+    "sha1": "19ba1ad8732ca1ad4ecaa5ef31fa0948d0bfbaa4"
+  },
+  "projects/friss-kakas/optimized/friss-kakas-egg-headed-character-portrait.jpg": {
+    "strategy": "copy",
+    "destination": "/assets/site/media/projects/friss-kakas/optimized/friss-kakas-egg-headed-character-portrait.jpg",
+    "bytes": 42369,
+    "sha1": "0b06e95bbfc743725c29922d6260e31b3b876a9f"
+  },
+  "projects/friss-kakas/optimized/friss-kakas-main-characters-lineup.jpg": {
+    "strategy": "copy",
+    "destination": "/assets/site/media/projects/friss-kakas/optimized/friss-kakas-main-characters-lineup.jpg",
+    "bytes": 185779,
+    "sha1": "f8320610e70466907dd9dac49121485c7383f5cb"
+  },
+  "projects/friss-kakas/optimized/friss-kakas-ottawa-competition-artwork.jpg": {
+    "strategy": "copy",
+    "destination": "/assets/site/media/projects/friss-kakas/optimized/friss-kakas-ottawa-competition-artwork.jpg",
+    "bytes": 329246,
+    "sha1": "9dcfb9f2d09aaa8852b3743b1ba2501b217e71bc"
+  },
+  "projects/friss-kakas/optimized/friss-kakas-rooster-transformation-study.jpg": {
+    "strategy": "copy",
+    "destination": "/assets/site/media/projects/friss-kakas/optimized/friss-kakas-rooster-transformation-study.jpg",
+    "bytes": 201807,
+    "sha1": "e0d1b775524b922cdfede121d19fadea3b1bda7f"
+  },
+  "projects/friss-kakas/optimized/friss-kakas-work-preview.webp": {
+    "strategy": "copy",
+    "destination": "/assets/site/media/projects/friss-kakas/optimized/friss-kakas-work-preview.webp",
+    "bytes": 349688,
+    "sha1": "17a9ac1d4e796dd23159c3edd4683dc529fcc65d"
+  },
+  "projects/lesser-of-two-evils/lesser-of-two-evils-falling-character-animation.mp4": {
+    "strategy": "reuse-production-identical",
+    "destination": "/media/videos/lesser-of-two-evils/lesser-of-two-evils-falling-character-animation.mp4",
+    "bytes": 2717738,
+    "sha1": "a26f3c910c55722d116df8abc71053afd02d4e8e"
+  },
+  "projects/lesser-of-two-evils/lesser-of-two-evils-lead-animation.mp4": {
+    "strategy": "reuse-production-identical",
+    "destination": "/media/videos/lesser-of-two-evils/lesser-of-two-evils-lead-animation.mp4",
+    "bytes": 4656869,
+    "sha1": "bc8d5907f257047a607e1fd722facab13a2fbb98"
+  },
+  "projects/lesser-of-two-evils/lesser-of-two-evils-night-scene-animation.mp4": {
+    "strategy": "reuse-production-identical",
+    "destination": "/media/videos/lesser-of-two-evils/lesser-of-two-evils-night-scene-animation.mp4",
+    "bytes": 386431,
+    "sha1": "ce4c3b71efbeb1703af8a8d1228c283eb5c9af92"
+  },
+  "projects/lesser-of-two-evils/lesser-of-two-evils-widescreen-animation.mp4": {
+    "strategy": "reuse-production-identical",
+    "destination": "/media/videos/lesser-of-two-evils/lesser-of-two-evils-widescreen-animation.mp4",
+    "bytes": 1273505,
+    "sha1": "97a8384f48c8e9ec3e1d7d6b62f85f5777b7c5cc"
+  },
+  "projects/lesser-of-two-evils/optimized/lesser-of-two-evils-character-layout-study.jpg": {
+    "strategy": "sanity-original",
+    "destination": "https://cdn.sanity.io/images/sij01e0v/production/d4053d3ca6712d0fa32412a4a7a37fc1780896be-2400x866.jpg",
+    "bytes": 284517,
+    "sha1": "d4053d3ca6712d0fa32412a4a7a37fc1780896be"
+  },
+  "projects/lesser-of-two-evils/optimized/lesser-of-two-evils-character-transformation.jpg": {
+    "strategy": "copy",
+    "destination": "/assets/site/media/projects/lesser-of-two-evils/optimized/lesser-of-two-evils-character-transformation.jpg",
+    "bytes": 452806,
+    "sha1": "9beb94e3f372c525f9f6d904aea740f8ac32810f"
+  },
+  "projects/lesser-of-two-evils/optimized/lesser-of-two-evils-desk-scene.jpg": {
+    "strategy": "copy",
+    "destination": "/assets/site/media/projects/lesser-of-two-evils/optimized/lesser-of-two-evils-desk-scene.jpg",
+    "bytes": 1012075,
+    "sha1": "c1f5b9606f55e7c423ca49bfaead3a986da2c4aa"
+  },
+  "projects/lesser-of-two-evils/optimized/lesser-of-two-evils-fish-character-cockpit.jpg": {
+    "strategy": "copy",
+    "destination": "/assets/site/media/projects/lesser-of-two-evils/optimized/lesser-of-two-evils-fish-character-cockpit.jpg",
+    "bytes": 873345,
+    "sha1": "daa8b0e3d87b94f63ea63e806d3740d26df0dae3"
+  },
+  "projects/lesser-of-two-evils/optimized/lesser-of-two-evils-vehicle-dashboard.jpg": {
+    "strategy": "copy",
+    "destination": "/assets/site/media/projects/lesser-of-two-evils/optimized/lesser-of-two-evils-vehicle-dashboard.jpg",
+    "bytes": 915766,
+    "sha1": "1d39b4b935f96b7f8e3732c8b22e859f9bfd1eae"
+  },
+  "projects/macn/macn-logo-mark.jpg": {
+    "strategy": "sanity-original",
+    "destination": "https://cdn.sanity.io/images/sij01e0v/production/ffdaf7ee9f421fac2b47085f8c46672ff3e92394-4000x2250.jpg",
+    "bytes": 137200,
+    "sha1": "ffdaf7ee9f421fac2b47085f8c46672ff3e92394"
+  },
+  "projects/maier-jewelry/FIGMA/maier-jewelry-branded-tote-bag.jpg": {
+    "strategy": "sanity-original",
+    "destination": "https://cdn.sanity.io/images/sij01e0v/production/fc05db2424237286b0413a8b4ff50e12f84c4741-947x1085.jpg",
+    "bytes": 555891,
+    "sha1": "fc05db2424237286b0413a8b4ff50e12f84c4741"
+  },
+  "projects/maier-jewelry/FIGMA/maier-jewelry-gemstone-ring.jpg": {
+    "strategy": "sanity-original",
+    "destination": "https://cdn.sanity.io/images/sij01e0v/production/3f7f2f8fdfe7731fa20203f86a049779669031d5-501x667.jpg",
+    "bytes": 464894,
+    "sha1": "3f7f2f8fdfe7731fa20203f86a049779669031d5"
+  },
+  "projects/maier-jewelry/FIGMA/maier-jewelry-identity-applications.jpg": {
+    "strategy": "sanity-original",
+    "destination": "https://cdn.sanity.io/images/sij01e0v/production/d37e0a4a80005b767168b22b85ea68f436f8c5fe-1396x1117.jpg",
+    "bytes": 224994,
+    "sha1": "d37e0a4a80005b767168b22b85ea68f436f8c5fe"
+  },
+  "projects/maier-jewelry/FIGMA/maier-jewelry-mobile-shop-presentation.jpg": {
+    "strategy": "sanity-original",
+    "destination": "https://cdn.sanity.io/images/sij01e0v/production/2673964494e35a7e73f63349e335f1241216302b-1920x1080.jpg",
+    "bytes": 819034,
+    "sha1": "2673964494e35a7e73f63349e335f1241216302b"
+  },
+  "projects/maier-jewelry/FIGMA/maier-jewelry-rings-hands.jpg": {
+    "strategy": "sanity-original",
+    "destination": "https://cdn.sanity.io/images/sij01e0v/production/b030943ae9fa5f605e125549ad73b9499b9a3d75-1396x1117.jpg",
+    "bytes": 1076760,
+    "sha1": "b030943ae9fa5f605e125549ad73b9499b9a3d75"
+  },
+  "projects/maier-jewelry/FIGMA/maier-jewelry-silver-m-necklace.jpg": {
+    "strategy": "sanity-original",
+    "destination": "https://cdn.sanity.io/images/sij01e0v/production/40eb2f8d36d10b98b74553abc123739ed945bd60-580x772.jpg",
+    "bytes": 380654,
+    "sha1": "40eb2f8d36d10b98b74553abc123739ed945bd60"
+  },
+  "projects/maier-jewelry/FIGMA/maier-jewelry-stones-with-soul-graphic.jpg": {
+    "strategy": "sanity-original",
+    "destination": "https://cdn.sanity.io/images/sij01e0v/production/0949f4a5a09ffaec17e52216882573c21f6fd070-947x1085.jpg",
+    "bytes": 269938,
+    "sha1": "0949f4a5a09ffaec17e52216882573c21f6fd070"
+  },
+  "projects/maier-jewelry/FIGMA/maier-jewelry-visual-identity-animation.mp4": {
+    "strategy": "reuse-production-identical",
+    "destination": "/media/videos/maier-jewelry/maier-jewelry-visual-identity-animation.mp4",
+    "bytes": 898366,
+    "sha1": "3bbfcb9bf35dfd196d9d8cc58dbb7eea608a95a6"
+  },
+  "projects/maier-jewelry/FIGMA/maier-jewelry-wordmark-identity.jpg": {
+    "strategy": "sanity-original",
+    "destination": "https://cdn.sanity.io/images/sij01e0v/production/d5101e74b1da29182b261d9c82bdc53bfcdbfa1a-1920x1080.jpg",
+    "bytes": 110057,
+    "sha1": "d5101e74b1da29182b261d9c82bdc53bfcdbfa1a"
+  },
+  "projects/marty-restaurants/images/marty-restaurants-work-preview.webp": {
+    "strategy": "copy",
+    "destination": "/assets/site/media/projects/marty-restaurants/images/marty-restaurants-work-preview.webp",
+    "bytes": 363344,
+    "sha1": "357135da7dfcc4874d19a84efb9ace4808ef6409"
+  },
+  "projects/multi-tool/multitool-logo-mark.jpg": {
+    "strategy": "sanity-original",
+    "destination": "https://cdn.sanity.io/images/sij01e0v/production/787f721977d277221395009b19ccaff59f469a5a-705x705.jpg",
+    "bytes": 20252,
+    "sha1": "787f721977d277221395009b19ccaff59f469a5a"
+  },
+  "projects/multi-tool/multitool-modular-exploded-view.webp": {
+    "strategy": "sanity-original",
+    "destination": "https://cdn.sanity.io/images/sij01e0v/production/76f8ff095701b4aee2cdc35a8da06a9c8dc517af-2400x1350.webp",
+    "bytes": 77824,
+    "sha1": "76f8ff095701b4aee2cdc35a8da06a9c8dc517af"
+  },
+  "projects/multi-tool/multitool-orange-black-configurations.webp": {
+    "strategy": "sanity-original",
+    "destination": "https://cdn.sanity.io/images/sij01e0v/production/0ce5c75560bb7b5bfdeb92db7172f76536190e94-2400x1350.webp",
+    "bytes": 72784,
+    "sha1": "0ce5c75560bb7b5bfdeb92db7172f76536190e94"
+  },
+  "projects/multi-tool/multitool-orange-front-view-portrait.jpg": {
+    "strategy": "sanity-original",
+    "destination": "https://cdn.sanity.io/images/sij01e0v/production/6f2826c2d3a91fa0fe68dc88fa5e1fed2ec1ba6c-1019x1167.jpg",
+    "bytes": 336320,
+    "sha1": "6f2826c2d3a91fa0fe68dc88fa5e1fed2ec1ba6c"
+  },
+  "projects/multi-tool/multitool-orange-front-view.webp": {
+    "strategy": "sanity-original",
+    "destination": "https://cdn.sanity.io/images/sij01e0v/production/bea6a9e3abb72fc14917557fe149e2ab949679cc-2400x1350.webp",
+    "bytes": 46514,
+    "sha1": "bea6a9e3abb72fc14917557fe149e2ab949679cc"
+  },
+  "projects/multi-tool/multitool-product-concept-landscape.mp4": {
+    "strategy": "reuse-production-identical",
+    "destination": "/media/videos/multitool/multitool-product-concept-landscape.mp4",
+    "bytes": 1551950,
+    "sha1": "e22eedaccc63d0476af86cec272d8d486a01e416"
+  },
+  "projects/olivo-bistro/olivo-bistro-work-preview.webp": {
+    "strategy": "copy",
+    "destination": "/assets/site/media/projects/olivo-bistro/olivo-bistro-work-preview.webp",
+    "bytes": 471114,
+    "sha1": "5467fa06ada00f0b17deaa79bf9ce8999f7c94ac"
+  },
+  "projects/olivo-bistro/placeholder-landscape.svg": {
+    "strategy": "reuse-production-identical",
+    "destination": "/assets/images/placeholders/olivo-landscape.svg",
+    "bytes": 635,
+    "sha1": "fce2f4d87089923f3384a3cc12b6bda6c48d9ab9"
+  },
+  "projects/olivo-bistro/placeholder-portrait.svg": {
+    "strategy": "reuse-production-identical",
+    "destination": "/assets/images/placeholders/olivo-portrait.svg",
+    "bytes": 639,
+    "sha1": "8b14197a32d1d434e43bafdc711e39a9a43ec890"
+  },
+  "projects/shinrin/shinrin-work-preview.webp": {
+    "strategy": "copy",
+    "destination": "/assets/site/media/projects/shinrin/shinrin-work-preview.webp",
+    "bytes": 701946,
+    "sha1": "632ba417b58a359102460380724e79169268dc99"
+  },
+  "start-a-project/inquiry.js": {
+    "strategy": "copy",
+    "destination": "/assets/site/inquiry/inquiry.js",
+    "bytes": 6643,
+    "sha1": "553c045e2a85741418baa641ff9ed5e99c8f8642"
+  },
+  "start-a-project/submission.js": {
+    "strategy": "copy",
+    "destination": "/assets/site/inquiry/submission.js",
+    "bytes": 2548,
+    "sha1": "286c8305e725261ee602a759ed19e64242fac408"
+  },
+  "work-taxonomy.js": {
+    "strategy": "reuse-production-newer",
+    "destination": "/assets/js/work-taxonomy.js",
+    "bytes": 10217,
+    "sha1": "16c8d7c1edc478e6a866d47704d999daf4035ac6"
+  }
+}

@@ -1,58 +1,79 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>404 — MOND:STUDIO</title>
-  <meta name="robots" content="noindex, follow">
-  <meta name="theme-color" content="#000000">
-  <link rel="icon" type="image/png" href="/assets/icons/favicon.png">
-  <style>
-    @font-face {
-      font-family: "Mona Sans";
-      src: url("/assets/fonts/mona-sans-variable.ttf") format("truetype");
-      font-weight: 200 900;
-      font-style: normal;
-      font-display: swap;
-    }
-
-    *, *::before, *::after {
-      box-sizing: border-box;
-    }
-
-    body {
-      display: grid;
-      min-height: 100vh;
-      margin: 0;
-      padding: 20px;
-      place-items: center;
-      background: #000000;
-      color: #f4f4f4;
-      font-family: "Mona Sans", "Helvetica Neue", Arial, sans-serif;
-    }
-
-    main {
-      text-align: center;
-    }
-
-    h1 {
-      margin: 0 0 24px;
-      font-size: clamp(42px, 8vw, 96px);
-      font-weight: 600;
-      line-height: 1;
-    }
-
-    a {
-      color: inherit;
-      font-size: 16px;
-      text-underline-offset: 4px;
-    }
-  </style>
+  <meta name="robots" content="noindex, follow" />
+  <link rel="icon" type="image/png" href="/assets/icons/favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Stack+Sans+Text:wght@400;500;600&display=swap" />
+  <link rel="stylesheet" href="/assets/site/v2.css?v=20261203-glass" />
+  <link rel="stylesheet" href="/assets/site/v2-pages.css?v=20261203-dwell" />
+  <style>.page--404 .nf { padding-top: calc(var(--bar-top) + var(--bar-h) + 80px); min-height: 60vh; }
+    .page--404 .nf h1 { margin: 0 0 24px; font-family: var(--font-display); font-size: var(--t-2xl); line-height: var(--lh-2xl); font-weight: 600; }</style>
+  <link rel="preload" as="image" href="/assets/site/img/mond-studio-logo.svg" />
+  <link rel="expect" href="#bar-end" blocking="render" />
+  <script src="/assets/site/v2-transition.js?v=20261203-glass"></script>
+  <script src="/assets/site/v2-motion.js?v=20261203-sweep"></script>
+  <link rel="stylesheet" href="/assets/site/phase04/consent.css" />
+  <script type="module" src="/assets/site/phase04/index.js"></script>
 </head>
-<body>
+<body id="top" class="page page--404" data-root="/">
+  <header class="bar" data-intro>
+    <a class="bar__brand" href="/" aria-label="MOND:STUDIO home">
+      <img decoding="sync" fetchpriority="high" src="/assets/site/img/mond-studio-logo.svg" alt="MOND : STUDIO" width="567.54" height="62" />
+    </a>
+    <nav class="pill" aria-label="Primary">
+      <a class="pill__item pill__item--home" href="/"><span>Home</span></a>
+      <a class="pill__item" href="/work/"><span>Work</span></a>
+      <a class="pill__item" href="/about/"><span>About</span></a>
+      <a class="pill__item" href="/services/"><span>Services</span></a>
+    </nav>
+    <a class="btn bar__contact" href="https://cal.eu/mondstudio">Contact</a>
+  </header>
+  <span id="bar-end" hidden></span>
   <main>
-    <h1>Page not found</h1>
-    <a href="/">Back to MOND:STUDIO</a>
+    <section class="wrap nf"><h1>Page not found</h1><a class="btn" href="/">Back to MOND:STUDIO</a></section>
   </main>
+
+  <footer class="foot">
+    <div class="foot__grid">
+      <div class="foot__about">
+        <p class="foot__lead">Design with intention.</p>
+        <!-- TODO: placeholder studio text — replace with final copy -->
+        <p>So we start with questions, not answers. We look closely at the people, the place and the culture around a brand before we draw a single line, and we keep the ideas that still hold up once they meet the real world.</p>
+        <p>MOND:STUDIO is an independent branding and design studio based in Cluj-Napoca, Romania. We work across brand strategy, visual identity, creative direction, graphic design, motion, photography and web development, building coherent brand experiences across physical and digital environments.</p>
+        <p>We are MOND:STUDIO. We make things that are meant to be kept.</p>
+      </div>
+      <div class="foot__contact">
+        <a href="mailto:hello@mondstudio.co">hello@mondstudio.co</a>
+        <a href="tel:+40766502401">+40 766 502 401</a>
+        <a class="foot__addr" href="https://maps.google.com/?q=Calea+Doroban%C8%9Bilor+38,+Cluj-Napoca" target="_blank" rel="noopener">Calea Dorobanților 38<br />Cluj-Napoca, Romania</a>
+      </div>
+      <div class="foot__links">
+        <nav class="foot__nav" aria-label="Footer">
+          <a href="https://www.instagram.com/studio_mond/" target="_blank" rel="noopener">Instagram</a>
+          <a href="/work/">Work</a>
+          <a href="/about/">About</a>
+          <a class="foot-services" href="/services/">Services</a>
+          <a href="/start-a-project/">Start a project</a>
+        </nav>
+        <p class="foot__legal">
+          <button type="button" id="mond-consent-open" aria-haspopup="dialog" aria-controls="mond-consent-settings" hidden>Cookie Settings</button>
+          <a href="/privacy/">Privacy policy</a>
+          <a href="/privacy/">Terms and conditions</a>
+          <span class="foot__gap" aria-hidden="true"></span>
+          <span>© 2026 MOND:STUDIO</span>
+        </p>
+      </div>
+    </div>
+    <img class="foot__logo" src="/assets/site/img/mond-studio-logo.svg" alt="MOND : STUDIO" width="567.54" height="62" loading="lazy" />
+  </footer>
+
+  <script src="/assets/site/v2.js?v=20261203-mmenu" defer></script>
+  <script src="/assets/site/v2-contact.js?v=20261203-glass" defer></script>
+  <script src="/assets/site/v2-pages.js?v=20261203-dwell" defer></script>
 </body>
 </html>
