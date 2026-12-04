@@ -39,6 +39,12 @@ MOBILE_NAV_JS = """  root.classList.add('mnav'); // dropped again if v2.js never
 """
 # Phones: the contact card opens in the middle of the screen, over a 70% black veil, with a close button.
 CONTACT_PATCHES = (
+    # the card is only as wide as its two buttons, so both side gaps are equal; wrapped buttons fill the row
+    ("    .ccard__book.ccard__start:hover { background: #fff; color: #0c0c0d; }\n",
+     """    .ccard__book.ccard__start:hover { background: #fff; color: #0c0c0d; }
+    .ccard.ccard { width: max-content; max-width: calc(100vw - 20px); }
+    .ccard .ccard__book { flex: 1 1 auto; justify-content: center; }
+"""),
     ("    .ccard[hidden] { display: none; }\n",
      """    .ccard[hidden] { display: none; }
     .ccard-veil, .ccard__close { display: none; }
@@ -254,10 +260,6 @@ SPACING_CSS = """
 # Home: the last section sits one page gutter above the footer. Phones: intro closer to the film with a
 # smaller, tighter subtitle; selected work reads title, description, images, motto and year.
 CLOSE_CSS = """
-/* header contact: baby blue with black text, black on hover (owner, 4 Dec 2026) */
-html body .bar .bar__contact { background: #bad6fe; color: #0c0c0d; }
-html body .bar .bar__contact:hover { background: #0c0c0d; color: #fff; }
-
 body:has(main > .cta-row:last-child) .foot { margin-top: var(--gutter); }
 @media (max-width: 899px) {
   /* intro: headline and studio text run on as one paragraph */
@@ -321,7 +323,7 @@ def enrich_all(root, pages):
     import seo_extras
     seo_extras.prepare(root)
     # New stylesheet address whenever its content changes, so browsers never mix new pages with old CSS.
-    versions = {name: hashlib.sha256((assets / name).read_bytes()).hexdigest()[:10] for name in ('v2.css', 'v2-pages.css')}
+    versions = {name: hashlib.sha256((assets / name).read_bytes()).hexdigest()[:10] for name in ('v2.css', 'v2-pages.css', 'v2-contact.js')}
     result = {}
     for slug, page in pages.items():
         page = footer_links(page)
