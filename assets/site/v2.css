@@ -834,3 +834,16 @@ html body .mond-consent { font-weight: 500; }
   .menu a { font-size: 31.2px; font-weight: 400; line-height: 1.35; letter-spacing: 0; }
   .menu-open .menu-toggle span { transform: rotate(90deg) translateY(-3px); }
 }
+
+@media (min-width: 900px) {
+  .features .feature--lead { --c1: 1.7fr; --c2: .55fr; }
+  .features .feature--lead .feature__media .media:last-child { height: calc(max(300px, 30.5vw) * .6); }
+}
+
+.features .feature--wide { --c1: 1.35fr; --c2: 1fr; --a1: 6 / 5; --a2: 8 / 9; }
+
+.features .media--logo { background: #c40004; }
+.features .media--logo img, .features .media--logo video { object-fit: contain; }
+.features .media--logo:has(video.is-playing) img { opacity: 0; } /* the darker poster would show as a hairline */
+
+.hero-intro .bar > *, .hero-intro .bar::after { opacity: 0; pointer-events: none; }

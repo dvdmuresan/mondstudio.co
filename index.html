@@ -31,7 +31,7 @@
   <link rel="icon" type="image/png" href="/assets/icons/favicon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Stack+Sans+Text:wght@400;500;600&display=swap" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Stack+Sans+Text:wght@400;500;600&display=block" />
   <link rel="preload" as="image" href="/assets/images/posters/mond-showreel.webp" />
   <link rel="stylesheet" href="/assets/site/v2.css?v=20261203-ctahover" />
   <link rel="preload" as="image" href="/assets/site/img/mond-studio-logo.svg" />
@@ -40,6 +40,37 @@
   <script src="/assets/site/v2-motion.js?v=20261203-sweep"></script>
   <link rel="stylesheet" href="/assets/site/phase04/consent.css" />
   <script type="module" src="/assets/site/phase04/index.js"></script>
+<script>
+    (() => {
+      const root = document.documentElement;
+      if (root.dataset.arriving || matchMedia('(prefers-reduced-motion: reduce)').matches || !Element.prototype.animate) return;
+      root.classList.add('hero-intro');
+      let done = false, timer;
+      const show = (animate) => {
+        if (done) return;
+        done = true; clearTimeout(timer);
+        const bar = document.querySelector('.bar');
+        root.classList.remove('hero-intro');
+        if (!bar || !animate) return;
+        const phone = matchMedia('(max-width: 899px)').matches;
+        [...bar.children].forEach((el, i) => el.animate(
+          [{ opacity: 0, translate: `0 ${phone ? -18 : 28}px` }, { opacity: 1, translate: '0 0' }],
+          { duration: 900, delay: i * 110, easing: 'cubic-bezier(.23, 1, .32, 1)', fill: 'backwards' }));
+      };
+      const wait = (ms) => { clearTimeout(timer); timer = setTimeout(() => show(true), ms); };
+      addEventListener('DOMContentLoaded', () => {
+        if (scrollY > 10) return show(false);
+        const video = document.querySelector('.hero__video');
+        wait(2600); // never wait long for a slow film
+        if (!video) return;
+        if (!video.paused && video.currentTime > 0) wait(1100);
+        else video.addEventListener('playing', () => wait(1100), { once: true });
+      });
+      addEventListener('scroll', () => { if (scrollY > 10) show(true); }, { passive: true });
+      addEventListener('keydown', (e) => { if (e.key === 'Tab') show(false); });
+      setTimeout(() => show(false), 5000);
+    })();
+  </script>
 </head>
 <body id="top">
 
@@ -98,24 +129,24 @@
       </article>
       <article class="feature feature--pair">
         <div class="feature__media">
-          <a class="media" href="/dream-ville-software/" data-reveal="mask" aria-label="Dream Ville"><img src="https://cdn.sanity.io/images/sij01e0v/production/9625894ec01fb47c876ef2438d2d24123bd64c07-942x1082.jpg" alt="Purple Dream Ville Software business cards" loading="lazy" /></a>
-          <a class="media" href="/dream-ville-software/" data-reveal="mask" tabindex="-1" aria-hidden="true"><img src="https://cdn.sanity.io/images/sij01e0v/production/f026f6f1e945445ed9efcfce55e04a666f10271e-947x1091.jpg" alt="Dream Ville Software employee ID badge" loading="lazy" /></a>
+          <a class="media media--logo" href="/megamontaj/" data-reveal="mask" aria-label="Megamontaj"><img src="/assets/images/posters/megamontaj/brand-motion.jpg" alt="Megamontaj animated brand symbol and wordmark" loading="lazy" /><video data-src="https://cdn.sanity.io/files/sij01e0v/production/8b8fd787f1d95405902c03e023ded9c06d171b12.mp4" muted loop playsinline preload="none" data-autoplay aria-hidden="true"></video></a>
+          <a class="media" href="/megamontaj/" data-reveal="mask" tabindex="-1" aria-hidden="true"><img src="https://cdn.sanity.io/images/sij01e0v/production/e504d3497507104b0b9e15ce736c85e71845a08d-2400x3000.jpg?w=1200&amp;auto=format&amp;q=85" alt="Black Megamontaj business cards with a white wordmark" loading="lazy" /></a>
         </div>
         <div class="feature__info">
-          <h2 class="feature__title" data-reveal="up"><a href="/dream-ville-software/">Dream Ville</a></h2>
+          <h2 class="feature__title" data-reveal="up"><a href="/megamontaj/">Megamontaj</a></h2>
           <div class="feature__foot">
-            <p class="feature__desc" data-reveal="up">Dream Ville Software is a Cluj-Napoca-based technology startup working in software development and AI. MOND:STUDIO created a visual identity and creative direction that gives the brand a clear, confident and contemporary expression.</p>
-            <a class="feature__meta" href="/dream-ville-software/" data-reveal="up">
-              <img class="feature__picto" src="https://cdn.sanity.io/images/sij01e0v/production/4e8cfa7c4d2eb2ad0a187ffa7d7732087d956aec-576x576.jpg" alt="Dream Ville pixel cloud symbol" width="40" height="40" loading="lazy" />
-              <span><span class="feature__motto">Dreams Have No Titles</span><span class="feature__tags">2023, Technology</span></span>
+            <p class="feature__desc" data-reveal="up">Megamontaj is a construction company based in Târgu Mureș, Romania. The project brings rebranding and web development into a single visual system.</p>
+            <a class="feature__meta" href="/megamontaj/" data-reveal="up">
+              <img class="feature__picto" src="https://cdn.sanity.io/images/sij01e0v/production/7786e0a859f720253c6d542455f23060cee218ae-1080x1349.jpg?w=120&amp;h=120&amp;fit=crop&amp;auto=format" alt="Megamontaj M symbol" width="40" height="40" loading="lazy" />
+              <span><span class="feature__motto">Rebranding &amp; Web Development</span><span class="feature__tags">2026, Construction</span></span>
             </a>
           </div>
         </div>
       </article>
       <article class="feature feature--wide">
         <div class="feature__media">
-          <a class="media" href="/re-mind/" data-reveal="mask" aria-label="RE:MIND"><img src="/assets/site/media/media/images/re-mind/re-mind-modular-card-boxes-and-lids.webp" srcset="/assets/site/media/media/images/re-mind/re-mind-modular-card-boxes-and-lids-mobile.webp 900w, /assets/site/media/media/images/re-mind/re-mind-modular-card-boxes-and-lids.webp 2400w" sizes="(min-width: 900px) 50vw, 100vw" alt="RE:MIND modular card boxes and lids" width="2400" height="1601" loading="lazy" /></a>
-          <a class="media" href="/re-mind/" data-reveal="mask" tabindex="-1" aria-hidden="true"><img src="/assets/site/media/media/images/re-mind/re-mind-card-box-interaction.webp" srcset="/assets/site/media/media/images/re-mind/re-mind-card-box-interaction-mobile.webp 900w, /assets/site/media/media/images/re-mind/re-mind-card-box-interaction.webp 1600w" sizes="(min-width: 900px) 25vw, 50vw" alt="Hand opening a RE:MIND card box" width="1600" height="2400" loading="lazy" /></a>
+          <a class="media" href="/re-mind/" data-reveal="mask" aria-label="RE:MIND"><img src="/assets/site/img/home-re-mind-calendar.webp" alt="RE:MIND cardboard calendar with blue hanging straps" width="1800" height="1303" loading="lazy" /></a>
+          <a class="media" href="/re-mind/" data-reveal="mask" tabindex="-1" aria-hidden="true"><img src="/assets/site/media/media/images/re-mind/re-mind-reflection-toolkit-overview.webp" srcset="/assets/site/media/media/images/re-mind/re-mind-reflection-toolkit-overview-mobile.webp 900w, /assets/site/media/media/images/re-mind/re-mind-reflection-toolkit-overview.webp 2000w" sizes="(min-width: 900px) 30vw, 50vw" alt="RE:MIND toolkit parts, calendar, boxes and cards laid out" width="2000" height="2000" loading="lazy" /></a>
         </div>
         <div class="feature__info">
           <h2 class="feature__title" data-reveal="up"><a href="/re-mind/">RE:MIND</a></h2>
