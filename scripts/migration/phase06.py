@@ -224,6 +224,25 @@ INTRO_CSS = """
 .hero-intro .bar > *, .hero-intro .bar::after { opacity: 0; pointer-events: none; }
 """
 
+# Home services: the image is exactly as tall as the list (cap height of the first name to the
+# baseline of the last), and the label and description sit on those same two edges.
+SERVICES_CSS = """
+@media (min-width: 900px) {
+  .services__card { position: relative; align-self: stretch; padding: 0; }
+  .services__card .media { position: absolute; inset: calc(13 * var(--u)) 0 0; height: auto; aspect-ratio: auto; }
+  .services__list { align-self: start; }
+  .services__list li:first-child button { text-box: trim-start cap alphabetic; }
+  .services__list li:last-child button { text-box: trim-end cap alphabetic; }
+  .services__label { text-box: trim-start cap alphabetic; }
+  /* "start a project": on narrower desktops each sentence may wrap instead of running under the film */
+  .cta__body .cta__text span { white-space: normal; }
+}
+@media (min-width: 900px) and (max-width: 1199px) {
+  .cta__body { padding-left: 16px; padding-right: 16px; }
+  .cta__body .cta__text { font-size: 13px; }
+}
+"""
+
 def home_features(page):
     page, found = re.subn(r'<article class="feature feature--pair">.*?</article>', lambda m: MEGA, page, flags=re.S)
     assert found == 1, 'Phase 06 expected one paired feature on the home page'
@@ -244,6 +263,7 @@ def enrich_all(root, pages):
         handle.write(HOME_CSS)
         handle.write(LOGO_CSS)
         handle.write(INTRO_CSS)
+        handle.write(SERVICES_CSS)
     shutil.copyfile(Path(__file__).with_name('phase06-assets') / 'home-re-mind-calendar.webp', assets / 'img/home-re-mind-calendar.webp')
     transition = assets / 'v2-transition.js'
     anchor = "  const root = document.documentElement;\n"
