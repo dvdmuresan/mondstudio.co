@@ -243,6 +243,16 @@ SERVICES_CSS = """
 }
 """
 
+# Desktop home: a little more air between the selected projects and between sections.
+SPACING_CSS = """
+@media (min-width: 900px) {
+  .features { gap: calc(150 * var(--u)); margin-top: calc(140 * var(--u)); }
+  .showcase { margin-top: calc(184 * var(--u)); }
+  .services { margin-top: calc(210 * var(--u)); }
+  .cta-row { margin-top: calc(184 * var(--u)); }
+}
+"""
+
 def home_features(page):
     page, found = re.subn(r'<article class="feature feature--pair">.*?</article>', lambda m: MEGA, page, flags=re.S)
     assert found == 1, 'Phase 06 expected one paired feature on the home page'
@@ -264,6 +274,7 @@ def enrich_all(root, pages):
         handle.write(LOGO_CSS)
         handle.write(INTRO_CSS)
         handle.write(SERVICES_CSS)
+        handle.write(SPACING_CSS)
     shutil.copyfile(Path(__file__).with_name('phase06-assets') / 'home-re-mind-calendar.webp', assets / 'img/home-re-mind-calendar.webp')
     transition = assets / 'v2-transition.js'
     anchor = "  const root = document.documentElement;\n"
