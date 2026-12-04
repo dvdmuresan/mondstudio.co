@@ -28,6 +28,8 @@
     .ccard__book:hover { background: #fff; color: #0c0c0d; }
     .ccard__book.ccard__start { background: rgba(255, 255, 255, .14); color: #fff; }
     .ccard__book.ccard__start:hover { background: #fff; color: #0c0c0d; }
+    .ccard.ccard { width: max-content; max-width: calc(100vw - 20px); }
+    .ccard .ccard__book { flex: 1 1 auto; justify-content: center; }
     .copied { position: fixed; z-index: 70; padding: 6px 10px; border-radius: 8px; background: #0c0c0d; color: #fff; font: 500 12px/16px var(--font); pointer-events: none; transform: translateX(-50%); white-space: nowrap; }
   `;
   document.head.appendChild(style);
