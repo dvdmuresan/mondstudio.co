@@ -872,11 +872,21 @@ html body .mond-consent { font-weight: 500; }
 
 body:has(main > .cta-row:last-child) .foot { margin-top: var(--gutter); }
 @media (max-width: 899px) {
-  .intro-row { margin-top: 28px; gap: 14px; }
-  .intro-row .intro-sub { max-width: 320px; font-size: var(--t-s); line-height: 16px; }
-  .features .feature, .features .feature:nth-child(even) { grid-template-areas: "title title" "desc desc" "m1 m2" "meta meta"; row-gap: 0; }
-  .features .feature__info, .features .feature__foot { display: contents; }
-  .features .feature__title { grid-area: title; margin: 0 0 12px; }
-  .features .feature__desc { grid-area: desc; margin: 0 0 18px; }
-  .features .feature__foot .feature__meta { grid-area: meta; margin: 0; padding-top: 14px; }
+  /* intro: headline and studio text run on as one paragraph */
+  .intro-row { display: block; margin: 22px var(--g) 0; font-family: var(--font-display); font-size: var(--t-m); line-height: 20px; font-weight: 500; letter-spacing: var(--track-head); color: var(--ink); }
+  .intro-row .intro, .intro-row .intro-sub { display: inline; width: auto; max-width: none; margin: 0; font: inherit; letter-spacing: inherit; color: inherit; text-wrap: wrap; text-box: normal; }
+  .intro-row .intro .line, .intro-row .intro .line > span { display: inline; margin: 0; padding: 0; color: inherit; text-box: normal; }
+  .features { margin-top: 112px; }
+  /* selected work: title, motto, images, description */
+  .features .feature, .features .feature:nth-child(even) { grid-template-areas: "title title" "motto motto" "m1 m2" "desc desc"; row-gap: 0; }
+  .features .feature__info, .features .feature__foot, .features .feature__meta, .features .feature__meta > span { display: contents; }
+  .features .feature__picto, .features .feature__tags { display: none; }
+  .features .feature__title, .features .feature__motto { font-family: var(--font-display); font-size: var(--t-m); line-height: 18px; font-weight: 500; letter-spacing: var(--track-head); text-box: normal; }
+  .features .feature__title { grid-area: title; margin: 0; }
+  .features .feature__motto { grid-area: motto; margin: 0 0 18px; color: var(--muted-3); }
+  .features .feature__desc { grid-area: desc; margin: 14px 0 0; }
+  /* services: names only, all in black */
+  .services { grid-template-areas: "label" "list" "card"; }
+  .services .services__desc { display: none; }
+  .services .services__list button { color: var(--black); }
 }
