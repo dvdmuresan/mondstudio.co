@@ -869,3 +869,14 @@ html body .mond-consent { font-weight: 500; }
   .services { margin-top: calc(210 * var(--u)); }
   .cta-row { margin-top: calc(184 * var(--u)); }
 }
+
+body:has(main > .cta-row:last-child) .foot { margin-top: var(--gutter); }
+@media (max-width: 899px) {
+  .intro-row { margin-top: 28px; gap: 14px; }
+  .intro-row .intro-sub { max-width: 320px; font-size: var(--t-s); line-height: 16px; }
+  .features .feature, .features .feature:nth-child(even) { grid-template-areas: "title title" "desc desc" "m1 m2" "meta meta"; row-gap: 0; }
+  .features .feature__info, .features .feature__foot { display: contents; }
+  .features .feature__title { grid-area: title; margin: 0 0 12px; }
+  .features .feature__desc { grid-area: desc; margin: 0 0 18px; }
+  .features .feature__foot .feature__meta { grid-area: meta; margin: 0; padding-top: 14px; }
+}
