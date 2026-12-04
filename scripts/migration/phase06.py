@@ -2,6 +2,7 @@
 import html
 import json
 import re
+import shutil
 from pathlib import Path
 
 CONFIG = json.loads(Path(__file__).with_name('phase06.json').read_text())
@@ -9,6 +10,13 @@ STREET = 'Calea Dorobanților 38'
 POSTCODE = '400394'  # confirmed by the owner, 3 December 2026
 # Phones: v2.js (deferred) swaps the header for logo + menu button. Until it has run, the
 # first painted frame of a new page showed the desktop tabs, so draw the final header at once.
+# Home, first selected project (desktop): one big image and one smaller, aligned to the top.
+LEAD_CSS = """
+@media (min-width: 900px) {
+  .features .feature--lead { --c1: 1.7fr; --c2: .55fr; }
+  .features .feature--lead .feature__media .media:last-child { height: calc(max(300px, 30.5vw) * .6); }
+}
+"""
 MOBILE_NAV_CSS = """
 html body .mond-consent { font-weight: 500; }
 @media (max-width: 899px) {
@@ -139,6 +147,92 @@ def footer_links(page):
     return page
 
 
+# Home, selected work: Megamontaj replaces Dream Ville and RE:MIND shows the owner's two photographs (4 December 2026).
+SANITY = 'https://cdn.sanity.io/images/sij01e0v/production/'
+MEGA = f"""<article class="feature feature--pair">
+        <div class="feature__media">
+          <a class="media media--logo" href="/megamontaj/" data-reveal="mask" aria-label="Megamontaj"><img src="/assets/images/posters/megamontaj/brand-motion.jpg" alt="Megamontaj animated brand symbol and wordmark" loading="lazy" /><video data-src="https://cdn.sanity.io/files/sij01e0v/production/8b8fd787f1d95405902c03e023ded9c06d171b12.mp4" muted loop playsinline preload="none" data-autoplay aria-hidden="true"></video></a>
+          <a class="media" href="/megamontaj/" data-reveal="mask" tabindex="-1" aria-hidden="true"><img src="{SANITY}e504d3497507104b0b9e15ce736c85e71845a08d-2400x3000.jpg?w=1200&amp;auto=format&amp;q=85" alt="Black Megamontaj business cards with a white wordmark" loading="lazy" /></a>
+        </div>
+        <div class="feature__info">
+          <h2 class="feature__title" data-reveal="up"><a href="/megamontaj/">Megamontaj</a></h2>
+          <div class="feature__foot">
+            <p class="feature__desc" data-reveal="up">Megamontaj is a construction company based in Târgu Mureș, Romania. The project brings rebranding and web development into a single visual system.</p>
+            <a class="feature__meta" href="/megamontaj/" data-reveal="up">
+              <img class="feature__picto" src="{SANITY}7786e0a859f720253c6d542455f23060cee218ae-1080x1349.jpg?w=120&amp;h=120&amp;fit=crop&amp;auto=format" alt="Megamontaj M symbol" width="40" height="40" loading="lazy" />
+              <span><span class="feature__motto">Rebranding &amp; Web Development</span><span class="feature__tags">2026, Construction</span></span>
+            </a>
+          </div>
+        </div>
+      </article>"""
+REMIND_DIR = '/assets/site/media/media/images/re-mind/'
+REMIND_SWAPS = (
+    (rf'src="{REMIND_DIR}re-mind-modular-card-boxes-and-lids.webp"[^>]*?height="1601"',
+     'src="/assets/site/img/home-re-mind-calendar.webp" alt="RE:MIND cardboard calendar with blue hanging straps" width="1800" height="1303"'),
+    (rf'src="{REMIND_DIR}re-mind-card-box-interaction.webp"[^>]*?height="2400"',
+     f'src="{REMIND_DIR}re-mind-reflection-toolkit-overview.webp" srcset="{REMIND_DIR}re-mind-reflection-toolkit-overview-mobile.webp 900w, {REMIND_DIR}re-mind-reflection-toolkit-overview.webp 2000w" sizes="(min-width: 900px) 30vw, 50vw" alt="RE:MIND toolkit parts, calendar, boxes and cards laid out" width="2000" height="2000"'),
+)
+HOME_CSS = """
+.features .feature--wide { --c1: 1.35fr; --c2: 1fr; --a1: 6 / 5; --a2: 8 / 9; }
+"""
+
+
+
+# Home, Megamontaj: the left media is the animated logo. The film is 16:9, so it is
+# contained on its own red rather than cropped to the near-square pane.
+LOGO_CSS = """
+.features .media--logo { background: #c40004; }
+.features .media--logo img, .features .media--logo video { object-fit: contain; }
+.features .media--logo:has(video.is-playing) img { opacity: 0; } /* the darker poster would show as a hairline */
+"""
+
+# Home opens on the hero film alone; the header then arrives. Skipped for reduced motion, for page
+# transitions (the header stays on top of the sheet) and as soon as the visitor scrolls or tabs.
+HERO_INTRO = """<script>
+    (() => {
+      const root = document.documentElement;
+      if (root.dataset.arriving || matchMedia('(prefers-reduced-motion: reduce)').matches || !Element.prototype.animate) return;
+      root.classList.add('hero-intro');
+      let done = false, timer;
+      const show = (animate) => {
+        if (done) return;
+        done = true; clearTimeout(timer);
+        const bar = document.querySelector('.bar');
+        root.classList.remove('hero-intro');
+        if (!bar || !animate) return;
+        const phone = matchMedia('(max-width: 899px)').matches;
+        [...bar.children].forEach((el, i) => el.animate(
+          [{ opacity: 0, translate: `0 ${phone ? -18 : 28}px` }, { opacity: 1, translate: '0 0' }],
+          { duration: 900, delay: i * 110, easing: 'cubic-bezier(.23, 1, .32, 1)', fill: 'backwards' }));
+      };
+      const wait = (ms) => { clearTimeout(timer); timer = setTimeout(() => show(true), ms); };
+      addEventListener('DOMContentLoaded', () => {
+        if (scrollY > 10) return show(false);
+        const video = document.querySelector('.hero__video');
+        wait(2600); // never wait long for a slow film
+        if (!video) return;
+        if (!video.paused && video.currentTime > 0) wait(1100);
+        else video.addEventListener('playing', () => wait(1100), { once: true });
+      });
+      addEventListener('scroll', () => { if (scrollY > 10) show(true); }, { passive: true });
+      addEventListener('keydown', (e) => { if (e.key === 'Tab') show(false); });
+      setTimeout(() => show(false), 5000);
+    })();
+  </script>
+"""
+INTRO_CSS = """
+.hero-intro .bar > *, .hero-intro .bar::after { opacity: 0; pointer-events: none; }
+"""
+
+def home_features(page):
+    page, found = re.subn(r'<article class="feature feature--pair">.*?</article>', lambda m: MEGA, page, flags=re.S)
+    assert found == 1, 'Phase 06 expected one paired feature on the home page'
+    for pattern, new in REMIND_SWAPS:
+        page, found = re.subn(pattern, lambda m: new, page, flags=re.S)
+        assert found == 1, f'Phase 06 expected one RE:MIND home image: {pattern}'
+    return page
+
+
 def enrich_all(root, pages):
     assets = root / 'assets/site'
     for name, css in (('v2.css', FOOTER_CSS), ('v2-pages.css', ABOUT_CSS)):
@@ -146,6 +240,11 @@ def enrich_all(root, pages):
             handle.write(css)
     with (assets / 'v2.css').open('a') as handle:
         handle.write(MOBILE_NAV_CSS)
+        handle.write(LEAD_CSS)
+        handle.write(HOME_CSS)
+        handle.write(LOGO_CSS)
+        handle.write(INTRO_CSS)
+    shutil.copyfile(Path(__file__).with_name('phase06-assets') / 'home-re-mind-calendar.webp', assets / 'img/home-re-mind-calendar.webp')
     transition = assets / 'v2-transition.js'
     anchor = "  const root = document.documentElement;\n"
     transition.write_text(replace(transition.read_text(), anchor, anchor + MOBILE_NAV_JS))
@@ -164,6 +263,11 @@ def enrich_all(root, pages):
     for slug, page in pages.items():
         page = footer_links(page)
         page = replace(page, *FONT_WEIGHTS)
+        # No flash of the fallback font on a new page: wait for the webfont (max 3 s) before painting text.
+        page = replace(page, 'wght@400;500;600&display=swap', 'wght@400;500;600&display=block')
+        if 'class="feature feature--pair"' in page:
+            page = home_features(page)
+            page = replace(page, '</head>', HERO_INTRO + '</head>')
         page = replace(page, MAPS_OLD, MAPS)
         page = replace(page, '>Dorobantilor 38<br />Cluj-Napoca', f'>{STREET}<br />Cluj-Napoca')
         if slug == 'about':
