@@ -48,6 +48,7 @@
     "visual-identity-art-direction": "WebPage"
   },
   "projects": {
+    "walk-with-me": {"creator": "Muresan David"},
     "dream-ville-software": {
       "creator": "studio",
       "contributor": [
@@ -127,6 +128,7 @@
     }
   },
   "share_images": {
+    "walk-with-me": "assets/site/media/media/work-posters/walk-with-me-work-poster.webp",
     "default": "assets/images/posters/mond-showreel.webp",
     "": "assets/images/posters/mond-showreel.webp",
     "about": "assets/images/studio/workspace.jpg",
