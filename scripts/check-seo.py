@@ -61,7 +61,7 @@ def strings(value):
             yield from strings(item)
 
 
-def validate(root=ROOT):
+def validate(root=ROOT, mode='production'):
     errors = []
     def require(condition, message):
         if not condition:
@@ -80,7 +80,8 @@ def validate(root=ROOT):
         require(page.canonical == [canonical], f'{path}: expected one canonical {canonical}')
         require(page.og == [canonical], f'{path}: expected one matching og:url')
         noindex = any({'noindex', 'none'} & set(re.split(r'[\s,]+', value)) for value in page.robots)
-        require(noindex == (path in UNPUBLISHED), f'{path}: unexpected indexability')
+        expected_noindex = path in UNPUBLISHED if mode == 'production' else True
+        require(noindex == expected_noindex, f'{path}: unexpected indexability for {mode}')
         require(not page.refresh, f'{path}: preferred page must not meta-refresh')
     for path, page in legacy.items():
         target = path[:-5] + '/'
@@ -112,8 +113,11 @@ def validate(root=ROOT):
 
 
 if __name__ == '__main__':
-    errors, pages, legacy = validate()
+    mode = 'development' if sys.argv[1:] == ['--development'] else 'production'
+    if sys.argv[1:] not in ([], ['--development']):
+        sys.exit('usage: check-seo.py [--development]')
+    errors, pages, legacy = validate(mode=mode)
     if errors:
         print('\n'.join(errors))
         sys.exit(1)
-    print(f'PASS: {pages} preferred pages, {legacy} legacy redirects; canonical, sitemap, URL references and publication controls consistent.')
+    print(f'PASS ({mode}): {pages} preferred pages, {legacy} legacy redirects; canonical, sitemap, URL references and publication controls consistent.')

@@ -3,307 +3,132 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <base href="/">
   <title>MOND:STUDIO — Olivo Bistro</title>
   <meta name="description" content="Brand repositioning, visual identity and art direction for Olivo Bistro in Cluj-Napoca, creating a clearer distinction within the wider Olivo brand." />
-  <meta name="robots" content="noindex, follow">
-  <meta name="theme-color" content="#f7f7f7" />
+  <meta name="robots" content="noindex, follow" />
   <link rel="canonical" href="https://www.mondstudio.co/olivo-bistro/" />
-  <meta property="og:type" content="article" />
-  <meta property="og:title" content="Olivo Bistro — MOND:STUDIO" />
-  <meta property="og:description" content="A new symbol and visual direction for Olivo Bistro, designed to strengthen its identity and distinguish it from Olivo’s specialty-coffee locations." />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="MOND:STUDIO" />
+  <meta property="og:title" content="MOND:STUDIO — Olivo Bistro" />
+  <meta property="og:description" content="Brand repositioning, visual identity and art direction for Olivo Bistro in Cluj-Napoca, creating a clearer distinction within the wider Olivo brand." />
   <meta property="og:url" content="https://www.mondstudio.co/olivo-bistro/" />
-  <meta property="og:image" content="https://www.mondstudio.co/assets/images/placeholders/olivo-landscape.svg" />
+  <meta property="og:image" content="https://www.mondstudio.co/assets/site/social/mond-showreel.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="MOND:STUDIO showreel collage of project artwork" />
   <meta name="twitter:card" content="summary_large_image" />
-  <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "CreativeWork",
-      "name": "Olivo Bistro",
-      "url": "https://www.mondstudio.co/olivo-bistro/",
-      "description": "Brand repositioning, visual identity and art direction for Olivo Bistro in Cluj-Napoca, creating a clearer distinction within the wider Olivo brand.",
-      "image": "https://www.mondstudio.co/assets/images/placeholders/olivo-landscape.svg",
-      "creator": {
-        "@id": "https://www.mondstudio.co/#organization"
-      },
-      "locationCreated": "Cluj-Napoca, Romania"
-    }
-  </script>
-  <link rel="preconnect" href="https://use.typekit.net" />
-  <link rel="stylesheet" href="https://use.typekit.net/rsz0lck.css" />
-  <link rel="stylesheet" href="https://use.typekit.net/xhp4yar.css" />
-  <link rel="stylesheet" href="https://use.typekit.net/did4gvj.css" />
+  <meta name="twitter:title" content="MOND:STUDIO — Olivo Bistro" />
+  <meta name="twitter:description" content="Brand repositioning, visual identity and art direction for Olivo Bistro in Cluj-Napoca, creating a clearer distinction within the wider Olivo brand." />
+  <meta name="twitter:image" content="https://www.mondstudio.co/assets/site/social/mond-showreel.jpg" />
+  <meta name="twitter:image:alt" content="MOND:STUDIO showreel collage of project artwork" />
   <link rel="icon" type="image/png" href="/assets/icons/favicon.png" />
-  <script>
-    try {
-      const transitionState = sessionStorage.getItem('mond:work-to-intermezzo');
-      if (transitionState) {
-        document.documentElement.classList.add('project-entry-transition');
-      }
-    } catch (error) {
-      // Ignore storage failures; the page still loads normally.
-    }
-  </script>
-  <link rel="stylesheet" href="/assets/css/project-page.css?v=20260924-native-scroll" />
-  <link rel="stylesheet" href="/assets/css/site-common.css?v=20260921-project-lines" />
-  <script>document.documentElement.classList.add("mond-project-page");</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Stack+Sans+Text:wght@400;500;600&display=swap" />
+  <link rel="stylesheet" href="/assets/site/v2.css?v=20261203-glass" />
+  <link rel="stylesheet" href="/assets/site/v2-pages.css?v=20261203-fefefe" />
+  <link rel="preload" as="image" href="/assets/site/img/mond-studio-logo.svg" />
+  <link rel="expect" href="#bar-end" blocking="render" />
+  <script src="/assets/site/v2-transition.js?v=20261203-glass"></script>
+  <script src="/assets/site/v2-motion.js?v=20261203-sweep"></script>
+  <link rel="stylesheet" href="/assets/site/phase04/consent.css" />
+  <script type="module" src="/assets/site/phase04/index.js"></script>
 </head>
-<body data-theme="light">
-  <div class="case-page-transition" id="case-page-transition" aria-hidden="true">
-    <div class="case-page-transition__panel"></div>
-  </div>
-  <script>
-    (() => {
-      const root = document.documentElement;
-      const revealHeroText = () => {
-        const items = Array.from(document.querySelectorAll('.hero-text-drop'));
-        if (!items.length) return;
-
-        items.forEach((item, index) => {
-          window.setTimeout(() => {
-            item.classList.add('is-visible');
-          }, index * 160);
-        });
-      };
-
-      if (!root.classList.contains('project-entry-transition')) return;
-
-      const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-      try {
-        JSON.parse(sessionStorage.getItem('mond:work-to-intermezzo') || '{}');
-      } catch (error) {
-        // The transition can continue without persisted state.
-      }
-
-      if (prefersReducedMotion) {
-        root.classList.remove('project-entry-transition');
-        revealHeroText();
-        try {
-          sessionStorage.removeItem('mond:work-to-intermezzo');
-        } catch (error) {}
-        return;
-      }
-
-      window.setTimeout(() => {
-        root.classList.add('is-panel-exiting');
-      }, 40);
-
-      window.setTimeout(() => {
-        root.classList.add('is-project-entry-ready');
-        revealHeroText();
-      }, 220);
-
-      window.setTimeout(() => {
-        root.classList.add('is-case-reveal-ready');
-        window.dispatchEvent(new CustomEvent('mond:intermezzo-entry-reveal'));
-      }, 340);
-
-      window.setTimeout(() => {
-        root.classList.remove('project-entry-transition');
-        root.classList.remove('is-panel-exiting');
-        root.classList.remove('is-project-entry-ready');
-        root.classList.remove('is-case-reveal-ready');
-        try {
-          sessionStorage.removeItem('mond:work-to-intermezzo');
-        } catch (error) {}
-      }, 900);
-    })();
-  </script>
-  <script>
-    document.addEventListener('DOMContentLoaded', () => {
-      const root = document.documentElement;
-      if (root.classList.contains('project-entry-transition')) return;
-
-      const items = Array.from(document.querySelectorAll('.hero-text-drop'));
-      items.forEach((item, index) => {
-        window.setTimeout(() => {
-          item.classList.add('is-visible');
-        }, 120 + index * 160);
-      });
-    });
-  </script>
-  <header class="hero">
-    <div class="hero__overlay is-visible" id="hero-overlay" aria-hidden="false">
-      <div class="hero__top">
-        <a class="hero__brand hero-text-drop" href="/" aria-label="MOND : STUDIO home">
-          <img class="hero__brand-image" src="/assets/icons/mond-logo-black.svg" alt="MOND : STUDIO" width="590" height="63" decoding="async" />
-          <span class="hero__brand-project" aria-hidden="true">OLIVO BISTRO</span>
-        </a>
-        <button class="hero__menu-toggle" id="hero-menu-toggle" type="button" aria-controls="hero-primary-nav" aria-expanded="false" aria-label="Open menu">
-          <span class="hero__menu-icon" aria-hidden="true">:</span>
-        </button>
-        <nav class="hero__nav" id="hero-primary-nav" aria-label="Primary navigation">
-          <a href="/work/"><span class="hero__nav-word">WORK</span></a>
-      <a href="/services/"><span class="hero__nav-word">SERVICES</span></a>
-          <a href="/about/"><span class="hero__nav-word">ABOUT</span></a>
-          <a href="https://cal.eu/mondstudio"><span class="hero__nav-word">CONTACT</span></a>
-          <a class="hero__nav-talk" href="https://cal.eu/mondstudio"><span class="hero__nav-word">LET'S</span> <span class="hero__nav-word">TALK</span></a>
-        </nav>
-      </div>
-    </div>
+<body id="top" class="page page--case" data-root="/">
+  <header class="bar" data-intro>
+    <a class="bar__brand" href="/" aria-label="MOND:STUDIO home">
+      <img decoding="sync" fetchpriority="high" src="/assets/site/img/mond-studio-logo.svg" alt="MOND : STUDIO" width="567.54" height="62" />
+    </a>
+    <nav class="pill" aria-label="Primary">
+      <a class="pill__item pill__item--home" href="/"><span>Home</span></a>
+      <a class="pill__item is-active" aria-current="page" href="/work/"><span>Work</span></a>
+      <a class="pill__item" href="/about/"><span>About</span></a>
+      <a class="pill__item" href="/services/"><span>Services</span></a>
+    </nav>
+    <a class="btn bar__contact" href="https://cal.eu/mondstudio">Contact</a>
   </header>
-
-  <script>
-    (function () {
-      const header = document.querySelector('.hero__top');
-      const menuToggle = document.getElementById('hero-menu-toggle');
-      const nav = document.getElementById('hero-primary-nav');
-
-      if (!header || !menuToggle || !nav) return;
-
-      let closingTimer;
-
-      const setMenuOpen = (isOpen) => {
-        window.clearTimeout(closingTimer);
-        menuToggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
-        menuToggle.setAttribute('aria-label', isOpen ? 'Close menu' : 'Open menu');
-
-        if (isOpen) {
-          header.classList.remove('is-open');
-          header.classList.remove('is-closing');
-          header.classList.add('is-preopening');
-          nav.getBoundingClientRect();
-          window.requestAnimationFrame(() => {
-            header.classList.remove('is-preopening');
-            header.classList.add('is-open');
-          });
-        } else {
-          header.classList.remove('is-preopening');
-          header.classList.toggle('is-closing', header.classList.contains('is-open'));
-          header.classList.remove('is-open');
-          closingTimer = window.setTimeout(() => {
-            header.classList.remove('is-closing');
-          }, 340);
-        }
-      };
-
-      menuToggle.addEventListener('click', () => {
-        setMenuOpen(!header.classList.contains('is-open'));
-      });
-
-      nav.addEventListener('click', (event) => {
-        if (event.target.closest('a')) {
-          setMenuOpen(false);
-        }
-      });
-
-      document.addEventListener('keydown', (event) => {
-        if (event.key === 'Escape') {
-          setMenuOpen(false);
-        }
-      });
-
-      const updateScrolledState = () => {
-        document.body.classList.toggle('has-scrolled', window.scrollY > 0);
-      };
-
-      updateScrolledState();
-      window.addEventListener('scroll', updateScrolledState, { passive: true });
-    })();
+  <span id="bar-end" hidden></span>
+  <main>
+    <div class="project">
+      <aside class="info" aria-label="Project information">
+        <div class="info__top"><a class="ibtn" href="/work/">← All work</a></div>
+        <h1 class="info__title"><span>Olivo Bistro</span></h1>
+        <dl class="info__meta"><div><dt>Client</dt><dd>Olivo Bistro</dd></div><div><dt>Project</dt><dd>Olivo Bistro</dd></div><div><dt>Year</dt><dd>2024</dd></div><div><dt>Location</dt><dd>Cluj-Napoca, Romania</dd></div><div><dt>Project Type</dt><dd>Brand Repositioning</dd></div><div><dt>Services</dt><dd>Branding, Visual Identity, Art Direction, Graphic Design</dd></div><div><dt>Industry</dt><dd>Hospitality, Food &amp; Beverage</dd></div></dl>
+        <div class="info__body">
+          <div class="info__text" id="info-text">
+            <h2 class="cs-text__label">Project</h2>
+      <p class="cs-text__body">Olivo Bistro is part of an established hospitality brand in Cluj-Napoca, operating in a context where the Olivo name was already strongly associated with specialty coffee. As the bistro developed its own offer and character, the brand needed a clearer visual identity that could distinguish the restaurant experience from the other Olivo locations in the city. The project focused on strengthening this differentiation while preserving the recognition and existing equity of the Olivo name.</p>
+      <h2 class="cs-text__label">Approach</h2>
+      <p class="cs-text__body">MOND:STUDIO approached the project as a strategic brand repositioning. A new symbol was introduced alongside the existing logotype to give Olivo Bistro a more distinctive and recognizable visual signature, while a refreshed graphic direction was developed for the menu and supporting communication. The resulting identity creates a clearer separation between the bistro and Olivo’s specialty-coffee locations, giving the restaurant a more autonomous presence while maintaining a visible connection to the wider Olivo brand.</p>
+      <h2 class="cs-text__label">Credits</h2>
+      <dl class="cs-credits"><dt>Art Direction</dt><dd>David Muresan</dd><dt>Logo Design</dt><dd>David Muresan</dd><dt>Graphic Design</dt><dd>Cristian Tohătan</dd></dl>
+          </div>
+          <button class="ibtn info__more" type="button" aria-expanded="false" aria-controls="info-text" aria-label="Show full description" hidden>+</button>
+        </div>
+        <script>
+/* Case studies: the info card shows the first paragraph; + opens the full text. */
+(() => {
+  const more = document.querySelector('.info__more');
+  if (!more) return;
+  const info = more.closest('.info');
+  const text = info.querySelector('.info__text');
+  info.classList.add('is-collapsible');
+  const first = text.children[1];
+  more.hidden = !(text.children.length > 2 || (first && first.scrollHeight > first.clientHeight + 1));
+  more.addEventListener('click', () => {
+    const open = info.classList.toggle('open');
+    more.textContent = open ? '−' : '+';
+    more.setAttribute('aria-expanded', open);
+    more.setAttribute('aria-label', open ? 'Show less' : 'Show full description');
+  });
+})();
   </script>
-
-  <main class="case-main" id="about" data-theme-target>
-    <section class="case-section">
-      <div class="case-heading">
-        <h1 class="case-intro__copy case-reveal" style="--reveal-delay: 40ms;">Olivo Bistro</h1>
-        <dl class="case-mobile-info case-reveal" style="--reveal-delay: 100ms;">
-          <div class="case-mobile-info__item">
-            <dt>Client:</dt>
-            <dd>
-              Olivo Bistro
-            </dd>
-          </div>
-          <div class="case-mobile-info__item">
-            <dt>Project:</dt>
-            <dd>Olivo Bistro</dd>
-          </div>
-          <div class="case-mobile-info__item">
-            <dt>Year:</dt>
-            <dd>2024</dd>
-          </div>
-          <div class="case-mobile-info__item">
-            <dt>Location:</dt>
-            <dd>Cluj-Napoca, Romania</dd>
-          </div>
-          <div class="case-mobile-info__item">
-            <dt>Project Type:</dt>
-            <dd>Brand Repositioning</dd>
-          </div>
-          <div class="case-mobile-info__item">
-            <dt>Services:</dt>
-            <dd>Branding, Visual Identity, Art Direction, Graphic Design</dd>
-          </div>
-          <div class="case-mobile-info__item">
-            <dt>Industry:</dt>
-            <dd>Hospitality, Food &amp; Beverage</dd>
-          </div>
-        </dl>
-      </div>
-      <div class="case-gallery">
-        <figure class="case-gallery__wide case-gallery__image case-media-reveal" style="--reveal-delay: 220ms;">
-          <img src="/assets/images/placeholders/olivo-landscape.svg" alt="Olivo Bistro artwork placeholder" width="1600" height="900" loading="eager" fetchpriority="high" decoding="async" />
-        </figure>
-        <figure class="case-gallery__item case-gallery__image case-media-reveal" style="--reveal-delay: 360ms;">
-          <img src="/assets/images/placeholders/olivo-portrait.svg" alt="Olivo Bistro portrait artwork placeholder" width="1080" height="1350" loading="lazy" decoding="async" />
-        </figure>
-      </div>
-      <div class="case-description-row">
-        <div class="case-description case-reveal">
-          <h2 class="case-project-nav__label" style="margin: 0 0 8px;">Project</h2>
-          <p style="margin: 0;">Olivo Bistro is part of an established hospitality brand in Cluj-Napoca, operating in a context where the Olivo name was already strongly associated with specialty coffee. As the bistro developed its own offer and character, the brand needed a clearer visual identity that could distinguish the restaurant experience from the other Olivo locations in the city. The project focused on strengthening this differentiation while preserving the recognition and existing equity of the Olivo name.</p>
-          <h2 class="case-project-nav__label" style="margin: 24px 0 8px;">Approach</h2>
-          <p style="margin: 0;">MOND:STUDIO approached the project as a strategic brand repositioning. A new symbol was introduced alongside the existing logotype to give Olivo Bistro a more distinctive and recognizable visual signature, while a refreshed graphic direction was developed for the menu and supporting communication. The resulting identity creates a clearer separation between the bistro and Olivo’s specialty-coffee locations, giving the restaurant a more autonomous presence while maintaining a visible connection to the wider Olivo brand.</p>
-        </div>
-        <dl class="case-credits case-reveal" style="--reveal-delay: 160ms;">
-          <dt class="case-credit-label">Art Direction</dt><dd>David Muresan</dd>
-          <dt class="case-credit-label">Logo Design</dt><dd>David Muresan</dd>
-          <dt class="case-credit-label">Graphic Design</dt><dd>Cristian Tohătan</dd>
-        </dl>
-      </div>
-      <nav class="case-project-nav case-project-nav--portal case-reveal" aria-label="Project navigation" style="--reveal-delay: 220ms;">
-        <div class="case-project-nav__item">
-          <a class="case-project-nav__button" href="/maier-jewelry/" data-cursor-image="https://cdn.sanity.io/images/sij01e0v/production/d5101e74b1da29182b261d9c82bdc53bfcdbfa1a-1920x1080.jpg?w=1920&fit=max&auto=format&q=90" aria-label="Previous project: Maier Jewelry"><span class="case-project-nav__arrow" aria-hidden="true">←</span><span class="case-project-nav__title">MAIER JEWELRY</span></a>
-        </div>
-        <div class="case-project-nav__item case-project-nav__item--next">
-          <a class="case-project-nav__button" href="/marty-restaurants/" data-cursor-image="https://cdn.sanity.io/images/sij01e0v/production/8663119947a67b51fdc542ad2f0bf8a6dc02b67f-4000x2250.jpg?w=1920&fit=max&auto=format&q=90" aria-label="Next project: Marty Restaurants"><span class="case-project-nav__title">MARTY RESTAURANTS</span><span class="case-project-nav__arrow" aria-hidden="true">→</span></a>
-        </div>
-      </nav>
-      <div class="case-project-cursor" aria-hidden="true"></div>
-    </section>
+      </aside>
+      <section class="shots" aria-label="Olivo Bistro images">
+        <div class="shots__full"><figure class="media" style="--ar:1.7778" data-reveal="mask"><img src="/assets/images/placeholders/olivo-landscape.svg" alt="Olivo Bistro artwork placeholder" width="1600" height="900" loading="eager" decoding="async" /></figure></div>
+        <div class="shots__full shots__solo"><figure class="media" style="--ar:0.8000" data-reveal="mask"><img src="/assets/images/placeholders/olivo-portrait.svg" alt="Olivo Bistro portrait artwork placeholder" width="1080" height="1350" loading="lazy" decoding="async" /></figure></div>
+      </section>
+    </div>
+    <nav class="project-pager" aria-label="More projects"><a class="project-pager__prev" href="/maier-jewelry/"><span>Previous project</span><b>← Maier Jewelry</b></a><a class="project-pager__next" href="/marty-restaurants/"><span>Next project</span><b>Marty Restaurants →</b></a></nav>
   </main>
 
-  <div class="image-lightbox" id="image-lightbox" role="dialog" aria-modal="true" aria-label="Olivo Bistro image slideshow" aria-hidden="true">
-    <button class="image-lightbox__button image-lightbox__close" type="button" aria-label="Close image slideshow">x</button>
-    <button class="image-lightbox__button image-lightbox__prev" type="button" aria-label="Previous image">&lsaquo;</button>
-    <div class="image-lightbox__stage">
-      <img class="image-lightbox__image" src="" alt="" decoding="async" />
-    </div>
-    <button class="image-lightbox__button image-lightbox__next" type="button" aria-label="Next image">&rsaquo;</button>
-    <div class="image-lightbox__counter" aria-live="polite"></div>
-  </div>
-
-  <footer class="site-footer footer-section visible" id="footer-section" aria-hidden="false">
-    <div class="footer-content">
-      <div class="footer-brand-minimal" aria-label="MOND : STUDIO">
-        <span class="footer-brand-minimal__logo" aria-hidden="true"></span>
+  <footer class="foot">
+    <div class="foot__grid">
+      <div class="foot__about">
+        <p class="foot__lead">Design with intention.</p>
+        <!-- TODO: placeholder studio text — replace with final copy -->
+        <p>So we start with questions, not answers. We look closely at the people, the place and the culture around a brand before we draw a single line, and we keep the ideas that still hold up once they meet the real world.</p>
+        <p>MOND:STUDIO is an independent branding and design studio based in Cluj-Napoca, Romania. We work across brand strategy, visual identity, creative direction, graphic design, motion, photography and web development, building coherent brand experiences across physical and digital environments.</p>
+        <p>We are MOND:STUDIO. We make things that are meant to be kept.</p>
       </div>
-      <nav class="footer-social-minimal" aria-label="Footer social links">
-        <a href="https://facebook.com" target="_blank" rel="noopener noreferrer">FACEBOOK</a>
-        <a href="https://www.instagram.com/studio_mond/" target="_blank" rel="noopener noreferrer">INSTAGRAM</a>
-      </nav>
-      <div class="footer-contact-block">
-        Studio — Cluj-Napoca, Romania <span id="ro-clock" aria-label="Cluj-Napoca local time"></span><br>
-        Creative Network — Budapest, Hungary <span id="hu-clock" aria-label="Budapest local time"></span><br>
-        <a class="footer-email" href="mailto:hello@mondstudio.co?subject=Hey%20there!%20I%20would%20like%20to%20work%20with%20you!">hello@mondstudio.co</a>
+      <div class="foot__contact">
+        <a href="mailto:hello@mondstudio.co">hello@mondstudio.co</a>
+        <a href="tel:+40766502401">+40 766 502 401</a>
+        <a class="foot__addr" href="https://maps.google.com/?q=Calea+Doroban%C8%9Bilor+38,+Cluj-Napoca" target="_blank" rel="noopener">Calea Dorobanților 38<br />Cluj-Napoca, Romania</a>
       </div>
-      <div class="footer-copy-minimal">©2026 MOND : STUDIO. All Rights Reserved.</div>
+      <div class="foot__links">
+        <nav class="foot__nav" aria-label="Footer">
+          <a href="https://www.instagram.com/studio_mond/" target="_blank" rel="noopener">Instagram</a>
+          <a href="/work/">Work</a>
+          <a href="/about/">About</a>
+          <a class="foot-services" href="/services/">Services</a>
+          <a href="/start-a-project/">Start a project</a>
+        </nav>
+        <p class="foot__legal">
+          <button type="button" id="mond-consent-open" aria-haspopup="dialog" aria-controls="mond-consent-settings" hidden>Cookie Settings</button>
+          <a href="/privacy/">Privacy policy</a>
+          <a href="/privacy/">Terms and conditions</a>
+          <span class="foot__gap" aria-hidden="true"></span>
+          <span>© 2026 MOND:STUDIO</span>
+        </p>
+      </div>
     </div>
+    <img class="foot__logo" src="/assets/site/img/mond-studio-logo.svg" alt="MOND : STUDIO" width="567.54" height="62" loading="lazy" />
   </footer>
 
-  <script defer src="/assets/js/project-page.js?v=20260921-media-autoplay"></script>
-  <script defer src="/assets/js/media-playback.js?v=20260921-ready-events"></script>
-  <script defer src="/assets/js/site-common.js?v=20260921-project-lines"></script>
-  <script type="module" src="/assets/js/smooth-scroll.js?v=20260921-loading-fix"></script>
+  <script src="/assets/site/v2.js?v=20261203-mmenu" defer></script>
+  <script src="/assets/site/v2-contact.js?v=20261203-glass" defer></script>
+  <script src="/assets/site/v2-pages.js?v=20261203-seven" defer></script>
 </body>
 </html>

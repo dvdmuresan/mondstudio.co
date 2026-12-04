@@ -3,299 +3,142 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <base href="/">
   <title>MOND:STUDIO — Walk with me</title>
-  <meta name="description" content="WALK WITH ME record design by MOND:STUDIO." />
-  <meta name="robots" content="noindex, follow">
-  <meta name="theme-color" content="#f7f7f7" />
+  <meta name="description" content="Walk with Me explores the intersection between visual and auditory practice through a record cover and label design series." />
+  <meta name="robots" content="noindex, follow" />
   <link rel="canonical" href="https://www.mondstudio.co/walk-with-me/" />
-  <meta property="og:type" content="article" />
-  <meta property="og:title" content="WALK WITH ME — MOND:STUDIO" />
-  <meta property="og:description" content="WALK WITH ME record design by MOND:STUDIO." />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="MOND:STUDIO" />
+  <meta property="og:title" content="MOND:STUDIO — Walk with me" />
+  <meta property="og:description" content="Walk with Me explores the intersection between visual and auditory practice through a record cover and label design series." />
   <meta property="og:url" content="https://www.mondstudio.co/walk-with-me/" />
-  <meta property="og:image" content="https://cdn.sanity.io/images/sij01e0v/production/0cec4f0e9b086ae77227d1b98abc052a6c3ece41-6240x3510.jpg?w=1920&amp;fit=max&amp;auto=format&amp;q=90&amp;fm=jpg" />
+  <meta property="og:image" content="https://www.mondstudio.co/assets/site/social/mond-showreel.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="MOND:STUDIO showreel collage of project artwork" />
   <meta name="twitter:card" content="summary_large_image" />
-  <link rel="preconnect" href="https://use.typekit.net" />
-  <link rel="stylesheet" href="https://use.typekit.net/rsz0lck.css" />
-  <link rel="stylesheet" href="https://use.typekit.net/xhp4yar.css" />
-  <link rel="stylesheet" href="https://use.typekit.net/did4gvj.css" />
+  <meta name="twitter:title" content="MOND:STUDIO — Walk with me" />
+  <meta name="twitter:description" content="Walk with Me explores the intersection between visual and auditory practice through a record cover and label design series." />
+  <meta name="twitter:image" content="https://www.mondstudio.co/assets/site/social/mond-showreel.jpg" />
+  <meta name="twitter:image:alt" content="MOND:STUDIO showreel collage of project artwork" />
   <link rel="icon" type="image/png" href="/assets/icons/favicon.png" />
-  <script>
-    try {
-      const transitionState = sessionStorage.getItem('mond:work-to-intermezzo');
-      if (transitionState) {
-        document.documentElement.classList.add('project-entry-transition');
-      }
-    } catch (error) {
-      // Ignore storage failures; the page still loads normally.
-    }
-  </script>
-  <link rel="stylesheet" href="/assets/css/project-page.css?v=20260924-native-scroll" />
-  <link rel="stylesheet" href="/assets/css/site-common.css?v=20260921-project-lines" />
-  <script>document.documentElement.classList.add("mond-project-page");</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Stack+Sans+Text:wght@400;500;600&display=swap" />
+  <link rel="stylesheet" href="/assets/site/v2.css?v=20261203-wwm" />
+  <link rel="stylesheet" href="/assets/site/v2-pages.css?v=20261203-wwm" />
+  <link rel="preload" as="image" href="/assets/site/img/mond-studio-logo.svg" />
+  <link rel="expect" href="#bar-end" blocking="render" />
+  <script src="/assets/site/v2-transition.js?v=20261203-glass"></script>
+  <script src="/assets/site/v2-motion.js?v=20261203-sweep"></script>
+  <link rel="stylesheet" href="/assets/site/phase04/consent.css" />
+  <script type="module" src="/assets/site/phase04/index.js"></script>
 </head>
-<body data-theme="light">
-  <div class="case-page-transition" id="case-page-transition" aria-hidden="true">
-    <div class="case-page-transition__panel"></div>
-  </div>
-  <script>
-    (() => {
-      const root = document.documentElement;
-      const revealHeroText = () => {
-        const items = Array.from(document.querySelectorAll('.hero-text-drop'));
-        if (!items.length) return;
-
-        items.forEach((item, index) => {
-          window.setTimeout(() => {
-            item.classList.add('is-visible');
-          }, index * 160);
-        });
-      };
-
-      if (!root.classList.contains('project-entry-transition')) return;
-
-      const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-      try {
-        JSON.parse(sessionStorage.getItem('mond:work-to-intermezzo') || '{}');
-      } catch (error) {
-        // The transition can continue without persisted state.
-      }
-
-      if (prefersReducedMotion) {
-        root.classList.remove('project-entry-transition');
-        revealHeroText();
-        try {
-          sessionStorage.removeItem('mond:work-to-intermezzo');
-        } catch (error) {}
-        return;
-      }
-
-      window.setTimeout(() => {
-        root.classList.add('is-panel-exiting');
-      }, 40);
-
-      window.setTimeout(() => {
-        root.classList.add('is-project-entry-ready');
-        revealHeroText();
-      }, 220);
-
-      window.setTimeout(() => {
-        root.classList.add('is-case-reveal-ready');
-        window.dispatchEvent(new CustomEvent('mond:intermezzo-entry-reveal'));
-      }, 340);
-
-      window.setTimeout(() => {
-        root.classList.remove('project-entry-transition');
-        root.classList.remove('is-panel-exiting');
-        root.classList.remove('is-project-entry-ready');
-        root.classList.remove('is-case-reveal-ready');
-        try {
-          sessionStorage.removeItem('mond:work-to-intermezzo');
-        } catch (error) {}
-      }, 900);
-    })();
-  </script>
-  <script>
-    document.addEventListener('DOMContentLoaded', () => {
-      const root = document.documentElement;
-      if (root.classList.contains('project-entry-transition')) return;
-
-      const items = Array.from(document.querySelectorAll('.hero-text-drop'));
-      items.forEach((item, index) => {
-        window.setTimeout(() => {
-          item.classList.add('is-visible');
-        }, 120 + index * 160);
-      });
-    });
-  </script>
-  <header class="hero">
-    <div class="hero__overlay is-visible" id="hero-overlay" aria-hidden="false">
-      <div class="hero__top">
-        <a class="hero__brand hero-text-drop" href="/" aria-label="MOND : STUDIO home">
-          <img class="hero__brand-image" src="/assets/icons/mond-logo-black.svg" alt="MOND : STUDIO" width="590" height="63" decoding="async" />
-          <span class="hero__brand-project" aria-hidden="true">WALK WITH ME</span>
-        </a>
-        <button class="hero__menu-toggle" id="hero-menu-toggle" type="button" aria-controls="hero-primary-nav" aria-expanded="false" aria-label="Open menu">
-          <span class="hero__menu-icon" aria-hidden="true">:</span>
-        </button>
-        <nav class="hero__nav" id="hero-primary-nav" aria-label="Primary navigation">
-          <a href="/work/"><span class="hero__nav-word">WORK</span></a>
-      <a href="/services/"><span class="hero__nav-word">SERVICES</span></a>
-          <a href="/about/"><span class="hero__nav-word">ABOUT</span></a>
-          <a href="https://cal.eu/mondstudio"><span class="hero__nav-word">CONTACT</span></a>
-          <a class="hero__nav-talk" href="https://cal.eu/mondstudio"><span class="hero__nav-word">LET'S</span> <span class="hero__nav-word">TALK</span></a>
-        </nav>
-      </div>
-    </div>
+<body id="top" class="page page--case" data-root="/">
+  <header class="bar" data-intro>
+    <a class="bar__brand" href="/" aria-label="MOND:STUDIO home">
+      <img decoding="sync" fetchpriority="high" src="/assets/site/img/mond-studio-logo.svg" alt="MOND : STUDIO" width="567.54" height="62" />
+    </a>
+    <nav class="pill" aria-label="Primary">
+      <a class="pill__item pill__item--home" href="/"><span>Home</span></a>
+      <a class="pill__item is-active" aria-current="page" href="/work/"><span>Work</span></a>
+      <a class="pill__item" href="/about/"><span>About</span></a>
+      <a class="pill__item" href="/services/"><span>Services</span></a>
+    </nav>
+    <a class="btn bar__contact" href="https://cal.eu/mondstudio">Contact</a>
   </header>
-
-  <script>
-    (function () {
-      const header = document.querySelector('.hero__top');
-      const menuToggle = document.getElementById('hero-menu-toggle');
-      const nav = document.getElementById('hero-primary-nav');
-
-      if (!header || !menuToggle || !nav) return;
-
-      let closingTimer;
-
-      const setMenuOpen = (isOpen) => {
-        window.clearTimeout(closingTimer);
-        menuToggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
-        menuToggle.setAttribute('aria-label', isOpen ? 'Close menu' : 'Open menu');
-
-        if (isOpen) {
-          header.classList.remove('is-open');
-          header.classList.remove('is-closing');
-          header.classList.add('is-preopening');
-          nav.getBoundingClientRect();
-          window.requestAnimationFrame(() => {
-            header.classList.remove('is-preopening');
-            header.classList.add('is-open');
-          });
-        } else {
-          header.classList.remove('is-preopening');
-          header.classList.toggle('is-closing', header.classList.contains('is-open'));
-          header.classList.remove('is-open');
-          closingTimer = window.setTimeout(() => {
-            header.classList.remove('is-closing');
-          }, 340);
-        }
-      };
-
-      menuToggle.addEventListener('click', () => {
-        setMenuOpen(!header.classList.contains('is-open'));
-      });
-
-      nav.addEventListener('click', (event) => {
-        if (event.target.closest('a')) {
-          setMenuOpen(false);
-        }
-      });
-
-      document.addEventListener('keydown', (event) => {
-        if (event.key === 'Escape') {
-          setMenuOpen(false);
-        }
-      });
-
-      const updateScrolledState = () => {
-        document.body.classList.toggle('has-scrolled', window.scrollY > 0);
-      };
-
-      updateScrolledState();
-      window.addEventListener('scroll', updateScrolledState, { passive: true });
-    })();
+  <span id="bar-end" hidden></span>
+  <main>
+    <div class="project">
+      <aside class="info" aria-label="Project information">
+        <div class="info__top"><a class="ibtn" href="/work/">← All work</a></div>
+        <h1 class="info__title"><span>WALK WITH ME</span></h1>
+        <dl class="info__meta"><div><dt>Project</dt><dd>WALK WITH ME</dd></div><div><dt>Year</dt><dd>2025</dd></div><div><dt>Client</dt><dd>Personal Project</dd></div><div><dt>Graphic Designer</dt><dd>Muresan David</dd></div><div><dt>Tag</dt><dd>Record Design</dd></div></dl>
+        <div class="info__body">
+          <div class="info__text" id="info-text">
+            <h2 class="cs-text__label">Description</h2>
+      <p class="cs-text__body">Walk with Me is a project that reflects my practice as a creative person and brings together several of the subjects that shape the way I think and work: graphic design, visual identity, music and vinyl culture. At its core, the project explores the relationship between the visual and the auditory, and how a process can move from one medium into another.</p>
+      <p class="cs-text__body">The project consists of a record cover and label design for a series of four samples derived from an original track, Walk with Me, which I produced myself. The first sample is a noise sound created through an experimental process of directly engraving a piece of plexiglass. The engraved surface was recorded, sampled and later incorporated into the final composition of the track.</p>
+      <p class="cs-text__body">Walk with Me therefore functions as both a music project and a reflection on my approach to design. It brings together the things I am interested in and the way I naturally work: collecting references, experimenting with materials, breaking them down into fragments and reconstructing them into something new. The project sits between graphic design and sound, where each medium informs and transforms the other.</p>
+          </div>
+          <button class="ibtn info__more" type="button" aria-expanded="false" aria-controls="info-text" aria-label="Show full description" hidden>+</button>
+        </div>
+        <script>
+/* Case studies: the info card shows the first paragraph; + opens the full text. */
+(() => {
+  const more = document.querySelector('.info__more');
+  if (!more) return;
+  const info = more.closest('.info');
+  const text = info.querySelector('.info__text');
+  info.classList.add('is-collapsible');
+  const first = text.children[1];
+  more.hidden = !(text.children.length > 2 || (first && first.scrollHeight > first.clientHeight + 1));
+  more.addEventListener('click', () => {
+    const open = info.classList.toggle('open');
+    more.textContent = open ? '−' : '+';
+    more.setAttribute('aria-expanded', open);
+    more.setAttribute('aria-label', open ? 'Show less' : 'Show full description');
+  });
+})();
   </script>
-
-  <main class="case-main" id="about" data-theme-target>
-    <section class="case-section">
-      <div class="case-heading">
-        <h1 class="case-intro__copy case-reveal" style="--reveal-delay: 40ms;">WALK WITH ME</h1>
-        <dl class="case-mobile-info case-reveal" style="--reveal-delay: 100ms;">
-          <div class="case-mobile-info__item">
-            <dt>Project:</dt>
-            <dd>WALK WITH ME</dd>
-          </div>
-          <div class="case-mobile-info__item">
-            <dt>Year:</dt>
-            <dd>2023</dd>
-          </div>
-          <div class="case-mobile-info__item">
-            <dt>Tag:</dt>
-            <dd>Record Design</dd>
-          </div>
-        </dl>
-      </div>
-      <div class="case-gallery case-gallery--rows">
-        <div class="case-gallery__row case-gallery__row--1">
-          <figure class="case-gallery__image case-media-reveal" style="--reveal-delay: 220ms;">
-            <img src="https://cdn.sanity.io/images/sij01e0v/production/0cec4f0e9b086ae77227d1b98abc052a6c3ece41-6240x3510.jpg/walk-with-me-open-record-sleeve.jpg?w=1504&amp;fit=max&amp;auto=format&amp;q=90" srcset="https://cdn.sanity.io/images/sij01e0v/production/0cec4f0e9b086ae77227d1b98abc052a6c3ece41-6240x3510.jpg/walk-with-me-open-record-sleeve.jpg?w=416&amp;fit=max&amp;auto=format&amp;q=90 416w, https://cdn.sanity.io/images/sij01e0v/production/0cec4f0e9b086ae77227d1b98abc052a6c3ece41-6240x3510.jpg/walk-with-me-open-record-sleeve.jpg?w=768&amp;fit=max&amp;auto=format&amp;q=90 768w, https://cdn.sanity.io/images/sij01e0v/production/0cec4f0e9b086ae77227d1b98abc052a6c3ece41-6240x3510.jpg/walk-with-me-open-record-sleeve.jpg?w=832&amp;fit=max&amp;auto=format&amp;q=90 832w, https://cdn.sanity.io/images/sij01e0v/production/0cec4f0e9b086ae77227d1b98abc052a6c3ece41-6240x3510.jpg/walk-with-me-open-record-sleeve.jpg?w=1248&amp;fit=max&amp;auto=format&amp;q=90 1248w, https://cdn.sanity.io/images/sij01e0v/production/0cec4f0e9b086ae77227d1b98abc052a6c3ece41-6240x3510.jpg/walk-with-me-open-record-sleeve.jpg?w=1504&amp;fit=max&amp;auto=format&amp;q=90 1504w, https://cdn.sanity.io/images/sij01e0v/production/0cec4f0e9b086ae77227d1b98abc052a6c3ece41-6240x3510.jpg/walk-with-me-open-record-sleeve.jpg?w=1728&amp;fit=max&amp;auto=format&amp;q=90 1728w, https://cdn.sanity.io/images/sij01e0v/production/0cec4f0e9b086ae77227d1b98abc052a6c3ece41-6240x3510.jpg/walk-with-me-open-record-sleeve.jpg?w=1984&amp;fit=max&amp;auto=format&amp;q=90 1984w, https://cdn.sanity.io/images/sij01e0v/production/0cec4f0e9b086ae77227d1b98abc052a6c3ece41-6240x3510.jpg/walk-with-me-open-record-sleeve.jpg?w=2112&amp;fit=max&amp;auto=format&amp;q=90 2112w, https://cdn.sanity.io/images/sij01e0v/production/0cec4f0e9b086ae77227d1b98abc052a6c3ece41-6240x3510.jpg/walk-with-me-open-record-sleeve.jpg?w=2976&amp;fit=max&amp;auto=format&amp;q=90 2976w, https://cdn.sanity.io/images/sij01e0v/production/0cec4f0e9b086ae77227d1b98abc052a6c3ece41-6240x3510.jpg/walk-with-me-open-record-sleeve.jpg?w=3456&amp;fit=max&amp;auto=format&amp;q=90 3456w, https://cdn.sanity.io/images/sij01e0v/production/0cec4f0e9b086ae77227d1b98abc052a6c3ece41-6240x3510.jpg/walk-with-me-open-record-sleeve.jpg?w=3936&amp;fit=max&amp;auto=format&amp;q=90 3936w, https://cdn.sanity.io/images/sij01e0v/production/0cec4f0e9b086ae77227d1b98abc052a6c3ece41-6240x3510.jpg/walk-with-me-open-record-sleeve.jpg?w=4160&amp;fit=max&amp;auto=format&amp;q=90 4160w, https://cdn.sanity.io/images/sij01e0v/production/0cec4f0e9b086ae77227d1b98abc052a6c3ece41-6240x3510.jpg/walk-with-me-open-record-sleeve.jpg?w=5536&amp;fit=max&amp;auto=format&amp;q=90 5536w" sizes="(max-width: 720px) calc(100vw - 20px), max(108vw, 192svh)" data-lightbox-src="https://cdn.sanity.io/images/sij01e0v/production/0cec4f0e9b086ae77227d1b98abc052a6c3ece41-6240x3510.jpg/walk-with-me-open-record-sleeve.jpg?w=3008&amp;fit=max&amp;auto=format&amp;q=90" alt="WALK WITH ME translucent record sleeve held open" width="2400" height="1350" loading="eager" fetchpriority="high" decoding="async" data-lightbox-widths="416,736,800,1088,1376,1504,2080,3008" />
-          </figure>
+      </aside>
+      <section class="shots" aria-label="WALK WITH ME images">
+        <div class="shots__full"><figure class="media" style="--ar:1.7778" data-reveal="mask"><img src="https://cdn.sanity.io/images/sij01e0v/production/0cec4f0e9b086ae77227d1b98abc052a6c3ece41-6240x3510.jpg/walk-with-me-open-record-sleeve.jpg?w=1504&fit=max&auto=format&q=90" srcset="https://cdn.sanity.io/images/sij01e0v/production/0cec4f0e9b086ae77227d1b98abc052a6c3ece41-6240x3510.jpg/walk-with-me-open-record-sleeve.jpg?w=416&amp;fit=max&amp;auto=format&amp;q=90 416w, https://cdn.sanity.io/images/sij01e0v/production/0cec4f0e9b086ae77227d1b98abc052a6c3ece41-6240x3510.jpg/walk-with-me-open-record-sleeve.jpg?w=768&amp;fit=max&amp;auto=format&amp;q=90 768w, https://cdn.sanity.io/images/sij01e0v/production/0cec4f0e9b086ae77227d1b98abc052a6c3ece41-6240x3510.jpg/walk-with-me-open-record-sleeve.jpg?w=832&amp;fit=max&amp;auto=format&amp;q=90 832w, https://cdn.sanity.io/images/sij01e0v/production/0cec4f0e9b086ae77227d1b98abc052a6c3ece41-6240x3510.jpg/walk-with-me-open-record-sleeve.jpg?w=1248&amp;fit=max&amp;auto=format&amp;q=90 1248w, https://cdn.sanity.io/images/sij01e0v/production/0cec4f0e9b086ae77227d1b98abc052a6c3ece41-6240x3510.jpg/walk-with-me-open-record-sleeve.jpg?w=1504&amp;fit=max&amp;auto=format&amp;q=90 1504w, https://cdn.sanity.io/images/sij01e0v/production/0cec4f0e9b086ae77227d1b98abc052a6c3ece41-6240x3510.jpg/walk-with-me-open-record-sleeve.jpg?w=1728&amp;fit=max&amp;auto=format&amp;q=90 1728w, https://cdn.sanity.io/images/sij01e0v/production/0cec4f0e9b086ae77227d1b98abc052a6c3ece41-6240x3510.jpg/walk-with-me-open-record-sleeve.jpg?w=1984&amp;fit=max&amp;auto=format&amp;q=90 1984w, https://cdn.sanity.io/images/sij01e0v/production/0cec4f0e9b086ae77227d1b98abc052a6c3ece41-6240x3510.jpg/walk-with-me-open-record-sleeve.jpg?w=2112&amp;fit=max&amp;auto=format&amp;q=90 2112w, https://cdn.sanity.io/images/sij01e0v/production/0cec4f0e9b086ae77227d1b98abc052a6c3ece41-6240x3510.jpg/walk-with-me-open-record-sleeve.jpg?w=2976&amp;fit=max&amp;auto=format&amp;q=90 2976w, https://cdn.sanity.io/images/sij01e0v/production/0cec4f0e9b086ae77227d1b98abc052a6c3ece41-6240x3510.jpg/walk-with-me-open-record-sleeve.jpg?w=3456&amp;fit=max&amp;auto=format&amp;q=90 3456w, https://cdn.sanity.io/images/sij01e0v/production/0cec4f0e9b086ae77227d1b98abc052a6c3ece41-6240x3510.jpg/walk-with-me-open-record-sleeve.jpg?w=3936&amp;fit=max&amp;auto=format&amp;q=90 3936w, https://cdn.sanity.io/images/sij01e0v/production/0cec4f0e9b086ae77227d1b98abc052a6c3ece41-6240x3510.jpg/walk-with-me-open-record-sleeve.jpg?w=4160&amp;fit=max&amp;auto=format&amp;q=90 4160w, https://cdn.sanity.io/images/sij01e0v/production/0cec4f0e9b086ae77227d1b98abc052a6c3ece41-6240x3510.jpg/walk-with-me-open-record-sleeve.jpg?w=5536&amp;fit=max&amp;auto=format&amp;q=90 5536w" sizes="(max-width: 899px) 100vw, 70vw" alt="WALK WITH ME translucent record sleeve held open" width="2400" height="1350" loading="eager" decoding="async" /></figure></div>
+        <div class="shots__col">
+          <figure class="media" style="--ar:0.8000" data-reveal="mask"><img src="https://cdn.sanity.io/images/sij01e0v/production/28746f88bf8f98ab6254c83ca58367d168c3e3e4-1080x1350.jpg/walk-with-me-rainy-days-poster.jpg?w=1080&fit=max&auto=format&q=90" srcset="https://cdn.sanity.io/images/sij01e0v/production/28746f88bf8f98ab6254c83ca58367d168c3e3e4-1080x1350.jpg/walk-with-me-rainy-days-poster.jpg?w=416&amp;fit=max&amp;auto=format&amp;q=90 416w, https://cdn.sanity.io/images/sij01e0v/production/28746f88bf8f98ab6254c83ca58367d168c3e3e4-1080x1350.jpg/walk-with-me-rainy-days-poster.jpg?w=512&amp;fit=max&amp;auto=format&amp;q=90 512w, https://cdn.sanity.io/images/sij01e0v/production/28746f88bf8f98ab6254c83ca58367d168c3e3e4-1080x1350.jpg/walk-with-me-rainy-days-poster.jpg?w=768&amp;fit=max&amp;auto=format&amp;q=90 768w, https://cdn.sanity.io/images/sij01e0v/production/28746f88bf8f98ab6254c83ca58367d168c3e3e4-1080x1350.jpg/walk-with-me-rainy-days-poster.jpg?w=832&amp;fit=max&amp;auto=format&amp;q=90 832w, https://cdn.sanity.io/images/sij01e0v/production/28746f88bf8f98ab6254c83ca58367d168c3e3e4-1080x1350.jpg/walk-with-me-rainy-days-poster.jpg?w=1080&amp;fit=max&amp;auto=format&amp;q=90 1080w" sizes="(max-width: 700px) 100vw, (max-width: 899px) 50vw, 35vw" alt="Rainy Days WALK WITH ME sample collection poster" width="1080" height="1350" loading="lazy" decoding="async" /></figure>
+          <figure class="media" style="--ar:0.8000" data-reveal="mask"><img src="https://cdn.sanity.io/images/sij01e0v/production/bce89108bcb27fe5aad509bef4b2c26dc4ce302f-4160x5200.jpg/walk-with-me-translucent-sample-pieces.jpg?w=1408&fit=max&auto=format&q=90" srcset="https://cdn.sanity.io/images/sij01e0v/production/bce89108bcb27fe5aad509bef4b2c26dc4ce302f-4160x5200.jpg/walk-with-me-translucent-sample-pieces.jpg?w=384&amp;fit=max&amp;auto=format&amp;q=90 384w, https://cdn.sanity.io/images/sij01e0v/production/bce89108bcb27fe5aad509bef4b2c26dc4ce302f-4160x5200.jpg/walk-with-me-translucent-sample-pieces.jpg?w=416&amp;fit=max&amp;auto=format&amp;q=90 416w, https://cdn.sanity.io/images/sij01e0v/production/bce89108bcb27fe5aad509bef4b2c26dc4ce302f-4160x5200.jpg/walk-with-me-translucent-sample-pieces.jpg?w=512&amp;fit=max&amp;auto=format&amp;q=90 512w, https://cdn.sanity.io/images/sij01e0v/production/bce89108bcb27fe5aad509bef4b2c26dc4ce302f-4160x5200.jpg/walk-with-me-translucent-sample-pieces.jpg?w=768&amp;fit=max&amp;auto=format&amp;q=90 768w, https://cdn.sanity.io/images/sij01e0v/production/bce89108bcb27fe5aad509bef4b2c26dc4ce302f-4160x5200.jpg/walk-with-me-translucent-sample-pieces.jpg?w=832&amp;fit=max&amp;auto=format&amp;q=90 832w, https://cdn.sanity.io/images/sij01e0v/production/bce89108bcb27fe5aad509bef4b2c26dc4ce302f-4160x5200.jpg/walk-with-me-translucent-sample-pieces.jpg?w=992&amp;fit=max&amp;auto=format&amp;q=90 992w, https://cdn.sanity.io/images/sij01e0v/production/bce89108bcb27fe5aad509bef4b2c26dc4ce302f-4160x5200.jpg/walk-with-me-translucent-sample-pieces.jpg?w=1280&amp;fit=max&amp;auto=format&amp;q=90 1280w, https://cdn.sanity.io/images/sij01e0v/production/bce89108bcb27fe5aad509bef4b2c26dc4ce302f-4160x5200.jpg/walk-with-me-translucent-sample-pieces.jpg?w=1408&amp;fit=max&amp;auto=format&amp;q=90 1408w, https://cdn.sanity.io/images/sij01e0v/production/bce89108bcb27fe5aad509bef4b2c26dc4ce302f-4160x5200.jpg/walk-with-me-translucent-sample-pieces.jpg?w=1888&amp;fit=max&amp;auto=format&amp;q=90 1888w, https://cdn.sanity.io/images/sij01e0v/production/bce89108bcb27fe5aad509bef4b2c26dc4ce302f-4160x5200.jpg/walk-with-me-translucent-sample-pieces.jpg?w=2112&amp;fit=max&amp;auto=format&amp;q=90 2112w, https://cdn.sanity.io/images/sij01e0v/production/bce89108bcb27fe5aad509bef4b2c26dc4ce302f-4160x5200.jpg/walk-with-me-translucent-sample-pieces.jpg?w=2528&amp;fit=max&amp;auto=format&amp;q=90 2528w" sizes="(max-width: 700px) 100vw, (max-width: 899px) 50vw, 35vw" alt="Translucent orange sample pieces from the WALK WITH ME package" width="1600" height="2000" loading="lazy" decoding="async" /></figure>
         </div>
-        <div class="case-gallery__row case-gallery__row--2">
-          <figure class="case-gallery__image case-media-reveal" style="--reveal-delay: 360ms;">
-            <img src="https://cdn.sanity.io/images/sij01e0v/production/28746f88bf8f98ab6254c83ca58367d168c3e3e4-1080x1350.jpg/walk-with-me-rainy-days-poster.jpg?w=1080&amp;fit=max&amp;auto=format&amp;q=90" srcset="https://cdn.sanity.io/images/sij01e0v/production/28746f88bf8f98ab6254c83ca58367d168c3e3e4-1080x1350.jpg/walk-with-me-rainy-days-poster.jpg?w=416&amp;fit=max&amp;auto=format&amp;q=90 416w, https://cdn.sanity.io/images/sij01e0v/production/28746f88bf8f98ab6254c83ca58367d168c3e3e4-1080x1350.jpg/walk-with-me-rainy-days-poster.jpg?w=512&amp;fit=max&amp;auto=format&amp;q=90 512w, https://cdn.sanity.io/images/sij01e0v/production/28746f88bf8f98ab6254c83ca58367d168c3e3e4-1080x1350.jpg/walk-with-me-rainy-days-poster.jpg?w=768&amp;fit=max&amp;auto=format&amp;q=90 768w, https://cdn.sanity.io/images/sij01e0v/production/28746f88bf8f98ab6254c83ca58367d168c3e3e4-1080x1350.jpg/walk-with-me-rainy-days-poster.jpg?w=832&amp;fit=max&amp;auto=format&amp;q=90 832w, https://cdn.sanity.io/images/sij01e0v/production/28746f88bf8f98ab6254c83ca58367d168c3e3e4-1080x1350.jpg/walk-with-me-rainy-days-poster.jpg?w=1080&amp;fit=max&amp;auto=format&amp;q=90 1080w" sizes="(max-width: 720px) calc(100vw - 20px), calc((100vw - 50px) * 9 / 13)" data-lightbox-src="https://cdn.sanity.io/images/sij01e0v/production/28746f88bf8f98ab6254c83ca58367d168c3e3e4-1080x1350.jpg/walk-with-me-rainy-days-poster.jpg?w=1080&amp;fit=max&amp;auto=format&amp;q=90" alt="Rainy Days WALK WITH ME sample collection poster" width="1080" height="1350" loading="lazy" decoding="async" data-lightbox-widths="416,640,736,800,1080" />
-          </figure>
-          <figure class="case-media-reveal" style="--reveal-delay: 500ms;">
-            <video class="case-gallery__video" src="media/videos/walk-with-me/walk-with-me-record-animation.mp4" poster="https://cdn.sanity.io/images/sij01e0v/production/475f656932f1c674d17edbcc3ca11c648f629770-6240x4160.jpg?w=1440&amp;fit=max&amp;auto=format&amp;q=90" width="1080" height="1080" preload="none" muted loop playsinline aria-label="WALK WITH ME animated record artwork"></video>
-          </figure>
+        <div class="shots__col">
+          <figure class="media" style="--ar:1.0000" data-reveal="mask"><video data-src="/media/videos/walk-with-me/walk-with-me-record-animation.mp4" poster="/assets/site/media/media/images/walk-with-me/walk-with-me-record-animation-poster.webp" muted loop playsinline preload="none" data-autoplay aria-label="WALK WITH ME animated record artwork" width="1080" height="1080"></video></figure>
+          <figure class="media" style="--ar:0.8000" data-reveal="mask"><img src="https://cdn.sanity.io/images/sij01e0v/production/86bf5c9c22b0ad3da4fc38762e63bbc51bc77cb7-4160x5200.jpg/walk-with-me-turntable-portrait.jpg?w=1408&fit=max&auto=format&q=90" srcset="https://cdn.sanity.io/images/sij01e0v/production/86bf5c9c22b0ad3da4fc38762e63bbc51bc77cb7-4160x5200.jpg/walk-with-me-turntable-portrait.jpg?w=384&amp;fit=max&amp;auto=format&amp;q=90 384w, https://cdn.sanity.io/images/sij01e0v/production/86bf5c9c22b0ad3da4fc38762e63bbc51bc77cb7-4160x5200.jpg/walk-with-me-turntable-portrait.jpg?w=416&amp;fit=max&amp;auto=format&amp;q=90 416w, https://cdn.sanity.io/images/sij01e0v/production/86bf5c9c22b0ad3da4fc38762e63bbc51bc77cb7-4160x5200.jpg/walk-with-me-turntable-portrait.jpg?w=512&amp;fit=max&amp;auto=format&amp;q=90 512w, https://cdn.sanity.io/images/sij01e0v/production/86bf5c9c22b0ad3da4fc38762e63bbc51bc77cb7-4160x5200.jpg/walk-with-me-turntable-portrait.jpg?w=768&amp;fit=max&amp;auto=format&amp;q=90 768w, https://cdn.sanity.io/images/sij01e0v/production/86bf5c9c22b0ad3da4fc38762e63bbc51bc77cb7-4160x5200.jpg/walk-with-me-turntable-portrait.jpg?w=832&amp;fit=max&amp;auto=format&amp;q=90 832w, https://cdn.sanity.io/images/sij01e0v/production/86bf5c9c22b0ad3da4fc38762e63bbc51bc77cb7-4160x5200.jpg/walk-with-me-turntable-portrait.jpg?w=992&amp;fit=max&amp;auto=format&amp;q=90 992w, https://cdn.sanity.io/images/sij01e0v/production/86bf5c9c22b0ad3da4fc38762e63bbc51bc77cb7-4160x5200.jpg/walk-with-me-turntable-portrait.jpg?w=1280&amp;fit=max&amp;auto=format&amp;q=90 1280w, https://cdn.sanity.io/images/sij01e0v/production/86bf5c9c22b0ad3da4fc38762e63bbc51bc77cb7-4160x5200.jpg/walk-with-me-turntable-portrait.jpg?w=1408&amp;fit=max&amp;auto=format&amp;q=90 1408w, https://cdn.sanity.io/images/sij01e0v/production/86bf5c9c22b0ad3da4fc38762e63bbc51bc77cb7-4160x5200.jpg/walk-with-me-turntable-portrait.jpg?w=1888&amp;fit=max&amp;auto=format&amp;q=90 1888w, https://cdn.sanity.io/images/sij01e0v/production/86bf5c9c22b0ad3da4fc38762e63bbc51bc77cb7-4160x5200.jpg/walk-with-me-turntable-portrait.jpg?w=2112&amp;fit=max&amp;auto=format&amp;q=90 2112w, https://cdn.sanity.io/images/sij01e0v/production/86bf5c9c22b0ad3da4fc38762e63bbc51bc77cb7-4160x5200.jpg/walk-with-me-turntable-portrait.jpg?w=2528&amp;fit=max&amp;auto=format&amp;q=90 2528w" sizes="(max-width: 700px) 100vw, (max-width: 899px) 50vw, 35vw" alt="Orange WALK WITH ME record playing on a turntable" width="1600" height="2000" loading="lazy" decoding="async" /></figure>
         </div>
-        <div class="case-gallery__row case-gallery__row--3">
-          <figure class="case-gallery__image case-media-reveal" style="--reveal-delay: 620ms;">
-            <img src="https://cdn.sanity.io/images/sij01e0v/production/86bf5c9c22b0ad3da4fc38762e63bbc51bc77cb7-4160x5200.jpg/walk-with-me-turntable-portrait.jpg?w=1408&amp;fit=max&amp;auto=format&amp;q=90" srcset="https://cdn.sanity.io/images/sij01e0v/production/86bf5c9c22b0ad3da4fc38762e63bbc51bc77cb7-4160x5200.jpg/walk-with-me-turntable-portrait.jpg?w=384&amp;fit=max&amp;auto=format&amp;q=90 384w, https://cdn.sanity.io/images/sij01e0v/production/86bf5c9c22b0ad3da4fc38762e63bbc51bc77cb7-4160x5200.jpg/walk-with-me-turntable-portrait.jpg?w=416&amp;fit=max&amp;auto=format&amp;q=90 416w, https://cdn.sanity.io/images/sij01e0v/production/86bf5c9c22b0ad3da4fc38762e63bbc51bc77cb7-4160x5200.jpg/walk-with-me-turntable-portrait.jpg?w=512&amp;fit=max&amp;auto=format&amp;q=90 512w, https://cdn.sanity.io/images/sij01e0v/production/86bf5c9c22b0ad3da4fc38762e63bbc51bc77cb7-4160x5200.jpg/walk-with-me-turntable-portrait.jpg?w=768&amp;fit=max&amp;auto=format&amp;q=90 768w, https://cdn.sanity.io/images/sij01e0v/production/86bf5c9c22b0ad3da4fc38762e63bbc51bc77cb7-4160x5200.jpg/walk-with-me-turntable-portrait.jpg?w=832&amp;fit=max&amp;auto=format&amp;q=90 832w, https://cdn.sanity.io/images/sij01e0v/production/86bf5c9c22b0ad3da4fc38762e63bbc51bc77cb7-4160x5200.jpg/walk-with-me-turntable-portrait.jpg?w=992&amp;fit=max&amp;auto=format&amp;q=90 992w, https://cdn.sanity.io/images/sij01e0v/production/86bf5c9c22b0ad3da4fc38762e63bbc51bc77cb7-4160x5200.jpg/walk-with-me-turntable-portrait.jpg?w=1280&amp;fit=max&amp;auto=format&amp;q=90 1280w, https://cdn.sanity.io/images/sij01e0v/production/86bf5c9c22b0ad3da4fc38762e63bbc51bc77cb7-4160x5200.jpg/walk-with-me-turntable-portrait.jpg?w=1408&amp;fit=max&amp;auto=format&amp;q=90 1408w, https://cdn.sanity.io/images/sij01e0v/production/86bf5c9c22b0ad3da4fc38762e63bbc51bc77cb7-4160x5200.jpg/walk-with-me-turntable-portrait.jpg?w=1888&amp;fit=max&amp;auto=format&amp;q=90 1888w, https://cdn.sanity.io/images/sij01e0v/production/86bf5c9c22b0ad3da4fc38762e63bbc51bc77cb7-4160x5200.jpg/walk-with-me-turntable-portrait.jpg?w=2112&amp;fit=max&amp;auto=format&amp;q=90 2112w, https://cdn.sanity.io/images/sij01e0v/production/86bf5c9c22b0ad3da4fc38762e63bbc51bc77cb7-4160x5200.jpg/walk-with-me-turntable-portrait.jpg?w=2528&amp;fit=max&amp;auto=format&amp;q=90 2528w" sizes="(max-width: 720px) calc(100vw - 20px), calc((100vw - 50px) / 2)" data-lightbox-src="https://cdn.sanity.io/images/sij01e0v/production/86bf5c9c22b0ad3da4fc38762e63bbc51bc77cb7-4160x5200.jpg/walk-with-me-turntable-portrait.jpg?w=2176&amp;fit=max&amp;auto=format&amp;q=90" alt="Orange WALK WITH ME record playing on a turntable" width="1600" height="2000" loading="lazy" decoding="async" data-lightbox-widths="416,640,736,800,1216,1440,1600,2176" />
-          </figure>
-          <figure class="case-gallery__image case-media-reveal" style="--reveal-delay: 740ms;">
-            <img src="https://cdn.sanity.io/images/sij01e0v/production/bce89108bcb27fe5aad509bef4b2c26dc4ce302f-4160x5200.jpg/walk-with-me-translucent-sample-pieces.jpg?w=1408&amp;fit=max&amp;auto=format&amp;q=90" srcset="https://cdn.sanity.io/images/sij01e0v/production/bce89108bcb27fe5aad509bef4b2c26dc4ce302f-4160x5200.jpg/walk-with-me-translucent-sample-pieces.jpg?w=384&amp;fit=max&amp;auto=format&amp;q=90 384w, https://cdn.sanity.io/images/sij01e0v/production/bce89108bcb27fe5aad509bef4b2c26dc4ce302f-4160x5200.jpg/walk-with-me-translucent-sample-pieces.jpg?w=416&amp;fit=max&amp;auto=format&amp;q=90 416w, https://cdn.sanity.io/images/sij01e0v/production/bce89108bcb27fe5aad509bef4b2c26dc4ce302f-4160x5200.jpg/walk-with-me-translucent-sample-pieces.jpg?w=512&amp;fit=max&amp;auto=format&amp;q=90 512w, https://cdn.sanity.io/images/sij01e0v/production/bce89108bcb27fe5aad509bef4b2c26dc4ce302f-4160x5200.jpg/walk-with-me-translucent-sample-pieces.jpg?w=768&amp;fit=max&amp;auto=format&amp;q=90 768w, https://cdn.sanity.io/images/sij01e0v/production/bce89108bcb27fe5aad509bef4b2c26dc4ce302f-4160x5200.jpg/walk-with-me-translucent-sample-pieces.jpg?w=832&amp;fit=max&amp;auto=format&amp;q=90 832w, https://cdn.sanity.io/images/sij01e0v/production/bce89108bcb27fe5aad509bef4b2c26dc4ce302f-4160x5200.jpg/walk-with-me-translucent-sample-pieces.jpg?w=992&amp;fit=max&amp;auto=format&amp;q=90 992w, https://cdn.sanity.io/images/sij01e0v/production/bce89108bcb27fe5aad509bef4b2c26dc4ce302f-4160x5200.jpg/walk-with-me-translucent-sample-pieces.jpg?w=1280&amp;fit=max&amp;auto=format&amp;q=90 1280w, https://cdn.sanity.io/images/sij01e0v/production/bce89108bcb27fe5aad509bef4b2c26dc4ce302f-4160x5200.jpg/walk-with-me-translucent-sample-pieces.jpg?w=1408&amp;fit=max&amp;auto=format&amp;q=90 1408w, https://cdn.sanity.io/images/sij01e0v/production/bce89108bcb27fe5aad509bef4b2c26dc4ce302f-4160x5200.jpg/walk-with-me-translucent-sample-pieces.jpg?w=1888&amp;fit=max&amp;auto=format&amp;q=90 1888w, https://cdn.sanity.io/images/sij01e0v/production/bce89108bcb27fe5aad509bef4b2c26dc4ce302f-4160x5200.jpg/walk-with-me-translucent-sample-pieces.jpg?w=2112&amp;fit=max&amp;auto=format&amp;q=90 2112w, https://cdn.sanity.io/images/sij01e0v/production/bce89108bcb27fe5aad509bef4b2c26dc4ce302f-4160x5200.jpg/walk-with-me-translucent-sample-pieces.jpg?w=2528&amp;fit=max&amp;auto=format&amp;q=90 2528w" sizes="(max-width: 720px) calc(100vw - 20px), calc((100vw - 50px) / 2)" data-lightbox-src="https://cdn.sanity.io/images/sij01e0v/production/bce89108bcb27fe5aad509bef4b2c26dc4ce302f-4160x5200.jpg/walk-with-me-translucent-sample-pieces.jpg?w=2176&amp;fit=max&amp;auto=format&amp;q=90" alt="Translucent orange sample pieces from the WALK WITH ME package" width="1600" height="2000" loading="lazy" decoding="async" data-lightbox-widths="416,640,736,800,1216,1440,1600,2176" />
-          </figure>
-        </div>
-        <div class="case-gallery__row case-gallery__row--4">
-          <figure class="case-gallery__image case-media-reveal" style="--reveal-delay: 860ms;">
-            <img src="https://cdn.sanity.io/images/sij01e0v/production/aa5e0df856a25ef92b980f0c0ce9f22303117d75-4160x5200.jpg/walk-with-me-chair-keychain-detail.jpg?w=1408&amp;fit=max&amp;auto=format&amp;q=90" sizes="(max-width: 720px) calc(100vw - 20px), calc((100vw - 50px) * 19 / 79)" data-lightbox-src="https://cdn.sanity.io/images/sij01e0v/production/aa5e0df856a25ef92b980f0c0ce9f22303117d75-4160x5200.jpg/walk-with-me-chair-keychain-detail.jpg?w=2016&amp;fit=max&amp;auto=format&amp;q=90" alt="Orange WALK WITH ME chair-shaped keychain" width="1000" height="1250" loading="lazy" decoding="async" srcset="https://cdn.sanity.io/images/sij01e0v/production/aa5e0df856a25ef92b980f0c0ce9f22303117d75-4160x5200.jpg/walk-with-me-chair-keychain-detail.jpg?w=192&amp;fit=max&amp;auto=format&amp;q=90 192w, https://cdn.sanity.io/images/sij01e0v/production/aa5e0df856a25ef92b980f0c0ce9f22303117d75-4160x5200.jpg/walk-with-me-chair-keychain-detail.jpg?w=256&amp;fit=max&amp;auto=format&amp;q=90 256w, https://cdn.sanity.io/images/sij01e0v/production/aa5e0df856a25ef92b980f0c0ce9f22303117d75-4160x5200.jpg/walk-with-me-chair-keychain-detail.jpg?w=384&amp;fit=max&amp;auto=format&amp;q=90 384w, https://cdn.sanity.io/images/sij01e0v/production/aa5e0df856a25ef92b980f0c0ce9f22303117d75-4160x5200.jpg/walk-with-me-chair-keychain-detail.jpg?w=416&amp;fit=max&amp;auto=format&amp;q=90 416w, https://cdn.sanity.io/images/sij01e0v/production/aa5e0df856a25ef92b980f0c0ce9f22303117d75-4160x5200.jpg/walk-with-me-chair-keychain-detail.jpg?w=480&amp;fit=max&amp;auto=format&amp;q=90 480w, https://cdn.sanity.io/images/sij01e0v/production/aa5e0df856a25ef92b980f0c0ce9f22303117d75-4160x5200.jpg/walk-with-me-chair-keychain-detail.jpg?w=672&amp;fit=max&amp;auto=format&amp;q=90 672w, https://cdn.sanity.io/images/sij01e0v/production/aa5e0df856a25ef92b980f0c0ce9f22303117d75-4160x5200.jpg/walk-with-me-chair-keychain-detail.jpg?w=768&amp;fit=max&amp;auto=format&amp;q=90 768w, https://cdn.sanity.io/images/sij01e0v/production/aa5e0df856a25ef92b980f0c0ce9f22303117d75-4160x5200.jpg/walk-with-me-chair-keychain-detail.jpg?w=928&amp;fit=max&amp;auto=format&amp;q=90 928w, https://cdn.sanity.io/images/sij01e0v/production/aa5e0df856a25ef92b980f0c0ce9f22303117d75-4160x5200.jpg/walk-with-me-chair-keychain-detail.jpg?w=1248&amp;fit=max&amp;auto=format&amp;q=90 1248w, https://cdn.sanity.io/images/sij01e0v/production/aa5e0df856a25ef92b980f0c0ce9f22303117d75-4160x5200.jpg/walk-with-me-chair-keychain-detail.jpg?w=1408&amp;fit=max&amp;auto=format&amp;q=90 1408w, https://cdn.sanity.io/images/sij01e0v/production/aa5e0df856a25ef92b980f0c0ce9f22303117d75-4160x5200.jpg/walk-with-me-chair-keychain-detail.jpg?w=2112&amp;fit=max&amp;auto=format&amp;q=90 2112w" data-lightbox-widths="416,640,736,800,1120,1344,1600,2016" />
-          </figure>
-          <figure class="case-media-reveal" style="--reveal-delay: 980ms;">
-            <video class="case-gallery__video" src="media/videos/walk-with-me/walk-with-me-packaging-demonstration.mp4" poster="https://cdn.sanity.io/images/sij01e0v/production/0cec4f0e9b086ae77227d1b98abc052a6c3ece41-6240x3510.jpg?w=1440&amp;fit=max&amp;auto=format&amp;q=90" width="1440" height="810" preload="none" muted loop playsinline aria-label="WALK WITH ME physical packaging demonstration"></video>
-          </figure>
-        </div>
-        <div class="case-gallery__row case-gallery__row--5">
-          <figure class="case-gallery__image case-media-reveal" style="--reveal-delay: 1100ms;">
-            <img src="https://cdn.sanity.io/images/sij01e0v/production/2feb91c41fa6dabdf6c31ffb2087cf44d0092d25-4160x5200.jpg/walk-with-me-packaging-on-turntable.jpg?w=1408&amp;fit=max&amp;auto=format&amp;q=90" srcset="https://cdn.sanity.io/images/sij01e0v/production/2feb91c41fa6dabdf6c31ffb2087cf44d0092d25-4160x5200.jpg/walk-with-me-packaging-on-turntable.jpg?w=384&amp;fit=max&amp;auto=format&amp;q=90 384w, https://cdn.sanity.io/images/sij01e0v/production/2feb91c41fa6dabdf6c31ffb2087cf44d0092d25-4160x5200.jpg/walk-with-me-packaging-on-turntable.jpg?w=416&amp;fit=max&amp;auto=format&amp;q=90 416w, https://cdn.sanity.io/images/sij01e0v/production/2feb91c41fa6dabdf6c31ffb2087cf44d0092d25-4160x5200.jpg/walk-with-me-packaging-on-turntable.jpg?w=512&amp;fit=max&amp;auto=format&amp;q=90 512w, https://cdn.sanity.io/images/sij01e0v/production/2feb91c41fa6dabdf6c31ffb2087cf44d0092d25-4160x5200.jpg/walk-with-me-packaging-on-turntable.jpg?w=768&amp;fit=max&amp;auto=format&amp;q=90 768w, https://cdn.sanity.io/images/sij01e0v/production/2feb91c41fa6dabdf6c31ffb2087cf44d0092d25-4160x5200.jpg/walk-with-me-packaging-on-turntable.jpg?w=832&amp;fit=max&amp;auto=format&amp;q=90 832w, https://cdn.sanity.io/images/sij01e0v/production/2feb91c41fa6dabdf6c31ffb2087cf44d0092d25-4160x5200.jpg/walk-with-me-packaging-on-turntable.jpg?w=992&amp;fit=max&amp;auto=format&amp;q=90 992w, https://cdn.sanity.io/images/sij01e0v/production/2feb91c41fa6dabdf6c31ffb2087cf44d0092d25-4160x5200.jpg/walk-with-me-packaging-on-turntable.jpg?w=1280&amp;fit=max&amp;auto=format&amp;q=90 1280w, https://cdn.sanity.io/images/sij01e0v/production/2feb91c41fa6dabdf6c31ffb2087cf44d0092d25-4160x5200.jpg/walk-with-me-packaging-on-turntable.jpg?w=1408&amp;fit=max&amp;auto=format&amp;q=90 1408w, https://cdn.sanity.io/images/sij01e0v/production/2feb91c41fa6dabdf6c31ffb2087cf44d0092d25-4160x5200.jpg/walk-with-me-packaging-on-turntable.jpg?w=1888&amp;fit=max&amp;auto=format&amp;q=90 1888w, https://cdn.sanity.io/images/sij01e0v/production/2feb91c41fa6dabdf6c31ffb2087cf44d0092d25-4160x5200.jpg/walk-with-me-packaging-on-turntable.jpg?w=2112&amp;fit=max&amp;auto=format&amp;q=90 2112w, https://cdn.sanity.io/images/sij01e0v/production/2feb91c41fa6dabdf6c31ffb2087cf44d0092d25-4160x5200.jpg/walk-with-me-packaging-on-turntable.jpg?w=2528&amp;fit=max&amp;auto=format&amp;q=90 2528w" sizes="(max-width: 720px) calc(100vw - 20px), calc((100vw - 50px) / 2)" data-lightbox-src="https://cdn.sanity.io/images/sij01e0v/production/2feb91c41fa6dabdf6c31ffb2087cf44d0092d25-4160x5200.jpg/walk-with-me-packaging-on-turntable.jpg?w=2176&amp;fit=max&amp;auto=format&amp;q=90" alt="WALK WITH ME orange packaging displayed on a turntable" width="1600" height="2000" loading="lazy" decoding="async" data-lightbox-widths="416,640,736,800,1216,1440,1600,2176" />
-          </figure>
-          <figure class="case-gallery__image case-media-reveal" style="--reveal-delay: 1220ms;">
-            <img src="https://cdn.sanity.io/images/sij01e0v/production/475f656932f1c674d17edbcc3ca11c648f629770-6240x4160.jpg/walk-with-me-record-closeup.jpg?w=1408&amp;fit=max&amp;auto=format&amp;q=90" srcset="https://cdn.sanity.io/images/sij01e0v/production/475f656932f1c674d17edbcc3ca11c648f629770-6240x4160.jpg/walk-with-me-record-closeup.jpg?w=384&amp;fit=max&amp;auto=format&amp;q=90 384w, https://cdn.sanity.io/images/sij01e0v/production/475f656932f1c674d17edbcc3ca11c648f629770-6240x4160.jpg/walk-with-me-record-closeup.jpg?w=416&amp;fit=max&amp;auto=format&amp;q=90 416w, https://cdn.sanity.io/images/sij01e0v/production/475f656932f1c674d17edbcc3ca11c648f629770-6240x4160.jpg/walk-with-me-record-closeup.jpg?w=512&amp;fit=max&amp;auto=format&amp;q=90 512w, https://cdn.sanity.io/images/sij01e0v/production/475f656932f1c674d17edbcc3ca11c648f629770-6240x4160.jpg/walk-with-me-record-closeup.jpg?w=768&amp;fit=max&amp;auto=format&amp;q=90 768w, https://cdn.sanity.io/images/sij01e0v/production/475f656932f1c674d17edbcc3ca11c648f629770-6240x4160.jpg/walk-with-me-record-closeup.jpg?w=832&amp;fit=max&amp;auto=format&amp;q=90 832w, https://cdn.sanity.io/images/sij01e0v/production/475f656932f1c674d17edbcc3ca11c648f629770-6240x4160.jpg/walk-with-me-record-closeup.jpg?w=992&amp;fit=max&amp;auto=format&amp;q=90 992w, https://cdn.sanity.io/images/sij01e0v/production/475f656932f1c674d17edbcc3ca11c648f629770-6240x4160.jpg/walk-with-me-record-closeup.jpg?w=1280&amp;fit=max&amp;auto=format&amp;q=90 1280w, https://cdn.sanity.io/images/sij01e0v/production/475f656932f1c674d17edbcc3ca11c648f629770-6240x4160.jpg/walk-with-me-record-closeup.jpg?w=1408&amp;fit=max&amp;auto=format&amp;q=90 1408w, https://cdn.sanity.io/images/sij01e0v/production/475f656932f1c674d17edbcc3ca11c648f629770-6240x4160.jpg/walk-with-me-record-closeup.jpg?w=1888&amp;fit=max&amp;auto=format&amp;q=90 1888w, https://cdn.sanity.io/images/sij01e0v/production/475f656932f1c674d17edbcc3ca11c648f629770-6240x4160.jpg/walk-with-me-record-closeup.jpg?w=2112&amp;fit=max&amp;auto=format&amp;q=90 2112w, https://cdn.sanity.io/images/sij01e0v/production/475f656932f1c674d17edbcc3ca11c648f629770-6240x4160.jpg/walk-with-me-record-closeup.jpg?w=2528&amp;fit=max&amp;auto=format&amp;q=90 2528w" sizes="(max-width: 720px) calc(100vw - 20px), calc((100vw - 50px) / 2)" data-lightbox-src="https://cdn.sanity.io/images/sij01e0v/production/475f656932f1c674d17edbcc3ca11c648f629770-6240x4160.jpg/walk-with-me-record-closeup.jpg?w=3008&amp;fit=max&amp;auto=format&amp;q=90" alt="Close-up of the orange WALK WITH ME vinyl record" width="1600" height="1067" loading="lazy" decoding="async" data-lightbox-widths="416,736,800,1088,1376,1504,2080,2464,3008" />
-          </figure>
-        </div>
-        <div class="case-gallery__row case-gallery__row--1">
-          <figure class="case-gallery__image case-media-reveal" style="--reveal-delay: 1340ms;">
-            <img src="https://cdn.sanity.io/images/sij01e0v/production/d0eb97050d55fd9c35c6644bb196948418b0b6ac-8382x4715.jpg/walk-with-me-translucent-record-case.jpg?w=1408&amp;fit=max&amp;auto=format&amp;q=90" srcset="https://cdn.sanity.io/images/sij01e0v/production/d0eb97050d55fd9c35c6644bb196948418b0b6ac-8382x4715.jpg/walk-with-me-translucent-record-case.jpg?w=416&amp;fit=max&amp;auto=format&amp;q=90 416w, https://cdn.sanity.io/images/sij01e0v/production/d0eb97050d55fd9c35c6644bb196948418b0b6ac-8382x4715.jpg/walk-with-me-translucent-record-case.jpg?w=768&amp;fit=max&amp;auto=format&amp;q=90 768w, https://cdn.sanity.io/images/sij01e0v/production/d0eb97050d55fd9c35c6644bb196948418b0b6ac-8382x4715.jpg/walk-with-me-translucent-record-case.jpg?w=832&amp;fit=max&amp;auto=format&amp;q=90 832w, https://cdn.sanity.io/images/sij01e0v/production/d0eb97050d55fd9c35c6644bb196948418b0b6ac-8382x4715.jpg/walk-with-me-translucent-record-case.jpg?w=1120&amp;fit=max&amp;auto=format&amp;q=90 1120w, https://cdn.sanity.io/images/sij01e0v/production/d0eb97050d55fd9c35c6644bb196948418b0b6ac-8382x4715.jpg/walk-with-me-translucent-record-case.jpg?w=1408&amp;fit=max&amp;auto=format&amp;q=90 1408w, https://cdn.sanity.io/images/sij01e0v/production/d0eb97050d55fd9c35c6644bb196948418b0b6ac-8382x4715.jpg/walk-with-me-translucent-record-case.jpg?w=1472&amp;fit=max&amp;auto=format&amp;q=90 1472w, https://cdn.sanity.io/images/sij01e0v/production/d0eb97050d55fd9c35c6644bb196948418b0b6ac-8382x4715.jpg/walk-with-me-translucent-record-case.jpg?w=2112&amp;fit=max&amp;auto=format&amp;q=90 2112w, https://cdn.sanity.io/images/sij01e0v/production/d0eb97050d55fd9c35c6644bb196948418b0b6ac-8382x4715.jpg/walk-with-me-translucent-record-case.jpg?w=2816&amp;fit=max&amp;auto=format&amp;q=90 2816w, https://cdn.sanity.io/images/sij01e0v/production/d0eb97050d55fd9c35c6644bb196948418b0b6ac-8382x4715.jpg/walk-with-me-translucent-record-case.jpg?w=3776&amp;fit=max&amp;auto=format&amp;q=90 3776w, https://cdn.sanity.io/images/sij01e0v/production/d0eb97050d55fd9c35c6644bb196948418b0b6ac-8382x4715.jpg/walk-with-me-translucent-record-case.jpg?w=5056&amp;fit=max&amp;auto=format&amp;q=90 5056w" sizes="(max-width: 720px) calc(100vw - 20px), calc(100vw - 40px)" data-lightbox-src="https://cdn.sanity.io/images/sij01e0v/production/d0eb97050d55fd9c35c6644bb196948418b0b6ac-8382x4715.jpg/walk-with-me-translucent-record-case.jpg?w=3008&amp;fit=max&amp;auto=format&amp;q=90" alt="Translucent orange WALK WITH ME case with removable sample pieces" width="2400" height="1350" loading="lazy" decoding="async" data-lightbox-widths="416,736,800,1088,1376,1504,2080,3008" />
-          </figure>
-        </div>
-      </div>
-      <nav class="case-project-nav case-project-nav--portal case-reveal" aria-label="Project navigation" style="--reveal-delay: 220ms;">
-        <div class="case-project-nav__item">
-          <a class="case-project-nav__button" href="/maier-jewelry/" data-cursor-image="https://cdn.sanity.io/images/sij01e0v/production/d5101e74b1da29182b261d9c82bdc53bfcdbfa1a-1920x1080.jpg?w=1920&fit=max&auto=format&q=90" aria-label="Previous project: Maier Jewelry"><span class="case-project-nav__arrow" aria-hidden="true">←</span><span class="case-project-nav__title">MAIER JEWELRY</span></a>
-        </div>
-        <div class="case-project-nav__item case-project-nav__item--next">
-          <a class="case-project-nav__button" href="/marty-restaurants/" data-cursor-image="https://cdn.sanity.io/images/sij01e0v/production/6b8b22ea8bc35e33ecea6a983fa94e0326325975-4000x2250.jpg?w=1920&fit=max&auto=format&q=90" aria-label="Next project: Marty Restaurants"><span class="case-project-nav__title">MARTY RESTAURANTS</span><span class="case-project-nav__arrow" aria-hidden="true">→</span></a>
-        </div>
-      </nav>
-      <div class="case-project-cursor" aria-hidden="true"></div>
-    </section>
+        <div class="shots__full shots__solo"><figure class="media" style="--ar:0.8000" data-reveal="mask"><img src="https://cdn.sanity.io/images/sij01e0v/production/aa5e0df856a25ef92b980f0c0ce9f22303117d75-4160x5200.jpg/walk-with-me-chair-keychain-detail.jpg?w=1408&fit=max&auto=format&q=90" srcset="https://cdn.sanity.io/images/sij01e0v/production/aa5e0df856a25ef92b980f0c0ce9f22303117d75-4160x5200.jpg/walk-with-me-chair-keychain-detail.jpg?w=192&amp;fit=max&amp;auto=format&amp;q=90 192w, https://cdn.sanity.io/images/sij01e0v/production/aa5e0df856a25ef92b980f0c0ce9f22303117d75-4160x5200.jpg/walk-with-me-chair-keychain-detail.jpg?w=256&amp;fit=max&amp;auto=format&amp;q=90 256w, https://cdn.sanity.io/images/sij01e0v/production/aa5e0df856a25ef92b980f0c0ce9f22303117d75-4160x5200.jpg/walk-with-me-chair-keychain-detail.jpg?w=384&amp;fit=max&amp;auto=format&amp;q=90 384w, https://cdn.sanity.io/images/sij01e0v/production/aa5e0df856a25ef92b980f0c0ce9f22303117d75-4160x5200.jpg/walk-with-me-chair-keychain-detail.jpg?w=416&amp;fit=max&amp;auto=format&amp;q=90 416w, https://cdn.sanity.io/images/sij01e0v/production/aa5e0df856a25ef92b980f0c0ce9f22303117d75-4160x5200.jpg/walk-with-me-chair-keychain-detail.jpg?w=480&amp;fit=max&amp;auto=format&amp;q=90 480w, https://cdn.sanity.io/images/sij01e0v/production/aa5e0df856a25ef92b980f0c0ce9f22303117d75-4160x5200.jpg/walk-with-me-chair-keychain-detail.jpg?w=672&amp;fit=max&amp;auto=format&amp;q=90 672w, https://cdn.sanity.io/images/sij01e0v/production/aa5e0df856a25ef92b980f0c0ce9f22303117d75-4160x5200.jpg/walk-with-me-chair-keychain-detail.jpg?w=768&amp;fit=max&amp;auto=format&amp;q=90 768w, https://cdn.sanity.io/images/sij01e0v/production/aa5e0df856a25ef92b980f0c0ce9f22303117d75-4160x5200.jpg/walk-with-me-chair-keychain-detail.jpg?w=928&amp;fit=max&amp;auto=format&amp;q=90 928w, https://cdn.sanity.io/images/sij01e0v/production/aa5e0df856a25ef92b980f0c0ce9f22303117d75-4160x5200.jpg/walk-with-me-chair-keychain-detail.jpg?w=1248&amp;fit=max&amp;auto=format&amp;q=90 1248w, https://cdn.sanity.io/images/sij01e0v/production/aa5e0df856a25ef92b980f0c0ce9f22303117d75-4160x5200.jpg/walk-with-me-chair-keychain-detail.jpg?w=1408&amp;fit=max&amp;auto=format&amp;q=90 1408w, https://cdn.sanity.io/images/sij01e0v/production/aa5e0df856a25ef92b980f0c0ce9f22303117d75-4160x5200.jpg/walk-with-me-chair-keychain-detail.jpg?w=2112&amp;fit=max&amp;auto=format&amp;q=90 2112w" sizes="(max-width: 700px) 100vw, (max-width: 899px) 50vw, 35vw" alt="Orange WALK WITH ME chair-shaped keychain" width="1000" height="1250" loading="lazy" decoding="async" /></figure></div>
+        <div class="shots__full"><figure class="media" style="--ar:1.7778" data-reveal="mask"><video data-src="/media/videos/walk-with-me/walk-with-me-packaging-demonstration.mp4" poster="/assets/site/media/media/images/walk-with-me/walk-with-me-packaging-video-poster.webp" muted loop playsinline preload="none" data-autoplay aria-label="WALK WITH ME physical packaging demonstration" width="1440" height="810"></video></figure></div>
+        <div class="shots__full shots__solo"><figure class="media" style="--ar:0.8000" data-reveal="mask"><img src="https://cdn.sanity.io/images/sij01e0v/production/2feb91c41fa6dabdf6c31ffb2087cf44d0092d25-4160x5200.jpg/walk-with-me-packaging-on-turntable.jpg?w=1408&fit=max&auto=format&q=90" srcset="https://cdn.sanity.io/images/sij01e0v/production/2feb91c41fa6dabdf6c31ffb2087cf44d0092d25-4160x5200.jpg/walk-with-me-packaging-on-turntable.jpg?w=384&amp;fit=max&amp;auto=format&amp;q=90 384w, https://cdn.sanity.io/images/sij01e0v/production/2feb91c41fa6dabdf6c31ffb2087cf44d0092d25-4160x5200.jpg/walk-with-me-packaging-on-turntable.jpg?w=416&amp;fit=max&amp;auto=format&amp;q=90 416w, https://cdn.sanity.io/images/sij01e0v/production/2feb91c41fa6dabdf6c31ffb2087cf44d0092d25-4160x5200.jpg/walk-with-me-packaging-on-turntable.jpg?w=512&amp;fit=max&amp;auto=format&amp;q=90 512w, https://cdn.sanity.io/images/sij01e0v/production/2feb91c41fa6dabdf6c31ffb2087cf44d0092d25-4160x5200.jpg/walk-with-me-packaging-on-turntable.jpg?w=768&amp;fit=max&amp;auto=format&amp;q=90 768w, https://cdn.sanity.io/images/sij01e0v/production/2feb91c41fa6dabdf6c31ffb2087cf44d0092d25-4160x5200.jpg/walk-with-me-packaging-on-turntable.jpg?w=832&amp;fit=max&amp;auto=format&amp;q=90 832w, https://cdn.sanity.io/images/sij01e0v/production/2feb91c41fa6dabdf6c31ffb2087cf44d0092d25-4160x5200.jpg/walk-with-me-packaging-on-turntable.jpg?w=992&amp;fit=max&amp;auto=format&amp;q=90 992w, https://cdn.sanity.io/images/sij01e0v/production/2feb91c41fa6dabdf6c31ffb2087cf44d0092d25-4160x5200.jpg/walk-with-me-packaging-on-turntable.jpg?w=1280&amp;fit=max&amp;auto=format&amp;q=90 1280w, https://cdn.sanity.io/images/sij01e0v/production/2feb91c41fa6dabdf6c31ffb2087cf44d0092d25-4160x5200.jpg/walk-with-me-packaging-on-turntable.jpg?w=1408&amp;fit=max&amp;auto=format&amp;q=90 1408w, https://cdn.sanity.io/images/sij01e0v/production/2feb91c41fa6dabdf6c31ffb2087cf44d0092d25-4160x5200.jpg/walk-with-me-packaging-on-turntable.jpg?w=1888&amp;fit=max&amp;auto=format&amp;q=90 1888w, https://cdn.sanity.io/images/sij01e0v/production/2feb91c41fa6dabdf6c31ffb2087cf44d0092d25-4160x5200.jpg/walk-with-me-packaging-on-turntable.jpg?w=2112&amp;fit=max&amp;auto=format&amp;q=90 2112w, https://cdn.sanity.io/images/sij01e0v/production/2feb91c41fa6dabdf6c31ffb2087cf44d0092d25-4160x5200.jpg/walk-with-me-packaging-on-turntable.jpg?w=2528&amp;fit=max&amp;auto=format&amp;q=90 2528w" sizes="(max-width: 700px) 100vw, (max-width: 899px) 50vw, 35vw" alt="WALK WITH ME orange packaging displayed on a turntable" width="1600" height="2000" loading="lazy" decoding="async" /></figure></div>
+        <div class="shots__full"><figure class="media" style="--ar:1.4995" data-reveal="mask"><img src="https://cdn.sanity.io/images/sij01e0v/production/475f656932f1c674d17edbcc3ca11c648f629770-6240x4160.jpg/walk-with-me-record-closeup.jpg?w=1408&fit=max&auto=format&q=90" srcset="https://cdn.sanity.io/images/sij01e0v/production/475f656932f1c674d17edbcc3ca11c648f629770-6240x4160.jpg/walk-with-me-record-closeup.jpg?w=384&amp;fit=max&amp;auto=format&amp;q=90 384w, https://cdn.sanity.io/images/sij01e0v/production/475f656932f1c674d17edbcc3ca11c648f629770-6240x4160.jpg/walk-with-me-record-closeup.jpg?w=416&amp;fit=max&amp;auto=format&amp;q=90 416w, https://cdn.sanity.io/images/sij01e0v/production/475f656932f1c674d17edbcc3ca11c648f629770-6240x4160.jpg/walk-with-me-record-closeup.jpg?w=512&amp;fit=max&amp;auto=format&amp;q=90 512w, https://cdn.sanity.io/images/sij01e0v/production/475f656932f1c674d17edbcc3ca11c648f629770-6240x4160.jpg/walk-with-me-record-closeup.jpg?w=768&amp;fit=max&amp;auto=format&amp;q=90 768w, https://cdn.sanity.io/images/sij01e0v/production/475f656932f1c674d17edbcc3ca11c648f629770-6240x4160.jpg/walk-with-me-record-closeup.jpg?w=832&amp;fit=max&amp;auto=format&amp;q=90 832w, https://cdn.sanity.io/images/sij01e0v/production/475f656932f1c674d17edbcc3ca11c648f629770-6240x4160.jpg/walk-with-me-record-closeup.jpg?w=992&amp;fit=max&amp;auto=format&amp;q=90 992w, https://cdn.sanity.io/images/sij01e0v/production/475f656932f1c674d17edbcc3ca11c648f629770-6240x4160.jpg/walk-with-me-record-closeup.jpg?w=1280&amp;fit=max&amp;auto=format&amp;q=90 1280w, https://cdn.sanity.io/images/sij01e0v/production/475f656932f1c674d17edbcc3ca11c648f629770-6240x4160.jpg/walk-with-me-record-closeup.jpg?w=1408&amp;fit=max&amp;auto=format&amp;q=90 1408w, https://cdn.sanity.io/images/sij01e0v/production/475f656932f1c674d17edbcc3ca11c648f629770-6240x4160.jpg/walk-with-me-record-closeup.jpg?w=1888&amp;fit=max&amp;auto=format&amp;q=90 1888w, https://cdn.sanity.io/images/sij01e0v/production/475f656932f1c674d17edbcc3ca11c648f629770-6240x4160.jpg/walk-with-me-record-closeup.jpg?w=2112&amp;fit=max&amp;auto=format&amp;q=90 2112w, https://cdn.sanity.io/images/sij01e0v/production/475f656932f1c674d17edbcc3ca11c648f629770-6240x4160.jpg/walk-with-me-record-closeup.jpg?w=2528&amp;fit=max&amp;auto=format&amp;q=90 2528w" sizes="(max-width: 899px) 100vw, 70vw" alt="Close-up of the orange WALK WITH ME vinyl record" width="1600" height="1067" loading="lazy" decoding="async" /></figure></div>
+        <div class="shots__full"><figure class="media" style="--ar:1.7778" data-reveal="mask"><img src="https://cdn.sanity.io/images/sij01e0v/production/d0eb97050d55fd9c35c6644bb196948418b0b6ac-8382x4715.jpg/walk-with-me-translucent-record-case.jpg?w=1408&fit=max&auto=format&q=90" srcset="https://cdn.sanity.io/images/sij01e0v/production/d0eb97050d55fd9c35c6644bb196948418b0b6ac-8382x4715.jpg/walk-with-me-translucent-record-case.jpg?w=416&amp;fit=max&amp;auto=format&amp;q=90 416w, https://cdn.sanity.io/images/sij01e0v/production/d0eb97050d55fd9c35c6644bb196948418b0b6ac-8382x4715.jpg/walk-with-me-translucent-record-case.jpg?w=768&amp;fit=max&amp;auto=format&amp;q=90 768w, https://cdn.sanity.io/images/sij01e0v/production/d0eb97050d55fd9c35c6644bb196948418b0b6ac-8382x4715.jpg/walk-with-me-translucent-record-case.jpg?w=832&amp;fit=max&amp;auto=format&amp;q=90 832w, https://cdn.sanity.io/images/sij01e0v/production/d0eb97050d55fd9c35c6644bb196948418b0b6ac-8382x4715.jpg/walk-with-me-translucent-record-case.jpg?w=1120&amp;fit=max&amp;auto=format&amp;q=90 1120w, https://cdn.sanity.io/images/sij01e0v/production/d0eb97050d55fd9c35c6644bb196948418b0b6ac-8382x4715.jpg/walk-with-me-translucent-record-case.jpg?w=1408&amp;fit=max&amp;auto=format&amp;q=90 1408w, https://cdn.sanity.io/images/sij01e0v/production/d0eb97050d55fd9c35c6644bb196948418b0b6ac-8382x4715.jpg/walk-with-me-translucent-record-case.jpg?w=1472&amp;fit=max&amp;auto=format&amp;q=90 1472w, https://cdn.sanity.io/images/sij01e0v/production/d0eb97050d55fd9c35c6644bb196948418b0b6ac-8382x4715.jpg/walk-with-me-translucent-record-case.jpg?w=2112&amp;fit=max&amp;auto=format&amp;q=90 2112w, https://cdn.sanity.io/images/sij01e0v/production/d0eb97050d55fd9c35c6644bb196948418b0b6ac-8382x4715.jpg/walk-with-me-translucent-record-case.jpg?w=2816&amp;fit=max&amp;auto=format&amp;q=90 2816w, https://cdn.sanity.io/images/sij01e0v/production/d0eb97050d55fd9c35c6644bb196948418b0b6ac-8382x4715.jpg/walk-with-me-translucent-record-case.jpg?w=3776&amp;fit=max&amp;auto=format&amp;q=90 3776w, https://cdn.sanity.io/images/sij01e0v/production/d0eb97050d55fd9c35c6644bb196948418b0b6ac-8382x4715.jpg/walk-with-me-translucent-record-case.jpg?w=5056&amp;fit=max&amp;auto=format&amp;q=90 5056w" sizes="(max-width: 899px) 100vw, 70vw" alt="Translucent orange WALK WITH ME case with removable sample pieces" width="2400" height="1350" loading="lazy" decoding="async" /></figure></div>
+      </section>
+    </div>
+    <nav class="project-pager" aria-label="More projects"><a class="project-pager__prev" href="/maier-jewelry/"><span>Previous project</span><b>← Maier Jewelry</b></a><a class="project-pager__next" href="/marty-restaurants/"><span>Next project</span><b>Marty Restaurants →</b></a></nav>
   </main>
 
-  <div class="image-lightbox" id="image-lightbox" role="dialog" aria-modal="true" aria-label="WALK WITH ME image slideshow" aria-hidden="true">
-    <button class="image-lightbox__button image-lightbox__close" type="button" aria-label="Close image slideshow">x</button>
-    <button class="image-lightbox__button image-lightbox__prev" type="button" aria-label="Previous image">&lsaquo;</button>
-    <div class="image-lightbox__stage">
-      <img class="image-lightbox__image" src="" alt="" decoding="async" />
-    </div>
-    <button class="image-lightbox__button image-lightbox__next" type="button" aria-label="Next image">&rsaquo;</button>
-    <div class="image-lightbox__counter" aria-live="polite"></div>
-  </div>
-
-  <footer class="site-footer footer-section visible" id="footer-section" aria-hidden="false">
-    <div class="footer-content">
-      <div class="footer-brand-minimal" aria-label="MOND : STUDIO">
-        <span class="footer-brand-minimal__logo" aria-hidden="true"></span>
+  <footer class="foot">
+    <div class="foot__grid">
+      <div class="foot__about">
+        <p class="foot__lead">Design with intention.</p>
+        <!-- TODO: placeholder studio text — replace with final copy -->
+        <p>So we start with questions, not answers. We look closely at the people, the place and the culture around a brand before we draw a single line, and we keep the ideas that still hold up once they meet the real world.</p>
+        <p>MOND:STUDIO is an independent branding and design studio based in Cluj-Napoca, Romania. We work across brand strategy, visual identity, creative direction, graphic design, motion, photography and web development, building coherent brand experiences across physical and digital environments.</p>
+        <p>We are MOND:STUDIO. We make things that are meant to be kept.</p>
       </div>
-      <nav class="footer-social-minimal" aria-label="Footer social links">
-        <a href="https://facebook.com" target="_blank" rel="noopener noreferrer">FACEBOOK</a>
-        <a href="https://www.instagram.com/studio_mond/" target="_blank" rel="noopener noreferrer">INSTAGRAM</a>
-      </nav>
-      <div class="footer-contact-block">
-        Studio — Cluj-Napoca, Romania <span id="ro-clock" aria-label="Cluj-Napoca local time"></span><br>
-        Creative Network — Budapest, Hungary <span id="hu-clock" aria-label="Budapest local time"></span><br>
-        <a class="footer-email" href="mailto:hello@mondstudio.co?subject=Hey%20there!%20I%20would%20like%20to%20work%20with%20you!">hello@mondstudio.co</a>
+      <div class="foot__contact">
+        <a href="mailto:hello@mondstudio.co">hello@mondstudio.co</a>
+        <a href="tel:+40766502401">+40 766 502 401</a>
+        <a class="foot__addr" href="https://maps.google.com/?q=Calea+Doroban%C8%9Bilor+38,+Cluj-Napoca" target="_blank" rel="noopener">Calea Dorobanților 38<br />Cluj-Napoca, Romania</a>
       </div>
-      <div class="footer-copy-minimal">©2026 MOND : STUDIO. All Rights Reserved.</div>
+      <div class="foot__links">
+        <nav class="foot__nav" aria-label="Footer">
+          <a href="https://www.instagram.com/studio_mond/" target="_blank" rel="noopener">Instagram</a>
+          <a href="/work/">Work</a>
+          <a href="/about/">About</a>
+          <a class="foot-services" href="/services/">Services</a>
+          <a href="/start-a-project/">Start a project</a>
+        </nav>
+        <p class="foot__legal">
+          <button type="button" id="mond-consent-open" aria-haspopup="dialog" aria-controls="mond-consent-settings" hidden>Cookie Settings</button>
+          <a href="/privacy/">Privacy policy</a>
+          <a href="/privacy/">Terms and conditions</a>
+          <span class="foot__gap" aria-hidden="true"></span>
+          <span>© 2026 MOND:STUDIO</span>
+        </p>
+      </div>
     </div>
+    <img class="foot__logo" src="/assets/site/img/mond-studio-logo.svg" alt="MOND : STUDIO" width="567.54" height="62" loading="lazy" />
   </footer>
 
-  <script defer src="/assets/js/project-page.js?v=20260921-media-autoplay"></script>
-  <script defer src="/walk-with-me/sanity-lightbox.js"></script>
-  <script defer src="/assets/js/media-playback.js?v=20260921-ready-events"></script>
-  <script defer src="/assets/js/site-common.js?v=20260921-project-lines"></script>
-  <script type="module" src="/assets/js/smooth-scroll.js?v=20260921-loading-fix"></script>
+  <script src="/assets/site/v2.js?v=20261203-mmenu" defer></script>
+  <script src="/assets/site/v2-contact.js?v=20261203-glass" defer></script>
+  <script src="/assets/site/v2-pages.js?v=20261203-seven" defer></script>
 </body>
 </html>

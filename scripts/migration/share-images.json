@@ -1,0 +1,156 @@
+{
+  "assets/images/posters/megamontaj/brand-motion.jpg": {
+    "file": "assets/site/social/brand-motion.jpg",
+    "source": "assets/images/posters/megamontaj/brand-motion.jpg",
+    "source_size": [
+      1280,
+      720
+    ],
+    "upscaled": false,
+    "source_sha256": "5ce75548dcb64d3a373957ad5fa4cce83260376734c50baef3a05a9a5b58f64e",
+    "sha256": "52843acf7c011384c5936b7f677af755be7a792a6fcfc3f88bbe68ebd2f9d27e",
+    "bytes": 16380,
+    "alt": "Megamontaj M symbol in white on a red background",
+    "alt_origin": "new factual alt (seo.json), owner review"
+  },
+  "assets/images/posters/mond-showreel.webp": {
+    "file": "assets/site/social/mond-showreel.jpg",
+    "source": "assets/images/posters/mond-showreel.webp",
+    "source_size": [
+      1440,
+      810
+    ],
+    "upscaled": false,
+    "source_sha256": "0938c913e4d64de3ae26cc0cb7c85e9595718db0df2e5199a91b5e35ac9e898f",
+    "sha256": "f38d829bd74bbcefa29872b06a5d16c40b4c5d1581805bacfc8281a7607779ab",
+    "bytes": 47416,
+    "alt": "MOND:STUDIO showreel collage of project artwork",
+    "alt_origin": "new factual alt (seo.json), owner review"
+  },
+  "assets/images/studio/workspace.jpg": {
+    "file": "assets/site/social/workspace.jpg",
+    "source": "assets/images/studio/workspace.jpg",
+    "source_size": [
+      3558,
+      2184
+    ],
+    "upscaled": false,
+    "source_sha256": "d9e7d38b35a4d673f94cc690323a7a002aaefbf5192bfe029a79703d2ea11a8b",
+    "sha256": "22d940b51f4857c1184a52ff67b7c5aae1bdd04a5da2f4f316c4d5709e2b192d",
+    "bytes": 186123,
+    "alt": "Black-and-white view of the MOND : STUDIO workspace",
+    "alt_origin": "existing page markup"
+  },
+  "assets/site/img/gallery-dream-ville-campaign-billboard.webp": {
+    "file": "assets/site/social/gallery-dream-ville-campaign-billboard.jpg",
+    "source": "assets/site/img/gallery-dream-ville-campaign-billboard.webp",
+    "source_size": [
+      1920,
+      1080
+    ],
+    "upscaled": false,
+    "source_sha256": "29d78aefa5dfe65a555c10e0b682bb5f3eb64f4335801218d1acdd423721542e",
+    "sha256": "72fb0cfea25553917a07bffe172a403796c3a424d22ef901281921dd2405c653",
+    "bytes": 80309,
+    "alt": "Dream Ville “In our universe dreams have no titles” billboard",
+    "alt_origin": "existing page markup"
+  },
+  "assets/site/img/gallery-friss-kakas-characters-lineup.webp": {
+    "file": "assets/site/social/gallery-friss-kakas-characters-lineup.jpg",
+    "source": "assets/site/img/gallery-friss-kakas-characters-lineup.webp",
+    "source_size": [
+      1920,
+      1080
+    ],
+    "upscaled": false,
+    "source_sha256": "e94bd3d39a83f194e9413ad356bb52215c9f852e106499a49edc345062688dd7",
+    "sha256": "18fc79d55305fa75186e65188fa55d677406bc3d181f140fd77a5979fb196afd",
+    "bytes": 53829,
+    "alt": "Friss Kakas main characters line-up",
+    "alt_origin": "existing page markup"
+  },
+  "assets/site/img/gallery-intermezzo-visual-identity.webp": {
+    "file": "assets/site/social/gallery-intermezzo-visual-identity.jpg",
+    "source": "assets/site/img/gallery-intermezzo-visual-identity.webp",
+    "source_size": [
+      1400,
+      712
+    ],
+    "upscaled": false,
+    "source_sha256": "7cd31ccb97d226794bcd1badc68a5f27af57f6a217be3841de84007f6eb972f8",
+    "sha256": "aeb70f5b299977773468cc04822b2206e52b7d24d41f8f2832a431d18832d160",
+    "bytes": 70575,
+    "alt": "Intermezzo Festival audience in blue light",
+    "alt_origin": "existing page markup"
+  },
+  "assets/site/img/gallery-maier-jewelry-shop-presentation.webp": {
+    "file": "assets/site/social/gallery-maier-jewelry-shop-presentation.jpg",
+    "source": "assets/site/img/gallery-maier-jewelry-shop-presentation.webp",
+    "source_size": [
+      1920,
+      1080
+    ],
+    "upscaled": false,
+    "source_sha256": "b6ece0ad76fb8a3c4d992944e2d189d20a94f6f47c84fa7a41ab10a05fdbf93d",
+    "sha256": "d7bed61bd465a8e97bbc6cfaca64cb4d79fdb8a933128d82cea5984ba37c51fa",
+    "bytes": 81086,
+    "alt": "Maier Jewelry online shop on a phone",
+    "alt_origin": "existing page markup"
+  },
+  "assets/site/img/gallery-marty-pasta-menu-spread.webp": {
+    "file": "assets/site/social/gallery-marty-pasta-menu-spread.jpg",
+    "source": "assets/site/img/gallery-marty-pasta-menu-spread.webp",
+    "source_size": [
+      1920,
+      1080
+    ],
+    "upscaled": false,
+    "source_sha256": "20c071aac6cc8d252ecebfdadc98e4869571c93c43d2b35f2de8ab0a96bdf1fb",
+    "sha256": "1a4610207ba558e6d95263d2ffd226696c1bfae477552afbd716f95e3e44004b",
+    "bytes": 264108,
+    "alt": "Marty pasta menu spread lying open in sunlight",
+    "alt_origin": "existing page markup"
+  },
+  "assets/site/img/gallery-multitool-orange-black-configurations.webp": {
+    "file": "assets/site/social/gallery-multitool-orange-black-configurations.jpg",
+    "source": "assets/site/img/gallery-multitool-orange-black-configurations.webp",
+    "source_size": [
+      1920,
+      1080
+    ],
+    "upscaled": false,
+    "source_sha256": "c580e86bf7b76612ab081c2e1c3eb1ead0020b303681b4f15e0d448a1e856e86",
+    "sha256": "b687d98c8b0240b64df12491b0d480ce0d200aeb1b3905390ad52ebc37849640",
+    "bytes": 44640,
+    "alt": "Orange and black Multitool configurations",
+    "alt_origin": "existing page markup"
+  },
+  "assets/site/img/gallery-re-mind-modular-card-boxes.webp": {
+    "file": "assets/site/social/gallery-re-mind-modular-card-boxes.jpg",
+    "source": "assets/site/img/gallery-re-mind-modular-card-boxes.webp",
+    "source_size": [
+      1920,
+      1281
+    ],
+    "upscaled": false,
+    "source_sha256": "d1fde18f0293c361e399c55fa6dcd1c1b1e348afec88ac2537923a891a1490d4",
+    "sha256": "d0b5e0a8e7f6e7b189a2e5b4555eff4edbb5e0a1f84aa16585bb53c33fc4b249",
+    "bytes": 75477,
+    "alt": "RE:MIND modular cardboard card boxes and lids",
+    "alt_origin": "existing page markup"
+  },
+  "assets/site/media/projects/lesser-of-two-evils/optimized/lesser-of-two-evils-fish-character-cockpit.jpg": {
+    "file": "assets/site/social/lesser-of-two-evils-fish-character-cockpit.jpg",
+    "source": "assets/site/media/projects/lesser-of-two-evils/optimized/lesser-of-two-evils-fish-character-cockpit.jpg",
+    "source_size": [
+      2400,
+      1297
+    ],
+    "upscaled": false,
+    "source_sha256": "c89f8babd25107971a8a8fd0fb824811065330c19e18f9def7bd7d0b10b68704",
+    "sha256": "c50f900870c58b778f310acc27d09353ae2079b7940c4a787c8dc4c071d63847",
+    "bytes": 159307,
+    "alt": "Lesser of Two Evils fish-headed character animation",
+    "alt_origin": "existing page markup"
+  }
+}

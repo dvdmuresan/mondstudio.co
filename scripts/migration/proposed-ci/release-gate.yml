@@ -1,0 +1,22 @@
+# PROPOSAL ONLY - not active. After approval, copy to .github/workflows/release-gate.yml.
+# A workflow reports a result; it blocks merging only if branch protection on main requires it,
+# and Pages publishing must not bypass it. Both are repository settings that need owner approval.
+name: MOND release gate
+
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0   # the pinned production baseline commit must be available
+      - run: python3 scripts/release_gate.py --ref HEAD

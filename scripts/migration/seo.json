@@ -1,0 +1,152 @@
+{
+  "_about": "Source of truth for SEO enrichment: verified business facts, attribution and share-image selection. Page text (titles, descriptions, project facts) is read from the approved pages at build time.",
+  "site_name": "MOND:STUDIO",
+  "studio": {
+    "name": "MOND:STUDIO",
+    "alternateName": "MOND Studio",
+    "legalName": "MOND STUDIO SRL",
+    "logo": "/assets/site/img/mond-studio-logo.svg",
+    "founder": "David Muresan",
+    "email": "hello@mondstudio.co",
+    "telephone": "+40766502401",
+    "address": {
+      "streetAddress": "Calea Dorobanților 38",
+      "postalCode": "400394",
+      "addressLocality": "Cluj-Napoca",
+      "addressCountry": "RO"
+    },
+    "areaServed": [
+      "Cluj-Napoca",
+      "Budapest"
+    ],
+    "sameAs": [
+      "https://www.instagram.com/studio_mond/"
+    ]
+  },
+  "services": [
+    "Brand Strategy",
+    "Visual Identity",
+    "Creative & Art Direction",
+    "Graphic & Packaging Design",
+    "Motion & 3D Design",
+    "Web Design & Development",
+    "Photography & Image Making"
+  ],
+  "collaborators": [
+    "David Muresan",
+    "Bence Sáránszky",
+    "Máté Horesnyi",
+    "Sergiu Mara"
+  ],
+  "page_types": {
+    "": "WebPage",
+    "about": "AboutPage",
+    "work": "CollectionPage",
+    "services": "CollectionPage",
+    "start-a-project": "WebPage",
+    "privacy": "WebPage",
+    "visual-identity-art-direction": "WebPage"
+  },
+  "projects": {
+    "dream-ville-software": {
+      "creator": "studio",
+      "contributor": [
+        "David Muresan"
+      ],
+      "client": "Dream Ville Software"
+    },
+    "maier-jewelry": {
+      "creator": "studio",
+      "contributor": [
+        "David Muresan"
+      ],
+      "client": "Maier Jewelry"
+    },
+    "marty-restaurants": {
+      "creator": "studio",
+      "contributor": [
+        "David Muresan",
+        "Mihai Biriș",
+        "Cristian Tohătan"
+      ],
+      "client": "Marty Restaurants"
+    },
+    "intermezzo": {
+      "creator": "studio",
+      "contributor": [
+        "David Muresan",
+        "Csenge Lazar",
+        "Máté Horesnyi"
+      ],
+      "client": "Magyar Zene Háza"
+    },
+    "megamontaj": {
+      "creator": "studio",
+      "contributor": [
+        "David Muresan"
+      ],
+      "client": "Megamontaj"
+    },
+    "friss-kakas": {
+      "creator": "Máté Horesnyi",
+      "contributor": [
+        "Alex Riczkó"
+      ],
+      "producer": [
+        [
+          "Organization",
+          "Moholy-Nagy University of Art and Design Budapest"
+        ],
+        [
+          "Person",
+          "Zsuzsanna Vincze"
+        ]
+      ]
+    },
+    "lesser-of-two-evils": {
+      "creator": "Máté Horesnyi",
+      "contributor": [
+        "Nikoletta Veress",
+        "Koska Zoltán",
+        "Erika Riha",
+        "Nóra Magyari"
+      ],
+      "awards": [
+        "Dargay Attila Prize",
+        "Hungarian Film Critic Special Prize",
+        "Paris International Film Festival — Prix de la Contre-écriture",
+        "Animadeba — Jury Special Mention",
+        "Tbilisi International Student Film Festival — Best Animation Prize"
+      ]
+    },
+    "multitool": {
+      "creator": "Bence Sáránszky"
+    },
+    "re-mind": {
+      "creator": "David Muresan"
+    }
+  },
+  "share_images": {
+    "default": "assets/images/posters/mond-showreel.webp",
+    "": "assets/images/posters/mond-showreel.webp",
+    "about": "assets/images/studio/workspace.jpg",
+    "work": "assets/images/posters/mond-showreel.webp",
+    "services": "assets/site/img/gallery-re-mind-modular-card-boxes.webp",
+    "start-a-project": "assets/images/posters/mond-showreel.webp",
+    "privacy": "assets/images/posters/mond-showreel.webp",
+    "visual-identity-art-direction": "assets/site/img/gallery-maier-jewelry-shop-presentation.webp",
+    "dream-ville-software": "assets/site/img/gallery-dream-ville-campaign-billboard.webp",
+    "friss-kakas": "assets/site/img/gallery-friss-kakas-characters-lineup.webp",
+    "intermezzo": "assets/site/img/gallery-intermezzo-visual-identity.webp",
+    "lesser-of-two-evils": "assets/site/media/projects/lesser-of-two-evils/optimized/lesser-of-two-evils-fish-character-cockpit.jpg",
+    "maier-jewelry": "assets/site/img/gallery-maier-jewelry-shop-presentation.webp",
+    "marty-restaurants": "assets/site/img/gallery-marty-pasta-menu-spread.webp",
+    "megamontaj": "assets/images/posters/megamontaj/brand-motion.jpg",
+    "multitool": "assets/site/img/gallery-multitool-orange-black-configurations.webp",
+    "re-mind": "assets/site/img/gallery-re-mind-modular-card-boxes.webp"
+  },
+  "share_alt": {
+    "assets/images/posters/mond-showreel.webp": "MOND:STUDIO showreel collage of project artwork",
+    "assets/images/posters/megamontaj/brand-motion.jpg": "Megamontaj M symbol in white on a red background"
+  }
+}

@@ -10,6 +10,9 @@
     <loc>https://www.mondstudio.co/work/</loc>
   </url>
   <url>
+    <loc>https://www.mondstudio.co/services/</loc>
+  </url>
+  <url>
     <loc>https://www.mondstudio.co/start-a-project/</loc>
   </url>
   <url>
@@ -44,8 +47,5 @@
   </url>
   <url>
     <loc>https://www.mondstudio.co/visual-identity-art-direction/</loc>
-  </url>
-  <url>
-    <loc>https://www.mondstudio.co/services/</loc>
   </url>
 </urlset>

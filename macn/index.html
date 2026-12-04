@@ -3,139 +3,102 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <base href="/">
   <title>MOND:STUDIO — MACN</title>
   <meta name="description" content="MACN — a forthcoming project by MOND:STUDIO." />
   <meta name="robots" content="noindex, follow" />
-  <meta name="theme-color" content="#f7f7f7" />
   <link rel="canonical" href="https://www.mondstudio.co/macn/" />
-  <meta property="og:url" content="https://www.mondstudio.co/macn/">
-  <link rel="preconnect" href="https://use.typekit.net" />
-  <link rel="stylesheet" href="https://use.typekit.net/rsz0lck.css" />
-  <link rel="stylesheet" href="https://use.typekit.net/xhp4yar.css" />
-  <link rel="stylesheet" href="https://use.typekit.net/did4gvj.css" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="MOND:STUDIO" />
+  <meta property="og:title" content="MOND:STUDIO — MACN" />
+  <meta property="og:description" content="MACN — a forthcoming project by MOND:STUDIO." />
+  <meta property="og:url" content="https://www.mondstudio.co/macn/" />
+  <meta property="og:image" content="https://www.mondstudio.co/assets/site/social/mond-showreel.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="MOND:STUDIO showreel collage of project artwork" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="MOND:STUDIO — MACN" />
+  <meta name="twitter:description" content="MACN — a forthcoming project by MOND:STUDIO." />
+  <meta name="twitter:image" content="https://www.mondstudio.co/assets/site/social/mond-showreel.jpg" />
+  <meta name="twitter:image:alt" content="MOND:STUDIO showreel collage of project artwork" />
   <link rel="icon" type="image/png" href="/assets/icons/favicon.png" />
-  <link rel="stylesheet" href="/assets/css/project-page.css?v=20260924-native-scroll" />
-  <style>
-    .hero__brand-project {
-      text-transform: uppercase;
-    }
-
-    .macn-preview {
-      position: relative;
-      aspect-ratio: 16 / 9;
-    }
-
-    .macn-preview img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-
-    .macn-preview__label {
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      z-index: 2;
-      padding: 10px 18px;
-      border-radius: 7px;
-      background: rgba(17, 17, 17, 0.7);
-      color: #fff;
-      font-family: "Mona Sans", sans-serif;
-      font-size: 14px;
-      font-weight: 500;
-      line-height: 1;
-      transform: translate(-50%, -50%);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-    }
-  </style>
-  <link rel="stylesheet" href="/assets/css/site-common.css?v=20260921-project-lines" />
-  <script>document.documentElement.classList.add("mond-project-page");</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Stack+Sans+Text:wght@400;500;600&display=swap" />
+  <link rel="stylesheet" href="/assets/site/v2.css?v=20261203-glass" />
+  <link rel="stylesheet" href="/assets/site/v2-pages.css?v=20261203-fefefe" />
+  <link rel="preload" as="image" href="/assets/site/img/mond-studio-logo.svg" />
+  <link rel="expect" href="#bar-end" blocking="render" />
+  <script src="/assets/site/v2-transition.js?v=20261203-glass"></script>
+  <script src="/assets/site/v2-motion.js?v=20261203-sweep"></script>
+  <link rel="stylesheet" href="/assets/site/phase04/consent.css" />
+  <script type="module" src="/assets/site/phase04/index.js"></script>
 </head>
-<body data-theme="light">
-  <header class="hero">
-    <div class="hero__overlay is-visible" id="hero-overlay" aria-hidden="false">
-      <div class="hero__top">
-        <a class="hero__brand hero-text-drop is-visible" href="/" aria-label="MOND : STUDIO home">
-          <img class="hero__brand-image" src="/assets/icons/mond-logo-black.svg" alt="MOND : STUDIO" width="590" height="63" decoding="async" />
-          <span class="hero__brand-project" aria-hidden="true">MACN</span>
-        </a>
-        <button class="hero__menu-toggle" id="hero-menu-toggle" type="button" aria-controls="hero-primary-nav" aria-expanded="false" aria-label="Open menu">
-          <span class="hero__menu-icon" aria-hidden="true">:</span>
-        </button>
-        <nav class="hero__nav" id="hero-primary-nav" aria-label="Primary navigation">
-          <a href="/work/"><span class="hero__nav-word">WORK</span></a>
-      <a href="/services/"><span class="hero__nav-word">SERVICES</span></a>
-          <a href="/about/"><span class="hero__nav-word">ABOUT</span></a>
-          <a href="https://cal.eu/mondstudio"><span class="hero__nav-word">CONTACT</span></a>
-          <a class="hero__nav-talk" href="https://cal.eu/mondstudio"><span class="hero__nav-word">LET'S</span> <span class="hero__nav-word">TALK</span></a>
-        </nav>
-      </div>
-    </div>
+<body id="top" class="page page--case" data-root="/">
+  <header class="bar" data-intro>
+    <a class="bar__brand" href="/" aria-label="MOND:STUDIO home">
+      <img decoding="sync" fetchpriority="high" src="/assets/site/img/mond-studio-logo.svg" alt="MOND : STUDIO" width="567.54" height="62" />
+    </a>
+    <nav class="pill" aria-label="Primary">
+      <a class="pill__item pill__item--home" href="/"><span>Home</span></a>
+      <a class="pill__item is-active" aria-current="page" href="/work/"><span>Work</span></a>
+      <a class="pill__item" href="/about/"><span>About</span></a>
+      <a class="pill__item" href="/services/"><span>Services</span></a>
+    </nav>
+    <a class="btn bar__contact" href="https://cal.eu/mondstudio">Contact</a>
   </header>
-
-  <main class="case-main" id="about" data-theme-target>
-    <section class="case-section">
-      <div class="case-heading">
-        <h1 class="case-intro__copy case-reveal is-visible">MACN</h1>
-        <dl class="case-mobile-info case-reveal is-visible">
-          <div class="case-mobile-info__item"><dt>Project:</dt><dd>MACN</dd></div>
-        </dl>
-      </div>
-      <div class="case-gallery case-gallery--rows">
-        <div class="case-gallery__row case-gallery__row--1">
-          <figure class="case-gallery__image case-media-reveal is-visible macn-preview">
-            <img src="https://cdn.sanity.io/images/sij01e0v/production/ffdaf7ee9f421fac2b47085f8c46672ff3e92394-4000x2250.jpg?w=1920&amp;fit=max&amp;auto=format&amp;q=90" alt="White MACN logo mark on a black background" width="4000" height="2250" decoding="async" srcset="https://cdn.sanity.io/images/sij01e0v/production/ffdaf7ee9f421fac2b47085f8c46672ff3e92394-4000x2250.jpg?w=416&amp;fit=max&amp;auto=format&amp;q=90 416w, https://cdn.sanity.io/images/sij01e0v/production/ffdaf7ee9f421fac2b47085f8c46672ff3e92394-4000x2250.jpg?w=768&amp;fit=max&amp;auto=format&amp;q=90 768w, https://cdn.sanity.io/images/sij01e0v/production/ffdaf7ee9f421fac2b47085f8c46672ff3e92394-4000x2250.jpg?w=1024&amp;fit=max&amp;auto=format&amp;q=90 1024w, https://cdn.sanity.io/images/sij01e0v/production/ffdaf7ee9f421fac2b47085f8c46672ff3e92394-4000x2250.jpg?w=1440&amp;fit=max&amp;auto=format&amp;q=90 1440w, https://cdn.sanity.io/images/sij01e0v/production/ffdaf7ee9f421fac2b47085f8c46672ff3e92394-4000x2250.jpg?w=1920&amp;fit=max&amp;auto=format&amp;q=90 1920w, https://cdn.sanity.io/images/sij01e0v/production/ffdaf7ee9f421fac2b47085f8c46672ff3e92394-4000x2250.jpg?w=2560&amp;fit=max&amp;auto=format&amp;q=90 2560w, https://cdn.sanity.io/images/sij01e0v/production/ffdaf7ee9f421fac2b47085f8c46672ff3e92394-4000x2250.jpg?w=3200&amp;fit=max&amp;auto=format&amp;q=90 3200w, https://cdn.sanity.io/images/sij01e0v/production/ffdaf7ee9f421fac2b47085f8c46672ff3e92394-4000x2250.jpg?w=3840&amp;fit=max&amp;auto=format&amp;q=90 3840w, https://cdn.sanity.io/images/sij01e0v/production/ffdaf7ee9f421fac2b47085f8c46672ff3e92394-4000x2250.jpg?w=4000&amp;fit=max&amp;auto=format&amp;q=90 4000w" sizes="(max-width: 720px) calc(100vw - 20px), calc(100vw - 40px)" data-lightbox-src="https://cdn.sanity.io/images/sij01e0v/production/ffdaf7ee9f421fac2b47085f8c46672ff3e92394-4000x2250.jpg?w=4000&amp;fit=max&amp;auto=format&amp;q=90" />
-          </figure>
-        </div>
-      </div>
-      <nav class="case-project-nav case-project-nav--portal case-reveal is-visible" aria-label="Project navigation">
-        <div class="case-project-nav__item">
-          <a class="case-project-nav__button" href="/marty-restaurants/" data-cursor-image="https://cdn.sanity.io/images/sij01e0v/production/8663119947a67b51fdc542ad2f0bf8a6dc02b67f-4000x2250.jpg?w=1920&fit=max&auto=format&q=90" aria-label="Previous project: Marty Restaurants"><span class="case-project-nav__arrow" aria-hidden="true">←</span><span class="case-project-nav__title">MARTY RESTAURANTS</span></a>
-        </div>
-        <div class="case-project-nav__item case-project-nav__item--next">
-          <a class="case-project-nav__button" href="/multitool/" data-cursor-image="https://cdn.sanity.io/images/sij01e0v/production/bea6a9e3abb72fc14917557fe149e2ab949679cc-2400x1350.webp?w=1920&fit=max&auto=format&q=90" aria-label="Next project: Multitool"><span class="case-project-nav__title">MULTITOOL</span><span class="case-project-nav__arrow" aria-hidden="true">→</span></a>
-        </div>
-      </nav>
-      <div class="case-project-cursor" aria-hidden="true"></div>
-    </section>
+  <span id="bar-end" hidden></span>
+  <main>
+    <div class="project">
+      <aside class="info" aria-label="Project information">
+        <div class="info__top"><a class="ibtn" href="/work/">← All work</a></div>
+        <h1 class="info__title"><span>MACN</span></h1>
+        <dl class="info__meta"><div><dt>Project</dt><dd>MACN</dd></div></dl>
+      </aside>
+      <section class="shots" aria-label="MACN images">
+        <div class="shots__full"><figure class="media" style="--ar:1.7778" data-reveal="mask"><img src="https://cdn.sanity.io/images/sij01e0v/production/ffdaf7ee9f421fac2b47085f8c46672ff3e92394-4000x2250.jpg" alt="White MACN logo mark on a black background" width="4000" height="2250" loading="eager" decoding="async" /></figure></div>
+      </section>
+    </div>
+    <nav class="project-pager" aria-label="More projects"><a class="project-pager__prev" href="/marty-restaurants/"><span>Previous project</span><b>← Marty Restaurants</b></a><a class="project-pager__next" href="/multitool/"><span>Next project</span><b>Multitool →</b></a></nav>
   </main>
 
-  <footer class="site-footer footer-section visible" id="footer-section" aria-hidden="false">
-    <div class="footer-content">
-      <div class="footer-brand-minimal" aria-label="MOND : STUDIO"><span class="footer-brand-minimal__logo" aria-hidden="true"></span></div>
-      <nav class="footer-social-minimal" aria-label="Footer social links">
-        <a href="https://facebook.com" target="_blank" rel="noopener noreferrer">FACEBOOK</a>
-        <a href="https://www.instagram.com/studio_mond/" target="_blank" rel="noopener noreferrer">INSTAGRAM</a>
-      </nav>
-      <div class="footer-contact-block">Studio — Cluj-Napoca, Romania <span id="ro-clock"></span><br>Creative Network — Budapest, Hungary <span id="hu-clock"></span><br><a class="footer-email" href="mailto:hello@mondstudio.co">hello@mondstudio.co</a></div>
-      <div class="footer-copy-minimal">©2026 MOND : STUDIO. All Rights Reserved.</div>
+  <footer class="foot">
+    <div class="foot__grid">
+      <div class="foot__about">
+        <p class="foot__lead">Design with intention.</p>
+        <!-- TODO: placeholder studio text — replace with final copy -->
+        <p>So we start with questions, not answers. We look closely at the people, the place and the culture around a brand before we draw a single line, and we keep the ideas that still hold up once they meet the real world.</p>
+        <p>MOND:STUDIO is an independent branding and design studio based in Cluj-Napoca, Romania. We work across brand strategy, visual identity, creative direction, graphic design, motion, photography and web development, building coherent brand experiences across physical and digital environments.</p>
+        <p>We are MOND:STUDIO. We make things that are meant to be kept.</p>
+      </div>
+      <div class="foot__contact">
+        <a href="mailto:hello@mondstudio.co">hello@mondstudio.co</a>
+        <a href="tel:+40766502401">+40 766 502 401</a>
+        <a class="foot__addr" href="https://maps.google.com/?q=Calea+Doroban%C8%9Bilor+38,+Cluj-Napoca" target="_blank" rel="noopener">Calea Dorobanților 38<br />Cluj-Napoca, Romania</a>
+      </div>
+      <div class="foot__links">
+        <nav class="foot__nav" aria-label="Footer">
+          <a href="https://www.instagram.com/studio_mond/" target="_blank" rel="noopener">Instagram</a>
+          <a href="/work/">Work</a>
+          <a href="/about/">About</a>
+          <a class="foot-services" href="/services/">Services</a>
+          <a href="/start-a-project/">Start a project</a>
+        </nav>
+        <p class="foot__legal">
+          <button type="button" id="mond-consent-open" aria-haspopup="dialog" aria-controls="mond-consent-settings" hidden>Cookie Settings</button>
+          <a href="/privacy/">Privacy policy</a>
+          <a href="/privacy/">Terms and conditions</a>
+          <span class="foot__gap" aria-hidden="true"></span>
+          <span>© 2026 MOND:STUDIO</span>
+        </p>
+      </div>
     </div>
+    <img class="foot__logo" src="/assets/site/img/mond-studio-logo.svg" alt="MOND : STUDIO" width="567.54" height="62" loading="lazy" />
   </footer>
 
-  <script>
-    (() => {
-      const header = document.querySelector('.hero__top');
-      const toggle = document.getElementById('hero-menu-toggle');
-      const nav = document.getElementById('hero-primary-nav');
-      if (!header || !toggle || !nav) return;
-
-      const setOpen = (open) => {
-        header.classList.toggle('is-open', open);
-        toggle.setAttribute('aria-expanded', String(open));
-        toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
-      };
-
-      toggle.addEventListener('click', () => setOpen(!header.classList.contains('is-open')));
-      nav.addEventListener('click', (event) => {
-        if (event.target.closest('a')) setOpen(false);
-      });
-    })();
-  </script>
-  <script defer src="/assets/js/project-page.js?v=20260921-media-autoplay"></script>
-  <script defer src="/assets/js/media-playback.js?v=20260921-ready-events"></script>
-  <script defer src="/assets/js/site-common.js?v=20260921-project-lines"></script>
-  <script type="module" src="/assets/js/smooth-scroll.js?v=20260921-loading-fix"></script>
+  <script src="/assets/site/v2.js?v=20261203-mmenu" defer></script>
+  <script src="/assets/site/v2-contact.js?v=20261203-glass" defer></script>
+  <script src="/assets/site/v2-pages.js?v=20261203-seven" defer></script>
 </body>
 </html>
