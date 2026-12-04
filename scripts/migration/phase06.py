@@ -253,6 +253,21 @@ SPACING_CSS = """
 }
 """
 
+# Home: the last section sits one page gutter above the footer. Phones: intro closer to the film with a
+# smaller, tighter subtitle; selected work reads title, description, images, motto and year.
+CLOSE_CSS = """
+body:has(main > .cta-row:last-child) .foot { margin-top: var(--gutter); }
+@media (max-width: 899px) {
+  .intro-row { margin-top: 28px; gap: 14px; }
+  .intro-row .intro-sub { max-width: 320px; font-size: var(--t-s); line-height: 16px; }
+  .features .feature, .features .feature:nth-child(even) { grid-template-areas: "title title" "desc desc" "m1 m2" "meta meta"; row-gap: 0; }
+  .features .feature__info, .features .feature__foot { display: contents; }
+  .features .feature__title { grid-area: title; margin: 0 0 12px; }
+  .features .feature__desc { grid-area: desc; margin: 0 0 18px; }
+  .features .feature__foot .feature__meta { grid-area: meta; margin: 0; padding-top: 14px; }
+}
+"""
+
 def home_features(page):
     page, found = re.subn(r'<article class="feature feature--pair">.*?</article>', lambda m: MEGA, page, flags=re.S)
     assert found == 1, 'Phase 06 expected one paired feature on the home page'
@@ -275,6 +290,7 @@ def enrich_all(root, pages):
         handle.write(INTRO_CSS)
         handle.write(SERVICES_CSS)
         handle.write(SPACING_CSS)
+        handle.write(CLOSE_CSS)
     shutil.copyfile(Path(__file__).with_name('phase06-assets') / 'home-re-mind-calendar.webp', assets / 'img/home-re-mind-calendar.webp')
     transition = assets / 'v2-transition.js'
     anchor = "  const root = document.documentElement;\n"
