@@ -254,6 +254,10 @@ SPACING_CSS = """
 # Home: the last section sits one page gutter above the footer. Phones: intro closer to the film with a
 # smaller, tighter subtitle; selected work reads title, description, images, motto and year.
 CLOSE_CSS = """
+/* header contact: baby blue with red text (owner, 4 Dec 2026) */
+html body .bar .bar__contact { background: #bad6fe; color: #c40004; }
+html body .bar .bar__contact:hover { background: #c40004; color: #fff; }
+
 body:has(main > .cta-row:last-child) .foot { margin-top: var(--gutter); }
 @media (max-width: 899px) {
   /* intro: headline and studio text run on as one paragraph */
