@@ -328,6 +328,8 @@ def enrich_all(root, pages):
         page = replace(page, MAPS_OLD, MAPS)
         page = replace(page, '>Dorobantilor 38<br />Cluj-Napoca', f'>{STREET}<br />Cluj-Napoca')
         if slug == '':
+            import showcase_media
+            page = showcase_media.enrich(page)
             # Use the same reel's original Sanity file, without the compressed local derivative.
             page = replace(page, '/assets/site/media/media/videos/home/mond-studio-branding-design-showreel-hero.mp4', 'https://cdn.sanity.io/files/sij01e0v/production/dcaef7881e975c21a4884dc56265e92bf462f756.mp4')
             page = replace(page, 'width="1440" height="810"', 'width="1920" height="1080"')
