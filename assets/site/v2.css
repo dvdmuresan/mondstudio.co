@@ -862,3 +862,10 @@ html body .mond-consent { font-weight: 500; }
   .cta__body { padding-left: 16px; padding-right: 16px; }
   .cta__body .cta__text { font-size: 13px; }
 }
+
+@media (min-width: 900px) {
+  .features { gap: calc(150 * var(--u)); margin-top: calc(140 * var(--u)); }
+  .showcase { margin-top: calc(184 * var(--u)); }
+  .services { margin-top: calc(210 * var(--u)); }
+  .cta-row { margin-top: calc(184 * var(--u)); }
+}
