@@ -28,11 +28,13 @@
       window.location.replace(window.location.pathname.slice(0, -10) + window.location.search + window.location.hash);
     }
   </script>
-  <link rel="icon" type="image/png" href="/assets/icons/favicon.png" />
+  <link rel="icon" href="/favicon.ico" sizes="48x48" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/assets/icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Stack+Sans+Text:wght@400;500;600&display=block" />
-  <link rel="stylesheet" href="/assets/site/v2.css?v=a7d4225b88" />
+  <link rel="stylesheet" href="/assets/site/v2.css?v=f293d37a3c" />
   <link rel="stylesheet" href="/assets/site/v2-pages.css?v=3c0f2580d3" />
   <link rel="preload" as="image" href="/assets/site/img/mond-studio-logo.svg" />
   <link rel="expect" href="#bar-end" blocking="render" />
@@ -42,6 +44,7 @@
   <script type="module" src="/assets/site/phase04/index.js"></script>
 </head>
 <body id="top" class="page" data-root="/">
+  <a class="skip-link" href="#main" onclick="document.getElementById(`main`).focus({preventScroll:true})">Skip to content</a>
   <header class="bar" data-intro>
     <a class="bar__brand" href="/" aria-label="MOND:STUDIO home">
       <img decoding="sync" fetchpriority="high" src="/assets/site/img/mond-studio-logo.svg" alt="MOND : STUDIO" width="567.54" height="62" />
@@ -55,11 +58,11 @@
     <a class="btn bar__contact" href="https://cal.eu/mondstudio">Contact</a>
   </header>
   <span id="bar-end" hidden></span>
-  <main>
+  <main id="main" tabindex="-1">
 
 
     <figure class="about-hero media">
-      <img width="3558" height="2184" src="/assets/images/studio/workspace.jpg" alt="Black-and-white view of the MOND : STUDIO workspace" fetchpriority="high" decoding="async" />
+      <img width="3558" height="2184" srcset="/assets/site/img/workspace-960.webp 960w, /assets/site/img/workspace-1600.webp 1600w, /assets/images/studio/workspace.jpg 3558w" sizes="100vw" src="/assets/images/studio/workspace.jpg" alt="Black-and-white view of the MOND : STUDIO workspace" fetchpriority="high" decoding="async" />
     </figure>
 
     <div class="about-block"><h1>Independent thinking. Collective creativity.</h1> <p>MOND:STUDIO is an independent branding and design studio based in Cluj-Napoca, Romania. We work across brand strategy, visual identity, creative direction, graphic design, motion, photography and web development, building coherent brand experiences across physical and digital environments. Founded by David Muresan, the studio works with collaborators across Cluj-Napoca and Budapest.</p></div>
@@ -101,7 +104,7 @@
           <img width="1000" height="562" src="/assets/site/img/service-graphic-design-marty-menu.webp" alt="Graphic &amp; Packaging Design" loading="lazy" decoding="async" />
           <img width="687" height="858" src="/assets/site/img/service-animation-friss-kakas.webp" alt="Motion &amp; 3D Design" loading="lazy" decoding="async" />
           <img src="https://cdn.sanity.io/images/sij01e0v/production/60f06c0762ef0e2775749b26bf8d87d1599ef8e4-2601x1583.jpg?w=1400&auto=format" alt="Web Design &amp; Development" loading="lazy" decoding="async" />
-          <img width="3558" height="2184" src="/assets/images/studio/workspace.jpg" alt="Photography &amp; Image Making" loading="lazy" decoding="async" />
+          <img width="3558" height="2184" srcset="/assets/site/img/workspace-960.webp 960w, /assets/site/img/workspace-1600.webp 1600w, /assets/images/studio/workspace.jpg 3558w" sizes="100vw" src="/assets/images/studio/workspace.jpg" alt="Photography &amp; Image Making" loading="lazy" decoding="async" />
         <div class="slider__ui">
           <button type="button" data-step="-1" aria-label="Previous image">←</button>
           <span class="slider__count" aria-live="polite">1/7</span>

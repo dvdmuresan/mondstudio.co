@@ -28,11 +28,13 @@
       window.location.replace(window.location.pathname.slice(0, -10) + window.location.search + window.location.hash);
     }
   </script>
-  <link rel="icon" type="image/png" href="/assets/icons/favicon.png" />
+  <link rel="icon" href="/favicon.ico" sizes="48x48" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/assets/icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Stack+Sans+Text:wght@400;500;600&display=block" />
-  <link rel="stylesheet" href="/assets/site/v2.css?v=a7d4225b88" />
+  <link rel="stylesheet" href="/assets/site/v2.css?v=f293d37a3c" />
   <link rel="stylesheet" href="/assets/site/v2-pages.css?v=3c0f2580d3" />
   <link rel="preload" as="image" href="/assets/site/img/mond-studio-logo.svg" />
   <link rel="expect" href="#bar-end" blocking="render" />
@@ -41,6 +43,7 @@
   <script type="module" src="/assets/site/phase04/index.js"></script>
 </head>
 <body id="top" class="page page--inquiry" data-root="/">
+  <a class="skip-link" href="#main" onclick="document.getElementById(`main`).focus({preventScroll:true})">Skip to content</a>
   <header class="bar" data-intro>
     <a class="bar__brand" href="/" aria-label="MOND:STUDIO home">
       <img decoding="sync" fetchpriority="high" src="/assets/site/img/mond-studio-logo.svg" alt="MOND : STUDIO" width="567.54" height="62" />
@@ -54,7 +57,7 @@
     <a class="btn bar__contact" href="https://cal.eu/mondstudio">Contact</a>
   </header>
   <span id="bar-end" hidden></span>
-  <main>
+  <main id="main" tabindex="-1">
     <header class="page-head">
       <p class="page-head__eyebrow label" data-reveal="up">Start a project</p>
       <h1 class="page-head__title" data-reveal="up" style="--d:.08s"><span>Start a</span> <span class="is-muted">Project</span></h1>
