@@ -1431,13 +1431,16 @@
     }
   ],
   "hero_video": {
-    "source_filename": "Orbit-Carousel---16x9 (1).mp4",
-    "url": "https://cdn.sanity.io/files/sij01e0v/production/dcaef7881e975c21a4884dc56265e92bf462f756.mp4",
-    "size_bytes": 27635999,
-    "width": 1920,
-    "height": 1080,
+    "source_filename": "HERO SECTION MOND.mp4",
+    "asset_id": "file-0f1fc2e21eccf6800c26df3aca9237ca23a15f04-mp4",
+    "url": "https://cdn.sanity.io/files/sij01e0v/production/0f1fc2e21eccf6800c26df3aca9237ca23a15f04.mp4",
+    "size_bytes": 35192280,
+    "width": 2560,
+    "height": 1440,
     "fps": 60,
-    "sha256": "a0af6421b55e31cf0b60dba24340520d3bc7a8b5b099343d6f20d009fdc1bb4b",
+    "duration_seconds": 29.766667,
+    "sha1": "0f1fc2e21eccf6800c26df3aca9237ca23a15f04",
+    "sha256": "92e4e7f4b9ac7be44e78c3e792ac6f4ad166dcd6fcda8a7c0d921fce9352def2",
     "original_bytes_verified": true
   },
   "videos": [

@@ -434,7 +434,7 @@
   bar.classList.add('has-menu');
 
   const background = document.querySelectorAll('main, .foot');
-  const set = (open) => {
+  const set = (open, keyboard = false) => {
     const focusWasInMenu = menu.contains(document.activeElement);
     document.documentElement.classList.toggle('menu-open', open);
     background.forEach((element) => { element.inert = open; });
@@ -442,14 +442,14 @@
     btn.setAttribute('aria-expanded', String(open));
     btn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
 
-    if (open) menu.querySelector('a')?.focus({ preventScroll: true });
+    if (open && keyboard) menu.querySelector('a')?.focus({ preventScroll: true });
     else if (focusWasInMenu) {
       const opener = btn.getClientRects().length ? btn : bar.querySelector('.bar__brand');
       opener?.focus({ preventScroll: true });
     }
   };
   set(false);
-  btn.addEventListener('click', () => set(!document.documentElement.classList.contains('menu-open')));
+  btn.addEventListener('click', (e) => set(!document.documentElement.classList.contains('menu-open'), e.detail === 0));
   menu.addEventListener('click', (e) => { if (e.target.closest('a')) set(false); });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') set(false); });
   matchMedia('(min-width: 900px)').addEventListener('change', () => set(false));
