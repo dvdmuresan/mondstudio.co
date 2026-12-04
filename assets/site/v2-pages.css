@@ -641,9 +641,6 @@
 .page--services .svc + .svc { margin-top: 55vh; margin-top: 55svh; }
 @media (max-width: 899px) { .page--services .svc + .svc { margin-top: 35vh; margin-top: 35svh; } }
 
-/* Phase 06: approved contrast adjustment (5.06:1 on the About background) */
-.page--about .team__role { color: rgba(247, 247, 247, .50); }
-/* Owner approved: the two section labels in the existing baby blue */
-.page--about #svc-label, .page--about #touch-label { color: var(--accent); }
+.about-block { color: var(--ink); }
 /* Phones: the opening text in the same size as the longer texts below it */
 @media (max-width: 899px) { .about-block { font-size: var(--t-l); line-height: var(--lh-l); } }

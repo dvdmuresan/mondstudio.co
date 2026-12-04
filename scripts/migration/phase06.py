@@ -117,10 +117,7 @@ FOOTER_CSS = '''
 .foot__nav > a, .foot__legal > a, .foot__legal > #mond-consent-open:not([hidden]) { display: inline-flex; align-items: center; min-height: 24px; }
 '''
 ABOUT_CSS = '''
-/* Phase 06: approved contrast adjustment (5.06:1 on the About background) */
-.page--about .team__role { color: rgba(247, 247, 247, .50); }
-/* Owner approved: the two section labels in the existing baby blue */
-.page--about #svc-label, .page--about #touch-label { color: var(--accent); }
+.about-block { color: var(--ink); }
 /* Phones: the opening text in the same size as the longer texts below it */
 @media (max-width: 899px) { .about-block { font-size: var(--t-l); line-height: var(--lh-l); } }
 '''
@@ -328,6 +325,8 @@ def enrich_all(root, pages):
         page = replace(page, MAPS_OLD, MAPS)
         page = replace(page, '>Dorobantilor 38<br />Cluj-Napoca', f'>{STREET}<br />Cluj-Napoca')
         if slug == 'about':
+            # Owner request: About uses the same light colours as the rest of the site.
+            page = replace(page, 'class="page page--about"', 'class="page"')
             page = replace(page, '<p>Dorobanților 38<br />400546', f'<p>{STREET}<br />{POSTCODE}')
         if slug == 'privacy':
             page = privacy(page)
