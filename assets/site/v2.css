@@ -870,6 +870,10 @@ html body .mond-consent { font-weight: 500; }
   .cta-row { margin-top: calc(184 * var(--u)); }
 }
 
+/* header contact: baby blue with red text (owner, 4 Dec 2026) */
+html body .bar .bar__contact { background: #bad6fe; color: #c40004; }
+html body .bar .bar__contact:hover { background: #c40004; color: #fff; }
+
 body:has(main > .cta-row:last-child) .foot { margin-top: var(--gutter); }
 @media (max-width: 899px) {
   /* intro: headline and studio text run on as one paragraph */
