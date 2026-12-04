@@ -28,12 +28,14 @@
       window.location.replace(window.location.pathname.slice(0, -10) + window.location.search + window.location.hash);
     }
   </script>
-  <link rel="icon" type="image/png" href="/assets/icons/favicon.png" />
+  <link rel="icon" href="/favicon.ico" sizes="48x48" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/assets/icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Stack+Sans+Text:wght@400;500;600&display=block" />
   <link rel="preload" as="image" href="/assets/images/posters/mond-showreel.webp" />
-  <link rel="stylesheet" href="/assets/site/v2.css?v=a7d4225b88" />
+  <link rel="stylesheet" href="/assets/site/v2.css?v=f293d37a3c" />
   <link rel="preload" as="image" href="/assets/site/img/mond-studio-logo.svg" />
   <link rel="expect" href="#bar-end" blocking="render" />
   <script src="/assets/site/v2-transition.js?v=20261203-glass"></script>
@@ -73,6 +75,7 @@
   </script>
 </head>
 <body id="top">
+  <a class="skip-link" href="#main" onclick="document.getElementById(`main`).focus({preventScroll:true})">Skip to content</a>
 
   <!-- Top bar -->
   <header class="bar is-over-hero" data-intro>
@@ -89,7 +92,7 @@
   </header>
   <span id="bar-end" hidden></span>
 
-  <main>
+  <main id="main" tabindex="-1">
     <!-- Hero video -->
     <section class="hero" aria-label="Showreel">
       <div class="hero__media" data-parallax="0.25">

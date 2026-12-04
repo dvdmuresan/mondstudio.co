@@ -890,3 +890,8 @@ body:has(main > .cta-row:last-child) .foot { margin-top: var(--gutter); }
   .services .services__desc { display: none; }
   .services .services__list button { color: var(--black); }
 }
+
+/* keyboard users can jump past the navigation */
+.skip-link { position: fixed; left: var(--gutter); top: -100px; z-index: 100; padding: 10px 14px; border-radius: var(--radius-s); background: #0c0c0d; color: #fff; font-size: 13px; }
+.skip-link:focus { top: 10px; }
+main#main:focus { outline: none; }
