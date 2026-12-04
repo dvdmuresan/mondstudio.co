@@ -98,6 +98,7 @@
  "assets/site/social/gallery-re-mind-modular-card-boxes.jpg": "d0b5e0a8e7f6e7b189a2e5b4555eff4edbb5e0a1f84aa16585bb53c33fc4b249",
  "assets/site/social/lesser-of-two-evils-fish-character-cockpit.jpg": "c50f900870c58b778f310acc27d09353ae2079b7940c4a787c8dc4c071d63847",
  "assets/site/social/mond-showreel.jpg": "f38d829bd74bbcefa29872b06a5d16c40b4c5d1581805bacfc8281a7607779ab",
+ "assets/site/social/walk-with-me-work-poster.jpg": "79be90f9984e1897593c191e4dd9e6569b51902f35be66a6f3e82ad16ff076f8",
  "assets/site/social/workspace.jpg": "22d940b51f4857c1184a52ff67b7c5aae1bdd04a5da2f4f316c4d5709e2b192d",
  "assets/site/v2-contact.js": "22e03c19c093e2e9a03929e18f6be889dc3416663b4c597633c58e62f64ad6fd",
  "assets/site/v2-motion.js": "a9a8d22c5eb505b08a43076366a59d14c068fca4e46fc04b4d89c56dee77be90",
@@ -123,10 +124,10 @@
  "olivo-bistro/index.html": "aa79dfedb7f2a0582bed3d6496b60514eb4e128f7070b93580489cc948aedc7e",
  "privacy/index.html": "5ac1b2c2daef08d39928132c358601ba02ba50149109543f0992b98a9ec356c0",
  "re-mind/index.html": "8f232e492e3f21a606c4380949f010a9f4e9f354fbd24cbc0645ca00f8ad8ca7",
- "scripts/migration/sitemap.production.xml": "99159153cb76470dd0dc17e7620bff5e387e0b44a3faf4152f152103b3689e00",
+ "scripts/migration/sitemap.production.xml": "fe776c13ba6c0a38459a5219c87b2596decadef20a77c3346f3ee4694c2818cf",
  "services/index.html": "173749c1c8bb70256d2ed289a94b5c74e54b9d36b7820529d32fa3e1828ac4f0",
  "start-a-project/index.html": "76091518ae3a17117a7f26cb7e5b21c69ef5235e573acdee45ce3280d3eb3f82",
  "visual-identity-art-direction/index.html": "72e0ab6edaae5d328474c67229a85b444253fdfcee88e60ccb6570aef8514dcc",
- "walk-with-me/index.html": "2fa426fb8dd015d5dec7e07a9ecbe2dc77cce78c435127b81ddd9153d45c58ae",
- "work/index.html": "029f9402752874e0d8994b9e398713bb58981aaaff9720e524b6963d2d65fab0"
+ "walk-with-me/index.html": "dddb693b9e005389290e958d45a2729cb6962894596ba07861da6831da88334c",
+ "work/index.html": "c7a6844fc6c0c418686862a40eb1ad81c55d5208ad77ec3fd8685340f9aa5e18"
 }

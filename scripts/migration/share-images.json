@@ -139,6 +139,20 @@
     "alt": "RE:MIND modular cardboard card boxes and lids",
     "alt_origin": "existing page markup"
   },
+  "assets/site/media/media/work-posters/walk-with-me-work-poster.webp": {
+    "file": "assets/site/social/walk-with-me-work-poster.jpg",
+    "source": "assets/site/media/media/work-posters/walk-with-me-work-poster.webp",
+    "source_size": [
+      1152,
+      648
+    ],
+    "upscaled": true,
+    "source_sha256": "4191c90e2205bc17c7b8aaad9b4c14a40b3e5f1ab089ff0548cd9c3e5d342dd9",
+    "sha256": "79be90f9984e1897593c191e4dd9e6569b51902f35be66a6f3e82ad16ff076f8",
+    "bytes": 54651,
+    "alt": "Walk With Me Rainy Days record sleeve held in hand",
+    "alt_origin": "existing page markup"
+  },
   "assets/site/media/projects/lesser-of-two-evils/optimized/lesser-of-two-evils-fish-character-cockpit.jpg": {
     "file": "assets/site/social/lesser-of-two-evils-fish-character-cockpit.jpg",
     "source": "assets/site/media/projects/lesser-of-two-evils/optimized/lesser-of-two-evils-fish-character-cockpit.jpg",

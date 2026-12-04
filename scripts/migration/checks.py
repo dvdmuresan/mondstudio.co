@@ -216,7 +216,7 @@ def indexing(s, production):
             want = 'noindex,nofollow'
         if value != want:
             bad.append(f'{slug or "/"} robots is "{value}", expected "{want}"')
-    protected = {'macn', 'walk-with-me', 'olivo-bistro'}
+    protected = {'macn', 'olivo-bistro'}
     if not protected <= set(s.pub['unpublished']):
         bad.append('protected projects removed from the unpublished list')
     bad += [f'{p} is indexable' for p in protected if 'noindex' not in values.get(p, '')]

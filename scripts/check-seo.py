@@ -10,7 +10,7 @@ import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[1]
 ORIGIN = 'https://www.mondstudio.co'
-UNPUBLISHED = {'/macn/', '/olivo-bistro/', '/walk-with-me/'}
+UNPUBLISHED = {'/macn/', '/olivo-bistro/'}
 
 
 class Page(HTMLParser):
@@ -72,6 +72,8 @@ def validate(root=ROOT, mode='production'):
     legacy = {f'/{p.name}': Page(p.read_text()) for p in root.glob('*.html') if p.name not in {'index.html', '404.html'}}
     sitemap = [node.text for node in ET.parse(root / 'sitemap.xml').iter('{http://www.sitemaps.org/schemas/sitemap/0.9}loc')]
     expected = {ORIGIN + path for path in pages if path not in UNPUBLISHED}
+    if mode == 'development':  # the root sitemap stays at the baseline until production indexing is applied
+        expected -= {ORIGIN + '/walk-with-me/'}
     require(len(sitemap) == len(set(sitemap)), 'Duplicate sitemap URL')
     require(set(sitemap) == expected, 'Sitemap must contain exactly the published canonical pages')
     require(UNPUBLISHED <= pages.keys(), 'Missing protected unpublished page')

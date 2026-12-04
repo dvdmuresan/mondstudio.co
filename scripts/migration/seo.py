@@ -135,9 +135,11 @@ def project(slug, page, image):
     if meta.get('awards'):
         node['award'] = meta['awards']
     node['dateCreated'] = facts['Year']
-    node['genre'] = facts['Project Type']
-    node['keywords'] = [v.strip() for v in facts['Services'].split(',')]
-    node['locationCreated'] = {'@type': 'Place', 'name': facts['Location']}
+    node['genre'] = facts.get('Project Type') or facts['Tag']
+    if facts.get('Services'):
+        node['keywords'] = [v.strip() for v in facts['Services'].split(',')]
+    if facts.get('Location'):
+        node['locationCreated'] = {'@type': 'Place', 'name': facts['Location']}
     return node
 
 def graph(slug, pages, image):
