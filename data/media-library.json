@@ -1525,6 +1525,57 @@
       "original_bytes_verified": true,
       "fps": "60/1",
       "duration_seconds": 11.516667
+    },
+    {
+      "asset_id": "file-1c05747eddfac6dcd6366e550bac53d528b0b1f6-mp4",
+      "project": "walk-with-me",
+      "original_source_paths": [
+        "projects/walk-with-me/DSCF8350.mp4"
+      ],
+      "kind": "original",
+      "url": "https://cdn.sanity.io/files/sij01e0v/production/1c05747eddfac6dcd6366e550bac53d528b0b1f6.mp4",
+      "width": 1920,
+      "height": 1080,
+      "size_bytes": 10672484,
+      "sha1": "1c05747eddfac6dcd6366e550bac53d528b0b1f6",
+      "sha256": "0e7f0d72759a759ffe64cd139f20f8d871d9eca61a8cf77b4a516c731ea0136d",
+      "original_bytes_verified": true,
+      "fps": "30/1",
+      "duration_seconds": 3.466667
+    },
+    {
+      "asset_id": "file-d2fe940ae826675c7f9671a0bf8cdaf4e9f81bae-mp4",
+      "project": "intermezzo",
+      "original_source_paths": [
+        "intermezzo-festival-motion-identity.mp4"
+      ],
+      "kind": "original",
+      "url": "https://cdn.sanity.io/files/sij01e0v/production/d2fe940ae826675c7f9671a0bf8cdaf4e9f81bae.mp4",
+      "width": 1920,
+      "height": 1080,
+      "size_bytes": 60243727,
+      "sha1": "d2fe940ae826675c7f9671a0bf8cdaf4e9f81bae",
+      "sha256": "cf97b02d970b3079aebd68cff9293b503da49f519cdb3e3d0691f57ab32415bb",
+      "original_bytes_verified": true,
+      "fps": "640/11",
+      "duration_seconds": 18.040708
+    },
+    {
+      "asset_id": "file-97a8384f48c8e9ec3e1d7d6b62f85f5777b7c5cc-mp4",
+      "project": "lesser-of-two-evils",
+      "original_source_paths": [
+        "projects/lesser-of-two-evils/lesser-of-two-evils-widescreen-animation.mp4"
+      ],
+      "kind": "original",
+      "url": "https://cdn.sanity.io/files/sij01e0v/production/97a8384f48c8e9ec3e1d7d6b62f85f5777b7c5cc.mp4",
+      "width": 1440,
+      "height": 810,
+      "size_bytes": 1273505,
+      "sha1": "97a8384f48c8e9ec3e1d7d6b62f85f5777b7c5cc",
+      "sha256": "f509e21ce1a5dbdc52a11fad520ae54397846211c39f8aa232beac77028fe80b",
+      "original_bytes_verified": true,
+      "fps": "60/1",
+      "duration_seconds": 17.834667
     }
   ]
 }

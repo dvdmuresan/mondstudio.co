@@ -1,0 +1,83 @@
+[
+  {
+    "slug": "walk-with-me",
+    "image_name": "walk-with-me-poster",
+    "url": "https://cdn.sanity.io/images/sij01e0v/production/0cec4f0e9b086ae77227d1b98abc052a6c3ece41-6240x3510.jpg",
+    "width": 6240,
+    "height": 3510,
+    "video": {
+      "old_url": "/media/videos/work-previews/walk-with-me-work-preview.mp4",
+      "url": "https://cdn.sanity.io/files/sij01e0v/production/1c05747eddfac6dcd6366e550bac53d528b0b1f6.mp4",
+      "sha256": "0e7f0d72759a759ffe64cd139f20f8d871d9eca61a8cf77b4a516c731ea0136d",
+      "source_filename": "DSCF8350.mp4"
+    }
+  },
+  {
+    "slug": "dream-ville-software",
+    "image_name": "dream-ville-campaign-billboard",
+    "url": "https://cdn.sanity.io/images/sij01e0v/production/ca0e2babbd75557cc816b625f89fe77bfedcd0df-1920x1080.jpg",
+    "width": 1920,
+    "height": 1080
+  },
+  {
+    "slug": "re-mind",
+    "image_name": "re-mind-modular-card-boxes",
+    "url": "https://cdn.sanity.io/images/sij01e0v/production/18076c11cbf905b4e7d78d0b9708f1d482cea22f-5698x3800.jpg",
+    "width": 5698,
+    "height": 3800
+  },
+  {
+    "slug": "intermezzo",
+    "image_name": "intermezzo-visual-identity",
+    "url": "https://cdn.sanity.io/images/sij01e0v/production/ddfacc9ed9d17f7773fd70ebc719f6fc38e656e8-1775x903.jpg",
+    "width": 1775,
+    "height": 903,
+    "video": {
+      "old_url": "/media/videos/work-previews/intermezzo-work-preview.mp4",
+      "url": "https://cdn.sanity.io/files/sij01e0v/production/d2fe940ae826675c7f9671a0bf8cdaf4e9f81bae.mp4",
+      "sha256": "cf97b02d970b3079aebd68cff9293b503da49f519cdb3e3d0691f57ab32415bb",
+      "source_filename": "intermezzo-festival-motion-identity.mp4"
+    }
+  },
+  {
+    "slug": "marty-restaurants",
+    "image_name": "marty-pasta-menu-spread",
+    "url": "https://cdn.sanity.io/images/sij01e0v/production/879127e67c330996f8e7053834d1cb734668322c-4000x2250.jpg",
+    "width": 4000,
+    "height": 2250
+  },
+  {
+    "slug": "multitool",
+    "image_name": "multitool-orange-black-configurations",
+    "url": "https://cdn.sanity.io/images/sij01e0v/production/0ce5c75560bb7b5bfdeb92db7172f76536190e94-2400x1350.webp",
+    "width": 2400,
+    "height": 1350
+  },
+  {
+    "slug": "friss-kakas",
+    "image_name": "friss-kakas-characters-lineup",
+    "url": "https://cdn.sanity.io/images/sij01e0v/production/002286818b3ac370904f6e5c10cd530438fa3431-1920x1080.png",
+    "width": 1920,
+    "height": 1080
+  },
+  {
+    "slug": "maier-jewelry",
+    "image_name": "maier-jewelry-shop-presentation",
+    "url": "https://cdn.sanity.io/images/sij01e0v/production/2673964494e35a7e73f63349e335f1241216302b-1920x1080.jpg",
+    "width": 1920,
+    "height": 1080
+  },
+  {
+    "slug": "lesser-of-two-evils",
+    "image_name": "lesser-of-two-evils-poster",
+    "url": "https://cdn.sanity.io/images/sij01e0v/production/690a7740776336fd0677f982c052602bb5fed2cb-3996x2160.png",
+    "width": 3996,
+    "height": 2160,
+    "video": {
+      "old_url": "/media/videos/lesser-of-two-evils/lesser-of-two-evils-widescreen-animation.mp4",
+      "url": "https://cdn.sanity.io/files/sij01e0v/production/97a8384f48c8e9ec3e1d7d6b62f85f5777b7c5cc.mp4",
+      "sha256": "f509e21ce1a5dbdc52a11fad520ae54397846211c39f8aa232beac77028fe80b",
+      "source_filename": "lesser-of-two-evils-widescreen-animation.mp4"
+    }
+  }
+]
