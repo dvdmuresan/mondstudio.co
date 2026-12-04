@@ -2,6 +2,7 @@
 import html
 import json
 import re
+import hashlib
 import shutil
 from pathlib import Path
 
@@ -313,6 +314,8 @@ def enrich_all(root, pages):
     for anchor_text, new_text in CONTACT_PATCHES:
         source = replace(source, anchor_text, new_text)
     contact.write_text(source)
+    # New stylesheet address whenever its content changes, so browsers never mix new pages with old CSS.
+    versions = {name: hashlib.sha256((assets / name).read_bytes()).hexdigest()[:10] for name in ('v2.css', 'v2-pages.css')}
     result = {}
     for slug, page in pages.items():
         page = footer_links(page)
@@ -330,5 +333,7 @@ def enrich_all(root, pages):
             page = replace(page, '<p>Dorobanților 38<br />400546', f'<p>{STREET}<br />{POSTCODE}')
         if slug == 'privacy':
             page = privacy(page)
+        for name, version in versions.items():
+            page = re.sub(rf'(/assets/site/{re.escape(name)}\?v=)[^"]+', rf'\g<1>{version}', page)
         result[slug] = page
     return result
