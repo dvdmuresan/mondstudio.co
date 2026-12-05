@@ -67,8 +67,8 @@ def validate(root=ROOT, mode='production'):
         if not condition:
             errors.append(message)
 
-    files = [root / 'index.html', *sorted(root.glob('*/index.html'))]
-    pages = {('/' if p.parent == root else f'/{p.parent.name}/'): Page(p.read_text()) for p in files}
+    files = [root / 'index.html', *sorted(root.glob('*/index.html')), *sorted(root.glob('ro/*/index.html'))]
+    pages = {('/' if p.parent == root else '/' + p.parent.relative_to(root).as_posix() + '/'): Page(p.read_text()) for p in files}
     legacy = {f'/{p.name}': Page(p.read_text()) for p in root.glob('*.html') if p.name not in {'index.html', '404.html'}}
     sitemap = [node.text for node in ET.parse(root / 'sitemap.xml').iter('{http://www.sitemaps.org/schemas/sitemap/0.9}loc')]
     expected = {ORIGIN + path for path in pages if path not in UNPUBLISHED}

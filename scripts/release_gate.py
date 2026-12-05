@@ -36,6 +36,8 @@ def main(args):
             return 1
         results = checks.run(checks.Site(site, REPO), True)
         results.append(('generated files match the build manifest', manifest.differences(site)))
+        localized = subprocess.run([sys.executable, '-B', str(site / 'scripts/check-localization.py')], capture_output=True, text=True)
+        results.append(('Romanian language pairs and unchanged form contracts', [] if localized.returncode == 0 else (localized.stdout + localized.stderr).splitlines()[:25]))
         try:
             errors, n, m = check_seo.validate(site, 'production')
         except Exception as e:

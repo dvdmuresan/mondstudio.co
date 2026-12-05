@@ -4,6 +4,7 @@
   const $ = (s, c = document) => c.querySelector(s);
   const $$ = (s, c = document) => [...c.querySelectorAll(s)];
   const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const t = window.MONDLocale?.t || ((text) => text);
   const root = document.body.dataset.root || '/'; // deployment root
 
   // Reveal tiles as they scroll in (120 px into the viewport, as AOS does on studiodumbar.com)
@@ -56,7 +57,7 @@
     };
     // Same order as the live Work page
     const ORDER = ['megamontaj', 'walk-with-me', 'multitool', 'intermezzo', 'maier-jewelry', 'lesser-of-two-evils', 'marty-restaurants', 'friss-kakas', 're-mind', 'dream-ville-software', 'shinrin', 'olivo-bistro', 'macn'];
-    const label = (list, id) => (data.taxonomies[list].find((x) => x.id === id) || {}).label || '';
+    const label = (list, id) => t((data.taxonomies[list].find((x) => x.id === id) || {}).label || '');
     const projects = ORDER.map((id) => data.projects.find((p) => p.id === id)).filter(Boolean);
     const linkFor = (p) => (p.workLinkEnabled ? `${root}${p.id}/` : null);
     const typeFor = (p) => label('projectTypes', p.projectType) || label('disciplines', p.primaryDiscipline);
@@ -89,11 +90,11 @@
       const m = MEDIA[p.id] || {};
       const href = linkFor(p);
       const media = `<div class="work-card__img">${m.video
-        ? `<img src="${up}${m.poster}" alt="${m.alt}" loading="lazy" /><video data-src="${up}${m.video}" muted loop playsinline preload="none" aria-hidden="true"></video>`
-        : `<img src="${up}${m.img}" alt="${m.alt}" loading="lazy" />`}</div>`;
+        ? `<img src="${up}${m.poster}" alt="${t(m.alt)}" loading="lazy" /><video data-src="${up}${m.video}" muted loop playsinline preload="none" aria-hidden="true"></video>`
+        : `<img src="${up}${m.img}" alt="${t(m.alt)}" loading="lazy" />`}</div>`;
       const arrow = '<svg class="work-card__arrow" viewBox="0 0 10 9" aria-hidden="true"><path d="M7.73 3.92 4.55.82 5.39 0 10 4.5 5.39 9l-.84-.82 3.18-3.1H0V3.92h7.73Z" fill="currentColor"/></svg>';
       const dot = '<span class="work-card__dot" aria-hidden="true">·</span>';
-      const tagLine = `<span>${p.cardTitle || p.listTitle}</span>${dot}<span>${href ? p.cardSubtitle : 'Coming soon'}</span>`;
+      const tagLine = `<span>${p.cardTitle || p.listTitle}</span>${dot}<span>${t(href ? p.cardSubtitle : 'Coming soon')}</span>`;
       const meta = [typeFor(p), p.year].filter(Boolean);
       const cap = `<div class="work-card__body"><span class="work-card__tag"><span class="work-card__line">${tagLine}</span>${href ? arrow : ''}</span>${meta.length ? `<span class="work-card__meta work-card__line"><span>${meta.join(`</span>${dot}<span>`)}</span></span>` : ''}</div>`;
       const tag = href ? 'a' : 'div';
@@ -121,10 +122,12 @@
       }
       listBody.innerHTML = shown.map((p) => {
         const href = linkFor(p);
-        const name = href ? `<a href="${href}" data-peek="${up}${(MEDIA[p.id] || {}).poster || (MEDIA[p.id] || {}).img}">${p.listTitle}</a>` : `<span class="is-soon">${p.listTitle}<small>Coming soon</small></span>`;
+        const name = href ? `<a href="${href}" data-peek="${up}${(MEDIA[p.id] || {}).poster || (MEDIA[p.id] || {}).img}">${p.listTitle}</a>` : `<span class="is-soon">${p.listTitle}<small>${t('Coming soon')}</small></span>`;
         return `<tr><td>${name}</td><td>${typeFor(p)}</td><td>${p.year}</td></tr>`;
       }).join('');
-      status.textContent = `${shown.length} project${shown.length === 1 ? '' : 's'} shown.`;
+      status.textContent = document.documentElement.lang === 'ro'
+        ? `${shown.length} ${shown.length === 1 ? 'proiect afișat' : 'proiecte afișate'}.`
+        : `${shown.length} project${shown.length === 1 ? '' : 's'} shown.`;
       empty.hidden = shown.length > 0;
       if (vio) $$('video[data-src]', grid).forEach((v) => vio.observe(v));
       reveal($$('.work-card', grid));
@@ -134,7 +137,7 @@
     // Filters
     const filters = $('#work-filters');
     filters.innerHTML = data.serviceFilterOptions
-      .map((o) => `<button type="button" class="toggle" aria-pressed="false" data-id="${o.id}">${o.label}</button>`).join('');
+      .map((o) => `<button type="button" class="toggle" aria-pressed="false" data-id="${o.id}">${t(o.label)}</button>`).join('');
     filters.addEventListener('click', (e) => {
       const b = e.target.closest('button[data-id]');
       if (!b) return;

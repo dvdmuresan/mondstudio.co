@@ -2,7 +2,7 @@
 (() => {
   const EMAIL = 'hello@mondstudio.co';
   const BOOK = 'https://cal.eu/mondstudio';
-  const START = '/start-a-project/';
+  const START = window.MONDLocale?.url('/start-a-project/') || '/start-a-project/';
   const ease = 'cubic-bezier(.23, 1, .32, 1)';
   const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -50,6 +50,7 @@
       <div><p class="ccard__label">Social</p><a href="https://www.instagram.com/studio_mond/" target="_blank" rel="noopener">Instagram</a></div>
     </div>
     <div class="ccard__foot"><a class="ccard__book" href="${BOOK}" target="_blank" rel="noopener"><span>Book a call</span><span aria-hidden="true">→</span></a><a class="ccard__book ccard__start" href="${START}">Start a project</a></div>`;
+  window.MONDLocale?.translate(card);
   const veil = document.createElement('div');
   veil.className = 'ccard-veil';
   veil.setAttribute('aria-hidden', 'true');
@@ -107,7 +108,7 @@
     b.className = 'copied';
     b.setAttribute('role', 'status');
     document.body.appendChild(b);
-    b.textContent = 'Copied!';
+    b.textContent = window.MONDLocale?.t('Copied!') || 'Copied!';
     const half = b.offsetWidth / 2 + 8;
     b.style.left = `${Math.min(Math.max(x, half), document.documentElement.clientWidth - half)}px`;
     b.style.top = `${Math.max(8, y - 40)}px`;

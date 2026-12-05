@@ -644,3 +644,6 @@
 .about-block { color: var(--ink); }
 /* Phones: the opening text in the same size as the longer texts below it */
 @media (max-width: 899px) { .about-block { font-size: var(--t-l); line-height: var(--lh-l); } }
+
+/* Romanian action labels need room to wrap on narrow screens. */
+html:lang(ro) .about-touch__actions, html:lang(ro) .call-card__actions { flex-wrap: wrap; }

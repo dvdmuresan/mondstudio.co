@@ -1,5 +1,6 @@
 import {submitProjectInquiry} from './submission.js?v=20260921-formspree';
 
+const t = window.MONDLocale?.t || ((text) => text);
 const form = document.querySelector('#project-inquiry');
 const send = form.querySelector('.inquiry-send');
 const sendContent = [...send.childNodes].map(node => node.cloneNode(true));
@@ -50,7 +51,7 @@ function validate(data) {
 function renderErrors(errors) {
   for (const key of fieldOrder) {
     const error = document.getElementById(`${key}-error`);
-    error.textContent = errors[key] || '';
+    error.textContent = t(errors[key] || '');
     error.hidden = !errors[key];
     const controls = key === 'services' ? serviceChoices : [form.elements.namedItem(key)];
     controls.forEach(control => control.setAttribute('aria-invalid', String(Boolean(errors[key]))));
@@ -64,7 +65,7 @@ function focusError(errors) {
   requestAnimationFrame(() => target.focus());
 }
 
-function showStatus(message) { status.textContent = message; status.hidden = false; }
+function showStatus(message) { status.textContent = t(message); status.hidden = false; }
 form.addEventListener('change', event => {
   if (event.target.name === 'services') {
     serviceChoices.forEach(input => { input.nextElementSibling.querySelector('.service-check').textContent = input.checked ? '✓' : '+'; });
@@ -91,7 +92,7 @@ form.addEventListener('submit', async event => {
   }
   submitting = true;
   send.disabled = true;
-  send.textContent = 'SENDING…';
+  send.textContent = t('SENDING…');
   const controls = [...form.querySelectorAll('input, select, textarea')].filter(control => !control.disabled);
   controls.forEach(control => { control.disabled = true; });
   form.setAttribute('aria-busy', 'true');
@@ -101,7 +102,7 @@ form.addEventListener('submit', async event => {
     if (result?.status === 'accepted') {
       sent = true;
       status.hidden = true;
-      send.textContent = 'INQUIRY SENT';
+      send.textContent = t('INQUIRY SENT');
       send.setAttribute('aria-disabled', 'true');
       form.querySelectorAll('input, select, textarea').forEach(control => { control.disabled = true; });
       success.hidden = false;

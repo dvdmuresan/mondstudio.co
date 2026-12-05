@@ -895,3 +895,8 @@ body:has(main > .cta-row:last-child) .foot { margin-top: var(--gutter); }
 .skip-link { position: fixed; left: var(--gutter); top: -100px; z-index: 100; padding: 10px 14px; border-radius: var(--radius-s); background: #0c0c0d; color: #fff; font-size: 13px; }
 .skip-link:focus { top: 10px; }
 main#main:focus { outline: none; }
+
+/* Footer language links stay on one line in both footer layouts. */
+.foot__language { display: inline-flex; align-items: center; gap: .35em; margin-bottom: 16px; }
+.foot__language a { display: inline-flex; align-items: center; min-height: 24px; text-decoration: none; }
+.foot__language a[aria-current] { text-decoration: underline; text-underline-offset: .15em; }

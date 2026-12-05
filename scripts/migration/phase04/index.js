@@ -1,5 +1,5 @@
 import "/assets/js/consent-state.js";
-import "./consent-ui.js";
+import "./consent-ui.js?v=246a1fa6bb";
 
 // A frozen history entry may have missed storage changes in another tab.
 window.addEventListener("pageshow", ({ persisted }) => {

@@ -75,6 +75,21 @@ rules. Legacy HTML and explicit `index.html` aliases still return HTTP 200;
 their client-side redirects must not be described as HTTP 301s. Where a legacy
 `<page>.html` exists, Pages also serves it at `/<page>` before directory routing.
 
+## Languages
+
+English remains at the original URLs; Romanian pages live under `/ro/`.
+The footer's EN / RO links switch between equivalent pages. Neither language
+redirects based on browser settings or search origin. Published pairs have
+self-canonical URLs, reciprocal `hreflang` links and sitemap entries.
+
+After changing English page content, update the matching entries in
+`data/ro.json`, then run `python3 scripts/localize.py`. This regenerates the
+Romanian HTML and its UI strings. Keep form field names and values unchanged.
+Protected unpublished projects do not get Romanian copies.
+
+Run the existing release gate after updating the build manifest; it includes
+the language-pair, sitemap and form-contract checks.
+
 ## Publish
 
 GitHub Pages publishes changes pushed to `main`. Run the validator and desktop /

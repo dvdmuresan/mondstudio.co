@@ -1,1 +1,49 @@
-{"baseline": "b73b4120f51475933ec149b043e2adfbca370439", "published": ["", "about", "work", "services", "start-a-project", "privacy", "intermezzo", "lesser-of-two-evils", "maier-jewelry", "re-mind", "dream-ville-software", "friss-kakas", "marty-restaurants", "multitool", "megamontaj", "visual-identity-art-direction", "walk-with-me"], "unpublished": ["macn", "olivo-bistro"], "unpublished_robots": "noindex, follow", "published_robots": "index, follow"}
+{
+  "baseline": "b73b4120f51475933ec149b043e2adfbca370439",
+  "published": [
+    "",
+    "about",
+    "work",
+    "services",
+    "start-a-project",
+    "privacy",
+    "intermezzo",
+    "lesser-of-two-evils",
+    "maier-jewelry",
+    "re-mind",
+    "dream-ville-software",
+    "friss-kakas",
+    "marty-restaurants",
+    "multitool",
+    "megamontaj",
+    "visual-identity-art-direction",
+    "walk-with-me"
+  ],
+  "unpublished": [
+    "macn",
+    "olivo-bistro"
+  ],
+  "unpublished_robots": "noindex, follow",
+  "published_robots": "index, follow",
+  "translations": {
+    "ro": [
+      "",
+      "about",
+      "work",
+      "services",
+      "start-a-project",
+      "privacy",
+      "intermezzo",
+      "lesser-of-two-evils",
+      "maier-jewelry",
+      "re-mind",
+      "dream-ville-software",
+      "friss-kakas",
+      "marty-restaurants",
+      "multitool",
+      "megamontaj",
+      "visual-identity-art-direction",
+      "walk-with-me"
+    ]
+  }
+}

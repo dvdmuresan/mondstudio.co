@@ -232,6 +232,7 @@ def locs(data):
 
 def sitemap(s, production):
     bad, want = [], {s.url(x) for x in s.pub['published']}
+    want |= {s.url('/'.join(filter(None, (language, slug)))) for language, slugs in s.pub.get('translations', {}).items() for slug in slugs}
     prepared = locs((s.site / 'scripts/migration/sitemap.production.xml').read_bytes())
     if set(prepared) != want or len(prepared) != len(want): bad.append('prepared sitemap differs from published inventory')
     bad += [f'baseline sitemap URL lost: {u}' for u in set(locs(s.baseline('sitemap.xml'))) - want]
@@ -249,7 +250,7 @@ def markup(s):
     alias = "window.location.pathname.endsWith('/index.html')"
     bad = [f'{x or "/"} index.html normalisation' for x in s.slugs if s.page(x).count(alias) != (1 if x in s.pub['published'] else 0)]
     found = sorted(p.parent.name if p.parent != s.site else '' for p in [s.site / 'index.html', *s.site.glob('*/index.html')])
-    if found != sorted(s.slugs): bad.append(f'page folders differ from publication.json: {found}')
+    if found != sorted(s.slugs + list(s.pub.get('translations', {}))): bad.append(f'page folders differ from publication.json: {found}')
     grid = re.search(r'id="work-grid">(.*?)<div class="work-list"', s.page('work'), re.S)
     links = re.findall(r'<a class="work-card" href="([^"]+)"', grid[1]) if grid else []
     js = 'global.window={};require(process.argv[1]);console.log(JSON.stringify(window.MOND_WORK_TAXONOMY.projects))'

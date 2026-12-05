@@ -1,11 +1,13 @@
 """Persistent contextual links, consent assets and inquiry event wiring."""
 import re
+import hashlib
 import shutil
 from pathlib import Path
 
 ASSETS = 'assets/site/phase04'
 STYLESHEET = f'<link rel="stylesheet" href="/{ASSETS}/consent.css" />'
-SCRIPT = f'<script type="module" src="/{ASSETS}/index.js"></script>'
+VERSION = hashlib.sha256((Path(__file__).parent / 'phase04/index.js').read_bytes()).hexdigest()[:10]
+SCRIPT = f'<script type="module" src="/{ASSETS}/index.js?v={VERSION}"></script>'
 SETTINGS = ('<button type="button" id="mond-consent-open" aria-haspopup="dialog" '
             'aria-controls="mond-consent-settings" hidden>Cookie Settings</button>')
 CONTEXT_LINKS = {'visual-identity': 'Explore Visual Identity', 'art-direction': 'Explore Art Direction'}

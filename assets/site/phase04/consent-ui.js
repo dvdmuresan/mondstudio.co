@@ -41,6 +41,8 @@ const mountConsentUI = async () => {
       </div>
     </form>
     <a class="mond-consent-policy" href="/privacy/">Privacy Policy</a>`;
+  window.MONDLocale?.translate(prompt);
+  window.MONDLocale?.translate(dialog);
   document.body.append(prompt, dialog);
 
   const analytics = dialog.querySelector('[name="analytics"]');

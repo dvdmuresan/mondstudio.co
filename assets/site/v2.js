@@ -289,7 +289,7 @@
       next.classList.add('is-current'); next.removeAttribute('aria-hidden');
       cur.classList.remove('is-current'); cur.setAttribute('aria-hidden', 'true');
       link.href = btn.dataset.href;
-      link.setAttribute('aria-label', `View ${btn.dataset.project}`);
+      link.setAttribute('aria-label', `${document.documentElement.lang === 'ro' ? 'Vezi' : 'View'} ${btn.dataset.project}`);
       if (project) project.textContent = btn.dataset.project;
       desc.classList.add('is-changing');
       clearTimeout(swapTimer);
@@ -401,21 +401,22 @@
   const bar = document.querySelector('.bar');
   const pill = bar && bar.querySelector('.pill');
   if (!pill) return;
-  const link = (label) => [...pill.querySelectorAll('a')].find((a) => a.textContent.trim() === label);
+  const t = window.MONDLocale?.t || ((text) => text);
+  const link = (label) => [...pill.querySelectorAll('a')].find((a) => a.textContent.trim() === t(label));
   const contact = bar.querySelector('.bar__contact');
   const words = (text) => text.split(' ').map((w) => `<span class="menu__word">${w}</span>`).join(' ');
 
   const menu = document.createElement('nav');
   menu.className = 'menu';
   menu.id = 'mobile-menu';
-  menu.setAttribute('aria-label', 'Mobile navigation');
+  menu.setAttribute('aria-label', t('Mobile navigation'));
   const add = (label, from, cls) => {
     if (!from) return;
     const a = document.createElement('a');
     a.href = from.getAttribute('href');
     if (cls) a.className = cls;
     if (from.classList.contains('is-active')) a.setAttribute('aria-current', 'page');
-    a.innerHTML = words(label);
+    a.innerHTML = words(t(label));
     menu.appendChild(a);
   };
   add('Work', link('Work'));
@@ -440,7 +441,7 @@
     background.forEach((element) => { element.inert = open; });
     menu.inert = !open;
     btn.setAttribute('aria-expanded', String(open));
-    btn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    btn.setAttribute('aria-label', t(open ? 'Close menu' : 'Open menu'));
 
     if (open && keyboard) menu.querySelector('a')?.focus({ preventScroll: true });
     else if (focusWasInMenu) {
