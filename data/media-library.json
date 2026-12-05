@@ -1580,5 +1580,18 @@
       "fps": "60/1",
       "duration_seconds": 17.834667
     }
-  ]
+  ],
+  "hero_video_mobile": {
+    "source_filename": "HERO SECTION MOND mobile.mp4",
+    "asset_id": "file-353440d7b4a0d408f50d1be36e48a05a99bda497-mp4",
+    "url": "https://cdn.sanity.io/files/sij01e0v/production/353440d7b4a0d408f50d1be36e48a05a99bda497.mp4",
+    "size_bytes": 36997011,
+    "width": 1440,
+    "height": 2560,
+    "fps": 60,
+    "duration_seconds": 29.283333,
+    "sha1": "353440d7b4a0d408f50d1be36e48a05a99bda497",
+    "sha256": "953e5048689ab202bd9de1910d5a8dff3f20d290f3f68f95a09e93a027120d98",
+    "original_bytes_verified": true
+  }
 }

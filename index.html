@@ -34,7 +34,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Stack+Sans+Text:wght@400;500;600&display=block" />
-  <link rel="preload" as="image" href="/assets/images/posters/mond-hero-20261204.jpg" />
+  <link rel="preload" as="image" href="/assets/images/posters/mond-hero-20261204.jpg" media="(min-width: 900px)" />
+  <link rel="preload" as="image" href="/assets/images/posters/mond-hero-mobile-20261205.jpg" media="(max-width: 899px)" />
   <link rel="stylesheet" href="/assets/site/v2.css?v=f293d37a3c" />
   <link rel="preload" as="image" href="/assets/site/img/mond-studio-logo.svg" />
   <link rel="expect" href="#bar-end" blocking="render" />
@@ -98,8 +99,20 @@
       <div class="hero__media" data-parallax="0.25">
         <video class="hero__video" autoplay muted loop playsinline preload="auto"
           poster="/assets/images/posters/mond-hero-20261204.jpg" width="2560" height="1440">
+          <source media="(max-width: 899px)" src="https://cdn.sanity.io/files/sij01e0v/production/353440d7b4a0d408f50d1be36e48a05a99bda497.mp4" type="video/mp4" />
           <source src="https://cdn.sanity.io/files/sij01e0v/production/0f1fc2e21eccf6800c26df3aca9237ca23a15f04.mp4" type="video/mp4" />
         </video>
+        <script>
+          (() => {
+            const video = document.querySelector('.hero__video');
+            const mobile = matchMedia('(max-width: 899px)');
+            const poster = () => { video.poster = mobile.matches
+              ? '/assets/images/posters/mond-hero-mobile-20261205.jpg'
+              : '/assets/images/posters/mond-hero-20261204.jpg'; };
+            poster();
+            mobile.addEventListener('change', () => { poster(); video.load(); });
+          })();
+        </script>
       </div>
     </section>
 
