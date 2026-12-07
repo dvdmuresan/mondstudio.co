@@ -1,13 +1,13 @@
 """Pages that have no v2 original, assembled in the v2 system from the existing production copy.
-All wording and facts are read from the pinned production commit; nothing is written here by hand."""
-import html, json, re, subprocess
+All wording and facts are read from _source/inherited-pages/ (extracted once from production commit b73b412; see its README); nothing is written here by hand."""
+import html, json, re
 from pathlib import Path
 
 ORIGIN = 'https://www.mondstudio.co'
-BASE = json.loads(Path(__file__).with_name('publication.json').read_text())['baseline']
+INHERITED = Path(__file__).resolve().parents[2] / '_source/inherited-pages'
 
 def production(root, path):
-    return subprocess.run(['git', '-C', str(root), 'show', BASE + ':' + path], capture_output=True, text=True, check=True).stdout
+    return (INHERITED / path).read_text(encoding='utf-8')
 
 def meta(src, pattern):
     return re.search(pattern, src, re.S)[1]

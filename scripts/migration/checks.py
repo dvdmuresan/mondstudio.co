@@ -25,7 +25,7 @@ class Site:
         self.slugs = self.pub['published'] + self.pub['unpublished']
 
     def baseline(self, name):
-        return subprocess.run(['git', '-C', str(self.repo), 'show', self.pub['baseline'] + ':' + name], capture_output=True, check=True).stdout
+        return (self.repo / '_source/baseline/b73b412' / name).read_bytes()   # extracted once from commit b73b412; no Git needed
 
     def page(self, slug):
         return (self.site / slug / 'index.html').read_text()

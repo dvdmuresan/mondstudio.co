@@ -1,6 +1,9 @@
 #!/usr/bin/env python3
 """Check local website references without downloading external resources."""
 
+import locale, os, sys
+if sys.flags.utf8_mode == 0 and locale.getpreferredencoding(False).lower().replace('-', '') != 'utf8':
+    os.execv(sys.executable, [sys.executable, '-X', 'utf8', *sys.argv])   # files are UTF-8 whatever the locale is
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import unquote, urljoin, urlsplit
@@ -75,7 +78,7 @@ def main():
     sources = sorted(
         path for path in ROOT.rglob("*")
         if path.suffix in {".html", ".css", ".js"}
-        and not any(part.startswith(".") or part in {"node_modules", "reports"}
+        and not any(part.startswith((".", "_")) or part in {"node_modules", "reports"}
                     for part in path.relative_to(ROOT).parts)
     )
     for path in sources:

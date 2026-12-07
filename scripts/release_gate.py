@@ -6,6 +6,9 @@ python3 scripts/release_gate.py --ref <commit>  any other commit
 python3 scripts/release_gate.py --dir <folder>  a prepared deployment folder, as it stands
 Exit code 0 only if every check passes. Local files only: live HTTP behaviour is not covered.
 """
+import locale, os, sys
+if sys.flags.utf8_mode == 0 and locale.getpreferredencoding(False).lower().replace('-', '') != 'utf8':
+    os.execv(sys.executable, [sys.executable, '-X', 'utf8', *sys.argv])   # files are UTF-8 whatever the locale is
 import importlib.util, shutil, subprocess, sys, tarfile, tempfile
 from pathlib import Path
 

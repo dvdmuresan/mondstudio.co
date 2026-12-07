@@ -1,8 +1,11 @@
 #!/usr/bin/env python3
-"""Assemble the MOND 2.0 deployment root (repository root) from the approved v2 sources.
+"""Assemble the deployment root (repository root) from the approved v2 sources.
 
-Usage: python3 scripts/migration/build_v2.py "/path/to/MONDSTUDIO.CO 2.0"
-Re-runnable: v2/ stays the design source until cut-over. Output pages are always development (noindex).
+Usage: python3 scripts/migration/build_v2.py [source-folder]
+The source folder defaults to <repo>/_source (v2/ design source, plus the start-a-project
+scripts). Files that older builds took from outside v2/ are resolved through
+dependency-map.json, so no other local folder is needed. Output pages are always
+development (noindex); the full production sequence is scripts/build-site.py.
 Never writes to the source folder.
 """
 import hashlib, html, json, os, re, shutil, subprocess, sys
@@ -11,57 +14,41 @@ from urllib.parse import quote, unquote, urlsplit
 
 ROOT = Path(__file__).resolve().parents[2]
 HERE = Path(__file__).resolve().parent
-OLD = Path(sys.argv[1]).resolve()
+OLD = Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else ROOT / '_source'
 SRC = OLD / 'v2'
 ORIGIN = 'https://www.mondstudio.co'
 PUB = json.loads((HERE / 'publication.json').read_text())
 OUT = ROOT / 'assets/site'
-BASE = PUB['baseline']  # pinned production commit, so rebuilds stay identical after a release commit
 ASSET_ATTRS = {'data-thumb', 'href', 'src', 'poster', 'data-src', 'data-img', 'data-href', 'data-peek', 'data-full', 'data-lightbox-src'}
 SKIP = ('#', 'data:', 'blob:', 'mailto:', 'tel:', 'javascript:', '//')
 
 def sha1(path):
     return hashlib.sha1(path.read_bytes()).hexdigest()
 
-# Files already tracked by the production commit, and Sanity originals it references.
-tracked = subprocess.run(['git', '-C', str(ROOT), 'ls-tree', '-r', '--name-only', BASE],
-                         capture_output=True, text=True, check=True).stdout.splitlines()
-tracked = [t.strip('"') for t in tracked]
-prod_by_hash, text = {}, []
-for name in tracked:
-    path = ROOT / name
-    if not path.is_file():
-        continue
-    if not name.endswith(('.html', '.js', '.json', '.css')):
-        prod_by_hash.setdefault(sha1(path), name)
-    else:
-        text.append(subprocess.run(['git', '-C', str(ROOT), 'show', BASE + ':' + name], capture_output=True, text=True).stdout)
-SANITY = '\n'.join(text)
 DEPS = {}
+DEPMAP = json.loads((HERE / 'dependency-map.json').read_text())  # inputs that are not kept in _source/
+
+def available(path):
+    """A real source file, or an input recorded in dependency-map.json."""
+    return path.is_file() or (OLD in path.parents and path.relative_to(OLD).as_posix() in DEPMAP)
 
 def dependency(path, owner):
-    """Production URL for a file that lives in the 2.0 folder but outside v2/."""
+    """Public URL of a file that older builds took from outside the design source. Every such input is recorded in
+    dependency-map.json (strategy + destination); the build neither reads Git history nor guesses."""
     rel = path.relative_to(OLD).as_posix()
     if rel not in DEPS:
-        digest = sha1(path)
-        match = re.search(r'https://cdn\.sanity\.io/(?:images|files)/sij01e0v/production/' + digest + r'[A-Za-z0-9.\-]*', SANITY)
-        if rel == 'work-taxonomy.js':
-            DEPS[rel] = ('reuse-production-newer', '/assets/js/work-taxonomy.js')
-        elif rel.startswith('start-a-project/'):
-            DEPS[rel] = ('copy', '/assets/site/inquiry/' + path.name)
-        elif digest in prod_by_hash:
-            DEPS[rel] = ('reuse-production-identical', '/' + quote(prod_by_hash[digest]))
-        elif match:
-            DEPS[rel] = ('sanity-original', match[0])
-        else:
-            DEPS[rel] = ('copy', '/assets/site/media/' + quote(rel))
-        kind, url = DEPS[rel]
-        if kind == 'copy':
-            target = ROOT / unquote(url).lstrip('/')
-            target.parent.mkdir(parents=True, exist_ok=True)
-            shutil.copyfile(path, target)
-            if rel == 'start-a-project/inquiry.js':
-                dependency(OLD / 'start-a-project/submission.js', 'inquiry.js')
+        if rel not in DEPMAP:
+            raise SystemExit('Input not recorded in scripts/migration/dependency-map.json: ' + rel)
+        entry = DEPMAP[rel]
+        DEPS[rel] = (entry['strategy'], entry['destination'])
+        if entry['strategy'] != 'sanity-original':
+            target = ROOT / unquote(entry['destination']).lstrip('/')
+            if entry['strategy'] == 'copy' and path.is_file():
+                target.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copyfile(path, target)
+                if rel == 'start-a-project/inquiry.js':
+                    dependency(OLD / 'start-a-project/submission.js', 'inquiry.js')
+            assert target.is_file(), 'missing static input: ' + rel + ' -> ' + entry['destination']
     return DEPS[rel][1]
 
 def resolve(value, source, link=False):
@@ -88,7 +75,7 @@ def resolve(value, source, link=False):
         if SRC in folder.parents:
             return '/' + folder.relative_to(SRC).as_posix() + '/' + suffix
         return None
-    if not path.is_file():
+    if not available(path):
         return None
     if SRC in path.parents:
         rel = path.relative_to(SRC).as_posix()
@@ -124,7 +111,7 @@ def rewrite_html(source):
     page = page.replace('data-root="/"', 'data-root="/"').replace('data-root="../"', 'data-root="/"')
     def social(match):
         path = OLD / unquote(match[2]).lstrip('/')
-        if not path.is_file():
+        if not available(path):
             return match[0]
         url = dependency(path, source.name)
         return match[1] + (url if url.startswith('https://') else ORIGIN + url) + '"'
@@ -150,7 +137,7 @@ def build_scripts():
         else:
             shutil.copyfile(path, target)
     contact = OUT / 'v2-contact.js'
-    contact.write_text(replace_once(contact.read_text(), "new URL('start-a-project/', document.currentScript.src).pathname", "'/start-a-project/'", 'contact'))
+    contact.write_text(replace_once(contact.read_text(), "new URL('start-a-project/', document.currentScript.src).pathname", "window.MONDLocale?.url('/start-a-project/') || '/start-a-project/'", 'contact'))
     pages = OUT / 'v2-pages.js'
     js = pages.read_text()
     js = replace_once(js, "document.body.dataset.root || '../'; // path from this page to v2/", "document.body.dataset.root || '/'; // deployment root", 'root')
@@ -207,8 +194,11 @@ def main():
         write_page(slug, page)
     urls = ''.join(f'  <url>\n    <loc>{ORIGIN}/{s + "/" if s else ""}</loc>\n  </url>\n' for s in PUB['published'])
     (HERE / 'sitemap.production.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + urls + '</urlset>\n')
-    report = {k: {'strategy': v[0], 'destination': v[1], 'bytes': (OLD / k).stat().st_size, 'sha1': sha1(OLD / k)} for k, v in sorted(DEPS.items())}
-    (HERE / 'dependency-map.json').write_text(json.dumps(report, indent=2, ensure_ascii=False) + '\n')
+    # dependency-map.json is an INPUT (the record of every input kept outside _source/v2): the build reads it and never rewrites it.
+    missing = sorted(k for k in DEPS if k not in DEPMAP)
+    if missing:
+        raise SystemExit('Inputs missing from scripts/migration/dependency-map.json (add them deliberately): ' + ', '.join(missing))
+    report = {k: DEPMAP[k] for k in DEPS}
     manifest.write(ROOT)
     counts = {}
     for item in report.values():

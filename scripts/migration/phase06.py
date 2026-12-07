@@ -323,7 +323,7 @@ def enrich_all(root, pages):
     import seo_extras
     seo_extras.prepare(root)
     # New stylesheet address whenever its content changes, so browsers never mix new pages with old CSS.
-    versions = {name: hashlib.sha256((assets / name).read_bytes()).hexdigest()[:10] for name in ('v2.css', 'v2-pages.css', 'v2-contact.js')}
+    versions = {name: hashlib.sha256((assets / name).read_bytes()).hexdigest()[:10] for name in ('v2.css', 'v2.js', 'v2-pages.css', 'v2-pages.js', 'v2-contact.js', 'inquiry/inquiry.js')}
     result = {}
     for slug, page in pages.items():
         page = footer_links(page)
@@ -338,9 +338,6 @@ def enrich_all(root, pages):
         if slug == '':
             import showcase_media
             page = showcase_media.enrich(page)
-            # Use the same reel's original Sanity file, without the compressed local derivative.
-            page = replace(page, '/assets/site/media/media/videos/home/mond-studio-branding-design-showreel-hero.mp4', 'https://cdn.sanity.io/files/sij01e0v/production/dcaef7881e975c21a4884dc56265e92bf462f756.mp4')
-            page = replace(page, 'width="1440" height="810"', 'width="1920" height="1080"')
         if slug == 'about':
             # Owner request: About uses the same light colours as the rest of the site.
             page = replace(page, 'class="page page--about"', 'class="page"')

@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
 """Check language pairs, crawlability, footer-only switching and unchanged form contracts."""
+import locale, os, sys
+if sys.flags.utf8_mode == 0 and locale.getpreferredencoding(False).lower().replace('-', '') != 'utf8':
+    os.execv(sys.executable, [sys.executable, '-X', 'utf8', *sys.argv])   # files are UTF-8 whatever the locale is
 from html.parser import HTMLParser
 import json
 from pathlib import Path

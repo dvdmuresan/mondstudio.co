@@ -15,6 +15,16 @@ SKIP_CSS = '''
 .skip-link:focus { top: 10px; }
 main#main:focus { outline: none; }
 '''
+LANGUAGE_CSS = '''
+/* Footer language links stay on one line in both footer layouts. */
+.foot__language { display: inline-flex; align-items: center; gap: .35em; margin-bottom: 16px; }
+.foot__language a { display: inline-flex; align-items: center; min-height: 24px; text-decoration: none; }
+.foot__language a[aria-current] { text-decoration: underline; text-underline-offset: .15em; }
+'''
+LANGUAGE_PAGES_CSS = '''
+/* Romanian action labels need room to wrap on narrow screens. */
+html:lang(ro) .about-touch__actions, html:lang(ro) .call-card__actions { flex-wrap: wrap; }
+'''
 PHOTO = 'src="/assets/images/studio/workspace.jpg"'
 SRCSET = ('srcset="/assets/site/img/workspace-960.webp 960w, /assets/site/img/workspace-1600.webp 1600w, '
           '/assets/images/studio/workspace.jpg 3558w" sizes="100vw" ')
@@ -26,7 +36,9 @@ def prepare(root):
     for width in (960, 1600):
         shutil.copyfile(ASSETS / f'workspace-{width}.webp', root / f'assets/site/img/workspace-{width}.webp')
     with (root / 'assets/site/v2.css').open('a') as handle:
-        handle.write(SKIP_CSS)
+        handle.write(SKIP_CSS + LANGUAGE_CSS)
+    with (root / 'assets/site/v2-pages.css').open('a') as handle:
+        handle.write(LANGUAGE_PAGES_CSS)
 
 def breadcrumbs(page, slug):
     title = re.search(r'<title>(.*?)\s+—\s+MOND:STUDIO</title>', page)

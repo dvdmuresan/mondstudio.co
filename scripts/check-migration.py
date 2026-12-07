@@ -3,8 +3,12 @@
 
 python3 scripts/check-migration.py                      development state of the working tree
 python3 scripts/check-migration.py --production         launch indexing applied to a temporary copy
-python3 scripts/check-migration.py --rebuild "<MOND 2.0 folder>"   build twice in a temporary copy and compare
+python3 scripts/check-migration.py --rebuild [source]   raw development build twice in a temporary copy (source defaults to _source);
+                                                        the production reproducibility check is scripts/build-site.py
 """
+import locale, os, sys
+if sys.flags.utf8_mode == 0 and locale.getpreferredencoding(False).lower().replace('-', '') != 'utf8':
+    os.execv(sys.executable, [sys.executable, '-X', 'utf8', *sys.argv])   # files are UTF-8 whatever the locale is
 import importlib.util, shutil, subprocess, sys, tempfile
 from pathlib import Path
 
@@ -20,7 +24,7 @@ tmp = Path(tempfile.mkdtemp())
 site = tmp / 'site'
 
 if args[:1] == ['--rebuild']:
-    source = str(Path(args[1]).resolve())
+    source = str(Path(args[1]).resolve()) if len(args) > 1 else str(ROOT / '_source')
     shutil.copytree(ROOT, site, symlinks=True)
     results, snapshots = [], [manifest.current(ROOT)]
     for _ in range(2):

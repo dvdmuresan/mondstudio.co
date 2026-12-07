@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MOND:STUDIO — Branding &amp; Graphic Design Studio in Cluj</title>
+  <meta name="description" content="Independent studio in Cluj-Napoca for brand strategy, visual identity, graphic and packaging design, motion and web." />
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="canonical" href="https://www.mondstudio.co/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="MOND:STUDIO — Branding &amp; Graphic Design Studio in Cluj" />
+  <meta property="og:description" content="Independent studio in Cluj-Napoca for brand strategy, visual identity, graphic and packaging design, motion and web." />
+  <meta property="og:url" content="https://www.mondstudio.co/" />
+  <meta property="og:image" content="https://www.mondstudio.co/media/videos/home/mond-studio-showreel-poster.webp" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="MOND:STUDIO — Branding &amp; Graphic Design Studio in Cluj" />
+  <meta name="twitter:description" content="Independent studio in Cluj-Napoca for brand strategy, visual identity, graphic and packaging design, motion and web." />
+  <link rel="icon" type="image/png" href="../1x/Asset 8-8.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Stack+Sans+Text:wght@500;600&display=swap" />
+  <link rel="preload" as="image" href="/assets/images/posters/mond-hero-20261204.jpg" media="(min-width: 900px)" />
+  <link rel="preload" as="image" href="/assets/images/posters/mond-hero-mobile-20261205.jpg" media="(max-width: 899px)" />
+  <link rel="stylesheet" href="v2.css?v=20261203-ctahover" />
+  <link rel="preload" as="image" href="assets/img/mond-studio-logo.svg" />
+  <link rel="expect" href="#bar-end" blocking="render" />
+  <script src="v2-transition.js?v=20261203-glass"></script>
+  <script src="v2-motion.js?v=20261203-sweep"></script>
+</head>
+<body id="top">
+
+  <!-- Top bar -->
+  <header class="bar is-over-hero" data-intro>
+    <a class="bar__brand" href="./" aria-label="MOND:STUDIO home">
+      <img decoding="sync" fetchpriority="high" src="assets/img/mond-studio-logo.svg" alt="MOND : STUDIO" width="567.54" height="62" />
+    </a>
+    <nav class="pill" aria-label="Primary">
+      <a class="pill__item pill__item--home is-active" href="./"><span>Home</span></a>
+      <a class="pill__item" href="work/"><span>Work</span></a>
+      <a class="pill__item" href="about/"><span>About</span></a>
+      <a class="pill__item" href="services/"><span>Services</span></a>
+    </nav>
+    <a class="btn bar__contact" href="https://cal.eu/mondstudio">Contact</a>
+  </header>
+  <span id="bar-end" hidden></span>
+
+  <main>
+    <!-- Hero video -->
+    <section class="hero" aria-label="Showreel">
+      <div class="hero__media" data-parallax="0.25">
+        <video class="hero__video" autoplay muted loop playsinline preload="auto"
+          poster="/assets/images/posters/mond-hero-20261204.jpg" width="2560" height="1440">
+          <source media="(max-width: 899px)" src="https://cdn.sanity.io/files/sij01e0v/production/353440d7b4a0d408f50d1be36e48a05a99bda497.mp4" type="video/mp4" />
+          <source src="https://cdn.sanity.io/files/sij01e0v/production/0f1fc2e21eccf6800c26df3aca9237ca23a15f04.mp4" type="video/mp4" />
+        </video>
+        <script>
+          (() => {
+            const video = document.querySelector('.hero__video');
+            const mobile = matchMedia('(max-width: 899px)');
+            const poster = () => { video.poster = mobile.matches
+              ? '/assets/images/posters/mond-hero-mobile-20261205.jpg'
+              : '/assets/images/posters/mond-hero-20261204.jpg'; };
+            poster();
+            mobile.addEventListener('change', () => { poster(); video.load(); });
+          })();
+        </script>
+      </div>
+    </section>
+
+    <!-- Intro statement -->
+    <div class="intro-row">
+    <h1 class="intro" data-reveal="lines">
+      <span class="line"><span>Branding and visual identity,</span></span>
+      <span class="line is-muted"><span>designed with intention.</span></span>
+    </h1>
+    <p class="intro-sub">MOND:STUDIO is a branding and design studio based in <span style="white-space:nowrap">Cluj-Napoca</span>, Romania. We bring strategy, visual identity and art direction together to create meaningful identities and experiences.</p>
+    </div>
+
+    <!-- Selected work: wide gallery with thumbnail wheel -->
+    <section class="features" aria-label="Selected work">
+      <article class="feature feature--lead">
+        <div class="feature__media">
+          <a class="media" href="walk-with-me/" data-reveal="mask" aria-label="Walk With Me"><img src="../media/work-posters/walk-with-me-work-poster.webp" alt="Walk With Me Rainy Days record sleeve held in hand" loading="lazy" /><video data-src="../media/work-previews/walk-with-me-work-preview.mp4" muted loop playsinline preload="none" data-autoplay aria-hidden="true"></video></a>
+          <a class="media" href="walk-with-me/" data-reveal="mask" tabindex="-1" aria-hidden="true"><img src="../media/images/walk-with-me/walk-with-me-turntable-portrait.webp" alt="Walk With Me packaging next to a turntable" loading="lazy" /></a>
+        </div>
+        <div class="feature__info">
+          <h3 class="feature__title" data-reveal="up"><a href="walk-with-me/">Walk With Me</a></h3>
+          <div class="feature__foot">
+            <p class="feature__desc" data-reveal="up">Visual identity and packaging design for the Rainy Days sample pack: a record sleeve, translucent case and printed matter made to be handled.</p>
+            <a class="feature__meta" href="walk-with-me/" data-reveal="up">
+              <img class="feature__picto" src="../media/images/walk-with-me/walk-with-me-chair-keychain-detail.webp" alt="Walk With Me chair keychain" width="40" height="40" loading="lazy" />
+              <span><span class="feature__motto">Rainy Days Sample Pack</span><span class="feature__tags">2023, Culture &amp; Entertainment</span></span>
+            </a>
+          </div>
+        </div>
+      </article>
+      <article class="feature feature--pair">
+        <div class="feature__media">
+          <a class="media" href="dream-ville-software/" data-reveal="mask" aria-label="Dream Ville"><img src="../projects/dream-ville-software/IMAGES/dream-ville-purple-business-cards.jpg" alt="Purple Dream Ville Software business cards" loading="lazy" /></a>
+          <a class="media" href="dream-ville-software/" data-reveal="mask" tabindex="-1" aria-hidden="true"><img src="../projects/dream-ville-software/IMAGES/dream-ville-employee-id-badge.jpg" alt="Dream Ville Software employee ID badge" loading="lazy" /></a>
+        </div>
+        <div class="feature__info">
+          <h3 class="feature__title" data-reveal="up"><a href="dream-ville-software/">Dream Ville</a></h3>
+          <div class="feature__foot">
+            <p class="feature__desc" data-reveal="up">Dream Ville Software is a Cluj-Napoca-based technology startup working in software development and AI. MOND:STUDIO created a visual identity and creative direction that gives the brand a clear, confident and contemporary expression.</p>
+            <a class="feature__meta" href="dream-ville-software/" data-reveal="up">
+              <img class="feature__picto" src="../projects/dream-ville-software/IMAGES/dream-ville-pixel-cloud-symbol.jpg" alt="Dream Ville pixel cloud symbol" width="40" height="40" loading="lazy" />
+              <span><span class="feature__motto">Dreams Have No Titles</span><span class="feature__tags">2023, Technology</span></span>
+            </a>
+          </div>
+        </div>
+      </article>
+      <article class="feature feature--wide">
+        <div class="feature__media">
+          <a class="media" href="re-mind/" data-reveal="mask" aria-label="RE:MIND"><img src="../media/images/re-mind/re-mind-modular-card-boxes-and-lids.webp" srcset="../media/images/re-mind/re-mind-modular-card-boxes-and-lids-mobile.webp 900w, ../media/images/re-mind/re-mind-modular-card-boxes-and-lids.webp 2400w" sizes="(min-width: 900px) 50vw, 100vw" alt="RE:MIND modular card boxes and lids" width="2400" height="1601" loading="lazy" /></a>
+          <a class="media" href="re-mind/" data-reveal="mask" tabindex="-1" aria-hidden="true"><img src="../media/images/re-mind/re-mind-card-box-interaction.webp" srcset="../media/images/re-mind/re-mind-card-box-interaction-mobile.webp 900w, ../media/images/re-mind/re-mind-card-box-interaction.webp 1600w" sizes="(min-width: 900px) 25vw, 50vw" alt="Hand opening a RE:MIND card box" width="1600" height="2400" loading="lazy" /></a>
+        </div>
+        <div class="feature__info">
+          <h3 class="feature__title" data-reveal="up"><a href="re-mind/">RE:MIND</a></h3>
+          <div class="feature__foot">
+            <p class="feature__desc" data-reveal="up">A critical design project examining how health-tracking technologies can influence self-image. RE:MIND proposes conscious routines, inward reflection and personal interpretation instead of algorithm-driven feedback.</p>
+            <a class="feature__meta" href="re-mind/" data-reveal="up">
+              <img class="feature__picto" src="assets/img/cascade-re-mind-poster.webp" alt="RE:MIND pictogram" width="40" height="40" loading="lazy" />
+              <span><span class="feature__motto">A Ritual for the Mind</span><span class="feature__tags">2026, Health &amp; Wellbeing</span></span>
+            </a>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <section class="showcase" aria-roledescription="carousel" aria-label="Selected work" data-reveal="mask">
+      <div class="showcase__slides">
+        <a class="slide is-active" href="walk-with-me/" data-title="Walk With Me" data-cat="Visual identity · Packaging" data-thumb="assets/img/thumb-walk-with-me-poster.webp">
+          <img src="assets/img/gallery-walk-with-me-poster.webp" alt="Walk With Me Rainy Days record sleeve held in hand" width="1152" height="648" />
+          <video data-src="../media/work-previews/walk-with-me-work-preview.mp4" muted loop playsinline preload="none"></video>
+        </a>
+        <a class="slide" href="dream-ville-software/" data-title="Dream Ville Software" data-cat="Brand strategy · Visual identity" data-thumb="assets/img/thumb-dream-ville-campaign-billboard.webp">
+          <img src="assets/img/gallery-dream-ville-campaign-billboard.webp" alt="Dream Ville “In our universe dreams have no titles” billboard" width="1920" height="1080" loading="lazy" />
+        </a>
+        <a class="slide" href="re-mind/" data-title="RE:MIND" data-cat="Packaging · Product design" data-thumb="assets/img/thumb-re-mind-modular-card-boxes.webp">
+          <img src="assets/img/gallery-re-mind-modular-card-boxes.webp" alt="RE:MIND modular cardboard card boxes and lids" width="1920" height="1281" loading="lazy" />
+        </a>
+        <a class="slide" href="intermezzo/" data-title="Intermezzo Festival" data-cat="Visual &amp; motion identity" data-thumb="assets/img/thumb-intermezzo-visual-identity.webp">
+          <img src="assets/img/gallery-intermezzo-visual-identity.webp" alt="Intermezzo Festival audience in blue light" width="1400" height="712" loading="lazy" />
+          <video data-src="../media/work-previews/intermezzo-work-preview.mp4" muted loop playsinline preload="none"></video>
+        </a>
+        <a class="slide" href="marty-restaurants/" data-title="Marty Restaurants" data-cat="Editorial design" data-thumb="assets/img/thumb-marty-pasta-menu-spread.webp">
+          <img src="assets/img/gallery-marty-pasta-menu-spread.webp" alt="Marty pasta menu spread lying open in sunlight" width="1920" height="1080" loading="lazy" />
+        </a>
+        <a class="slide" href="multitool/" data-title="Multitool" data-cat="Product · 3D design" data-thumb="assets/img/thumb-multitool-orange-black-configurations.webp">
+          <img src="assets/img/gallery-multitool-orange-black-configurations.webp" alt="Orange and black Multitool configurations" width="1920" height="1080" loading="lazy" />
+        </a>
+        <a class="slide" href="friss-kakas/" data-title="Friss Kakas" data-cat="Animation" data-thumb="assets/img/thumb-friss-kakas-characters-lineup.webp">
+          <img src="assets/img/gallery-friss-kakas-characters-lineup.webp" alt="Friss Kakas main characters line-up" width="1920" height="1080" loading="lazy" />
+        </a>
+        <a class="slide" href="maier-jewelry/" data-title="Maier Jewelry" data-cat="Visual identity" data-thumb="assets/img/thumb-maier-jewelry-shop-presentation.webp">
+          <img src="assets/img/gallery-maier-jewelry-shop-presentation.webp" alt="Maier Jewelry online shop on a phone" width="1920" height="1080" loading="lazy" />
+        </a>
+        <a class="slide" href="lesser-of-two-evils/" data-title="Lesser of Two Evils" data-cat="Motion · Animation" data-thumb="assets/img/thumb-lesser-of-two-evils-poster.webp">
+          <img src="assets/img/gallery-lesser-of-two-evils-poster.webp" alt="Lesser of Two Evils line-art animation still" width="1152" height="623" loading="lazy" />
+          <video data-src="../projects/lesser-of-two-evils/lesser-of-two-evils-widescreen-animation.mp4" muted loop playsinline preload="none"></video>
+        </a>
+      </div>
+
+      <div class="showcase__wheel" role="group" aria-label="Choose project"></div>
+
+      <div class="showcase__caption" aria-live="polite">
+        <p class="showcase__title"><span id="sc-title">Walk With Me</span><span class="is-muted" id="sc-cat">Visual identity · Packaging</span></p>
+      </div>
+    </section>
+
+    <section class="services" id="services" aria-labelledby="services-label">
+      <div class="services__side">
+        <p class="services__label" id="services-label" data-reveal="up">Services</p>
+        <div class="services__desc" id="service-desc" aria-live="polite" data-reveal="up">
+          <p id="service-lead">We define the strategic foundations of brands, bringing clarity to their purpose, positioning and identity.</p>
+          <p id="service-body">Brand research &amp; discovery · Brand positioning · Market &amp; audience insights · Brand architecture · Naming &amp; verbal identity · Brand storytelling · Brand development &amp; repositioning</p>
+        </div>
+      </div>
+
+      <ul class="services__list" id="service-list" data-reveal="stagger">
+        <li><button type="button" class="is-active" data-img="assets/img/service-3d-re-mind-toolkit.webp" data-project="RE:MIND" data-href="re-mind/"
+          data-lead="We define the strategic foundations of brands, bringing clarity to their purpose, positioning and identity."
+          data-body="Brand research &amp; discovery · Brand positioning · Market &amp; audience insights · Brand architecture · Naming &amp; verbal identity · Brand storytelling · Brand development &amp; repositioning">Brand Strategy</button></li>
+        <li><button type="button" data-img="assets/img/service-branding-dream-ville-identity.webp" data-project="Dream Ville Software" data-href="dream-ville-software/"
+          data-lead="We create distinctive visual identities that translate strategy into recognizable and adaptable design systems."
+          data-body="Brand identity design · Branding &amp; rebranding · Logo design &amp; wordmarks · Typography &amp; color systems · Visual language development · Brand design systems · Brand guidelines &amp; implementation">Visual Identity</button></li>
+        <li><button type="button" data-img="assets/img/service-art-direction-intermezzo-poster.webp" data-project="Intermezzo" data-href="intermezzo/"
+          data-lead="We shape the creative vision behind brands, campaigns and visual experiences."
+          data-body="Creative concept development · Art direction · Campaign concepts · Key visual development · Visual storytelling · Photography direction · Brand communication">Creative &amp; Art Direction</button></li>
+        <li><button type="button" data-img="assets/img/service-graphic-design-marty-menu.webp" data-project="Marty Restaurants" data-href="marty-restaurants/"
+          data-lead="We design visual communication across physical and digital formats."
+          data-body="Graphic design · Packaging &amp; label design · Editorial design · Book &amp; publication design · Print &amp; poster design · Social media design · Environmental graphics &amp; signage">Graphic &amp; Packaging Design</button></li>
+        <li><button type="button" data-img="assets/img/service-animation-friss-kakas.webp" data-project="Friss Kakas" data-href="friss-kakas/"
+          data-lead="We bring brands and ideas to life through movement, rhythm and dimensional expression."
+          data-body="Motion identity systems · 2D &amp; 3D animation · Motion graphics · Logo animation · Kinetic typography · 3D modeling &amp; rendering · CGI &amp; product visualization">Motion &amp; 3D Design</button></li>
+        <li><button type="button" data-img="https://cdn.sanity.io/images/sij01e0v/production/60f06c0762ef0e2775749b26bf8d87d1599ef8e4-2601x1583.jpg?w=1400&auto=format" data-project="Megamontaj" data-href="https://www.mondstudio.co/megamontaj/"
+          data-lead="We design and develop digital experiences that extend a brand&#x27;s identity into the online environment."
+          data-body="Website design · UI &amp; UX design · Responsive web design · Interaction design · Front-end development · CMS integration · E-commerce website design · Website performance &amp; SEO">Web Design &amp; Development</button></li>
+        <li><button type="button" data-img="../about image.jpg" data-project="Photography" data-href="services/#photography"
+          data-lead="We develop visual imagery that communicates the character, atmosphere and intention of a brand."
+          data-body="Brand photography · Product photography · Commercial photography · Editorial photography · Campaign photography · Image composition &amp; styling · Photo editing &amp; retouching">Photography &amp; Image Making</button></li>
+      </ul>
+
+      <figure class="services__card" data-reveal="mask">
+        <a class="media" id="service-link" href="re-mind/" aria-label="View RE:MIND">
+          <img class="is-current" src="assets/img/service-3d-re-mind-toolkit.webp" alt="" width="800" height="800" />
+          <img alt="" width="800" height="800" aria-hidden="true" />
+        </a>
+      </figure>
+    </section>
+
+
+    <!-- Services -->
+
+    <!-- Selected work: big images, title, info, pictogram + motto + industry (after koto.com / cm.supply) -->
+
+    <!-- Listening shelf (interactive line figure) -->
+    <section class="sideboard" aria-label="Studio shelf" hidden>
+      <div class="sideboard__card" data-shelf data-reveal="mask">
+        <div class="sideboard__stage" role="img" aria-label="Line drawing of a chrome-tube shelf with books, a turntable, a lamp, record sleeves, a sampler and two speakers. The object under the pointer lifts off its shelf."></div>
+        <div class="shelf-card" aria-hidden="true">
+          <div class="shelf-card__media">
+            <video data-src="assets/video/mond-session-turntable.mp4" poster="assets/video/mond-session-turntable-poster.webp" muted loop playsinline preload="none" width="640" height="512"></video>
+          </div>
+          <p class="shelf-card__title"></p>
+          <p class="shelf-card__text"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <div class="cta-row">
+  <section class="cta" aria-labelledby="cta-title" data-reveal="up">
+        <div class="cta__media media" data-reveal="mask">
+          <video data-src="../media/videos/home/mond-studio-project-collage-animation.mp4" poster="assets/img/cta-mond-studio-team.webp" muted loop playsinline preload="none" data-autoplay></video>
+        </div>
+        <div class="cta__body">
+          <h2 class="cta__title" id="cta-title" data-reveal="lines">
+            <span class="line"><span>Good work starts</span></span>
+            <span class="line"><span>with a conversation.</span></span>
+          </h2>
+          <p class="cta__text" data-reveal="up" style="--d:.2s"><span>Tell us what you’re building, changing or trying to figure out.</span> <span>We’ll take it from there.</span></p>
+          <a class="btn cta__btn" href="start-a-project/" data-reveal="up" style="--d:.3s">Start a project</a>
+        </div>
+      </section>
+      <figure class="cta-vinyl media" data-reveal="mask">
+        <video data-src="assets/video/mond-session-turntable.mp4" poster="assets/video/mond-session-turntable-poster.webp" muted loop playsinline preload="none" data-autoplay aria-label="A record spinning on the turntable during a MOND session"></video>
+      </figure>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="foot">
+    <div class="foot__grid">
+      <div class="foot__about">
+        <p class="foot__lead">Design with intention.</p>
+        <!-- TODO: placeholder studio text — replace with final copy -->
+        <p>So we start with questions, not answers. We look closely at the people, the place and the culture around a brand before we draw a single line, and we keep the ideas that still hold up once they meet the real world.</p>
+        <p>MOND:STUDIO is an independent branding and design studio based in Cluj-Napoca, Romania. We work across brand strategy, visual identity, creative direction, graphic design, motion, photography and web development, building coherent brand experiences across physical and digital environments.</p>
+      </div>
+      <div class="foot__contact">
+        <a href="mailto:hello@mondstudio.co">hello@mondstudio.co</a>
+        <a href="tel:+40766502401">+40 766 502 401</a>
+        <a class="foot__addr" href="https://maps.google.com/?q=Dorobantilor+38,+Cluj-Napoca" target="_blank" rel="noopener">Dorobantilor 38<br />Cluj-Napoca, Romania</a>
+      </div>
+      <div class="foot__links">
+        <nav class="foot__nav" aria-label="Footer">
+          <a href="https://www.instagram.com/studio_mond/" target="_blank" rel="noopener">Instagram</a>
+          <!-- TODO: add the Behance profile URL -->
+          <a href="#" aria-disabled="true">Behance</a>
+          <a href="work/">Work</a>
+          <a href="about/">About</a>
+          <a class="foot-services" href="services/">Services</a>
+          <!-- TODO: link the blog once it exists -->
+          <a href="#" aria-disabled="true">Blog</a>
+          <a href="start-a-project/">Start a project</a>
+        </nav>
+        <p class="foot__legal">
+          <a href="privacy/">Privacy policy</a>
+          <a href="privacy/">Terms and conditions</a>
+          <span class="foot__gap" aria-hidden="true"></span>
+          <span>© 2026 MOND:STUDIO</span>
+        </p>
+      </div>
+    </div>
+    <img class="foot__logo" src="assets/img/mond-studio-logo.svg" alt="MOND : STUDIO" width="567.54" height="62" loading="lazy" />
+  </footer>
+
+  <script src="v2.js?v=20261203-mmenu" defer></script>
+  <script src="v2-parallax.js?v=20261203-px" defer></script>
+  <script src="v2-contact.js?v=20261203-glass" defer></script>
+  <script src="assets/shelf/hairline-kernel.js?v=20261128-shelf" defer></script>
+  <script src="assets/shelf/shelf-host.js?v=20261129-drawer" defer></script>
+  <script src="assets/shelf/listening-shelf.js?v=20261129-drawer2" defer></script>
+</body>
+</html>

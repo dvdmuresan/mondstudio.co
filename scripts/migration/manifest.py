@@ -4,7 +4,8 @@ import hashlib, json
 def files(root):
     pub = json.loads((root / 'scripts/migration/publication.json').read_text())
     pages = [root / s / 'index.html' for s in pub['published'] + pub['unpublished']]
-    pages += [root / language / s / 'index.html' for language, slugs in pub.get('translations', {}).items() for s in slugs]
+    # Translated pages are written by scripts/localize.py, after the first manifest writes of a clean build.
+    pages += [p for p in (root / language / s / 'index.html' for language, slugs in pub.get('translations', {}).items() for s in slugs) if p.is_file()]
     assets = [p for p in (root / 'assets/site').rglob('*') if p.is_file() and not p.name.startswith('.')]
     return sorted(pages + assets + [root / '404.html', root / 'scripts/migration/sitemap.production.xml'])
 
