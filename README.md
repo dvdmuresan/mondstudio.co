@@ -44,6 +44,18 @@ published. Upload the originals to Sanity, record their URLs and checksums in
 `data/media-library.json`, then connect the project page to responsive CDN URLs.
 Archive the local originals outside the site after verifying the upload.
 
+## Build environment
+
+Build tools need Python 3.12, Node 22 and the pinned packages in `requirements-build.txt`
+(`Pillow==12.3.0`). On macOS use a virtual environment outside the repository and install
+nothing globally:
+
+```sh
+python3 -m venv ~/.venvs/mondstudio-build
+source ~/.venvs/mondstudio-build/bin/activate
+python -m pip install -r requirements-build.txt
+```
+
 ## Check and preview
 
 ```sh

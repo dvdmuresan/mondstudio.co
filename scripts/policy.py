@@ -4,7 +4,7 @@ import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-SKIP_DIRS = ('.git', '.snapshots', '__pycache__', 'node_modules')
+SKIP_DIRS = ('.git', '.snapshots', '__pycache__', 'node_modules', '.venv', 'venv')
 
 # Files nothing in the published site references (Phase 09/10/11 audits). Still published until the owner approves deletion.
 LEGACY = (
@@ -29,7 +29,7 @@ def classify(rel):
         return 'Legacy asset', True
     if rel in GENERATED_INTERNAL:
         return 'Generated output', False
-    if rel.startswith('_source/baseline/') or rel.startswith('.github/') or rel == '.gitignore':
+    if rel.startswith('_source/baseline/') or rel.startswith('.github/') or rel in ('.gitignore', 'requirements-build.txt'):
         return 'Internal tooling', False
     if rel.startswith('_source/v2/assets/'):
         return 'Authoritative static asset', False

@@ -1,5 +1,6 @@
 # MOND 2.0 migration build
 
+    python -m pip install -r requirements-build.txt              # once, inside a virtual environment (Pillow==12.3.0)
     python3 scripts/build-site.py --baseline                     # full production rebuild in a temp copy, compared with 3554eeb
     python3 scripts/build-site.py --write                        # controlled write of the rebuilt generated files into the tree
     python3 scripts/verify-build.py                              # reproducibility and safety tests A-J
@@ -26,7 +27,7 @@ the next build overwrites them and the checks report the difference.
 | CSS, JS, media under `assets/site/` | `v2/` and its external dependencies (`dependency-map.json`) |
 | Static Work links | `assets/js/work-taxonomy.js` + `v2-pages.js`, via `prerender_work.js` |
 | Open Graph, Twitter, JSON-LD | `seo.py`, facts and attribution in `seo.json`, text read from the pages |
-| Share images | sources listed in `seo.json`; record in `share-images.json` (Pillow needed only when a source changes) |
+| Share images | sources listed in `seo.json`; record in `share-images.json` (Pillow, pinned in `requirements-build.txt`, is needed for clean builds and `verify-build.py`, and when a source changes) |
 | Home feature heading level | `seo.semantics()` |
 | Services contextual links, cookie settings, GA4, Clarity and inquiry conversion | `phase04.py` and `phase04/` |
 | Responsive CTA, keyboard navigation, media loading and intrinsic image dimensions | `phase05.py`, `phase05-images.json` and the local Mona Sans WOFF2 in `assets/fonts/` |

@@ -1,0 +1,7 @@
+# Python build dependencies: the single authoritative list (scripts/ imports nothing else outside the standard library).
+# Used by local development (virtual environment) and by scripts/migration/proposed-ci/pages-artifact.yml.
+# Pillow is pinned to the exact version whose JPEG output reproduces the production share images byte for byte:
+# 12.3.0 passes tests A-J, 13.0.0 renders assets/site/social/walk-with-me-work-poster.jpg differently. Change the pin only
+# together with a new reproducibility run (python scripts/verify-build.py) and the owner's approval.
+# Runtime: Python 3.12 and Node.js 22 (Node runs scripts/migration/prerender_work.js with the built-in fs and vm modules; no npm packages).
+Pillow==12.3.0

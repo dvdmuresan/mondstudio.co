@@ -43,7 +43,7 @@ def main(args):
     baseline = ROOT_BASELINE = Path(__file__).resolve().parents[1] / '_source/baseline/tracked-files.sha256'
     if baseline.exists():
         names = [l.split(None, 1)[1].strip() for l in baseline.read_text().splitlines() if l.strip()]
-        tooling = ('scripts/', 'README.md', 'AGENTS.md', 'CLAUDE.md', '.github/', '_source/')
+        tooling = ('scripts/', 'README.md', 'AGENTS.md', 'CLAUDE.md', 'requirements-build.txt', '.github/', '_source/')
         keep = ('scripts/migration/build-manifest.json', 'scripts/migration/dependency-map.json', 'scripts/migration/sitemap.production.xml')
         compared = [n for n in names if n in keep or not n.startswith(tooling)]
         extra = [n for n in compared if not policy.classify(n)[1]]

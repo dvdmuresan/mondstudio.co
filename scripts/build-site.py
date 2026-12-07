@@ -25,7 +25,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 PROTECTED = ('_source/', 'scripts/', 'data/', 'assets/site/media/', 'assets/images/', 'assets/fonts/', 'assets/icons/', 'media/', '.github/')   # never written by --write, even with --force
 GENERATED_IN_TOOLING = ('scripts/migration/build-manifest.json', 'scripts/migration/sitemap.production.xml')   # outputs that live next to the tooling
-TOOLING = ('scripts/', 'README.md', 'AGENTS.md', 'CLAUDE.md', '.github/', '_source/')   # build tooling and notes: not generated output
+TOOLING = ('scripts/', 'README.md', 'AGENTS.md', 'CLAUDE.md', 'requirements-build.txt', '.github/', '_source/')   # build tooling and notes: not generated output
 KEEP = ('scripts/migration/build-manifest.json', 'scripts/migration/dependency-map.json', 'scripts/migration/sitemap.production.xml')
 
 def sha(path):
@@ -35,7 +35,7 @@ def tree(root):
     out = {}
     for p in root.rglob('*'):
         rel = p.relative_to(root).as_posix()
-        if p.is_file() and not p.is_symlink() and not rel.startswith(('.git/', '.snapshots/')) and '__pycache__' not in rel and p.name != '.DS_Store':
+        if p.is_file() and not p.is_symlink() and not rel.startswith(('.git/', '.snapshots/', '.venv/', 'venv/')) and '__pycache__' not in rel and p.name != '.DS_Store':
             out[rel] = sha(p)
     return out
 
@@ -68,7 +68,7 @@ def main(args):
         raise SystemExit(f'{keep} already exists')
     tmp = Path(tempfile.mkdtemp())
     site = tmp / 'site'
-    shutil.copytree(ROOT, site, ignore=shutil.ignore_patterns('.git', '.snapshots', '__pycache__'))
+    shutil.copytree(ROOT, site, ignore=shutil.ignore_patterns('.git', '.snapshots', '__pycache__', '.venv', 'venv'))
     if '--clean-first' in args:
         clean_outputs(site)
     try:
