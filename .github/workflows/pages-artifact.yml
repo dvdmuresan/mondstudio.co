@@ -1,0 +1,114 @@
+# Production deployment: dedicated public artifact (Option B). Manual only; never runs on push or schedule.
+# Pages Source must be "GitHub Actions" (Settings > Pages) for the deploy job to publish.
+#
+# Two modes, both started with "Run workflow" on main:
+#   deploy = false (default)  validation only: rebuilds, runs tests A-J and every validator, builds and validates the public
+#                             artifact and checks its manifest digest. Nothing is uploaded or published.
+#   deploy = true             the same validation first; only then the artifact built and validated in THIS run is published.
+#                             There is no second build: the deploy job receives exactly the uploaded artifact.
+#
+# Action versions are major tags (checkout v4, setup-python v5, setup-node v4, upload-pages-artifact v3, deploy-pages v4).
+# Python packages come from requirements-build.txt (Pillow==12.3.0) in a virtual environment.
+# Release baseline: APPROVED_MANIFEST_DIGEST below. Change it only in a commit that records a newly approved release baseline.
+# Rollback: see "Troubleshooting and rollback" in AGENTS.md.
+name: MOND public artifact
+
+on:
+  workflow_dispatch:
+    inputs:
+      deploy:
+        description: "Publish to production after validation succeeds (leave unchecked for validation only)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read            # minimum for every job; the deploy job adds pages and id-token only for itself
+
+concurrency:
+  group: pages
+  cancel-in-progress: false # never cancel a running deployment; a second run waits
+
+env:
+  PYTHONUTF8: "1"           # files are UTF-8 whatever the runner locale is
+  LC_ALL: C.UTF-8
+  APPROVED_MANIFEST_DIGEST: 7aa9a36bfd3ec8bd7a62152b6f007d6d292552d196d3faa322eae3f3a459085a
+  APPROVED_ARTIFACT_FILES: "241"
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04   # pinned: the ubuntu-latest label moves to 26.04; this image ships Python 3.12 and Node 22
+    timeout-minutes: 25
+    steps:
+      - name: Refuse to deploy from a branch other than main
+        if: ${{ inputs.deploy && github.ref != 'refs/heads/main' }}
+        run: |
+          echo "Deployment is allowed from main only (ref: $GITHUB_REF)." >&2
+          exit 1
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1    # the build needs no Git history; a shallow clone is enough
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Identify the release commit
+        run: |
+          echo "Release commit: $GITHUB_SHA (deploy=${{ inputs.deploy }})" | tee -a "$GITHUB_STEP_SUMMARY"
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+      - name: Install build dependencies (pinned in requirements-build.txt)
+        run: |
+          python3 -m venv "$RUNNER_TEMP/venv"
+          "$RUNNER_TEMP/venv/bin/python" -m pip install --disable-pip-version-check --require-virtualenv -r requirements-build.txt
+          echo "$RUNNER_TEMP/venv/bin" >> "$GITHUB_PATH"
+          "$RUNNER_TEMP/venv/bin/python" -m pip freeze | tee -a "$GITHUB_STEP_SUMMARY"
+          "$RUNNER_TEMP/venv/bin/python" -c "import PIL; assert PIL.__version__ == '12.3.0', PIL.__version__"
+          "$RUNNER_TEMP/venv/bin/python" --version; node --version
+      - name: Allow an empty network namespace for test H (this runner VM only)
+        run: |
+          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0 || echo "sysctl not available"
+          # Test H must run in a real empty network namespace. Fail here rather than let it fall back to a weaker method.
+          unshare -rn true
+      - name: Rebuild equals the committed files
+        run: python3 scripts/build-site.py
+      - name: Reproducibility tests A-J
+        run: python3 scripts/verify-build.py
+      - name: Release gate on the checkout
+        run: python3 scripts/release_gate.py --dir "$PWD"
+      - name: Build the public artifact
+        run: python3 scripts/make-public-artifact.py --out "$RUNNER_TEMP/public" --manifest "$RUNNER_TEMP/public.sha256"
+      - name: Validate the artifact
+        run: python3 scripts/validate-artifact.py "$RUNNER_TEMP/public"
+      - name: Re-check the artifact against its manifest
+        run: |
+          cd "$RUNNER_TEMP/public" && sha256sum -c ../public.sha256 --quiet
+      - name: Compare the manifest with the approved release baseline
+        run: |
+          files="$(find "$RUNNER_TEMP/public" -type f | wc -l)"
+          digest="$(sha256sum "$RUNNER_TEMP/public.sha256" | cut -d' ' -f1)"
+          echo "Artifact files: $files (approved $APPROVED_ARTIFACT_FILES)" | tee -a "$GITHUB_STEP_SUMMARY"
+          echo "Artifact manifest digest: $digest" | tee -a "$GITHUB_STEP_SUMMARY"
+          echo "Approved digest:          $APPROVED_MANIFEST_DIGEST" | tee -a "$GITHUB_STEP_SUMMARY"
+          test "$files" = "$APPROVED_ARTIFACT_FILES"
+          test "$digest" = "$APPROVED_MANIFEST_DIGEST"
+      - name: Upload the validated artifact (only when deploying; the only thing deploy can publish)
+        if: ${{ inputs.deploy }}
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: ${{ runner.temp }}/public
+
+  deploy:
+    needs: build            # any failed build or validation step blocks publication
+    if: ${{ inputs.deploy && github.ref == 'refs/heads/main' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages    # deployment protection rules (branch restriction) are configured on this environment
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
