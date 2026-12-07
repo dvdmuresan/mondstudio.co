@@ -1,7 +1,7 @@
 # MOND Studio
 
 Static website for https://www.mondstudio.co, hosted on GitHub Pages from `main`.
-There is no package installation or application build step.
+The site is generated from `_source/` by Python scripts (no package installation). Edit the source, never the generated pages; the workflow, commands, source-of-truth map and release boundaries are in `AGENTS.md`. The build needs neither Git history nor network.
 
 ## Structure
 
@@ -83,11 +83,11 @@ redirects based on browser settings or search origin. Published pairs have
 self-canonical URLs, reciprocal `hreflang` links and sitemap entries.
 
 After changing English page content, update the matching entries in
-`data/ro.json`, then run `python3 scripts/localize.py`. This regenerates the
+`data/ro.json`, then run `python3 scripts/build-site.py --write`. This regenerates the
 Romanian HTML and its UI strings. Keep form field names and values unchanged.
 Protected unpublished projects do not get Romanian copies.
 
-Run the existing release gate after updating the build manifest; it includes
+Run `python3 scripts/release_gate.py --dir "$PWD"` after building; it includes
 the language-pair, sitemap and form-contract checks.
 
 ## Publish
@@ -102,7 +102,5 @@ python3 scripts/indexnow.py --all --dry-run
 
 ## Cleanup recovery
 
-The pre-cleanup files, including local originals and old reports, were backed up
-outside the repository in `../MONDSTUDIO-ARCHIVE/cleanup-2026-11-13/`.
-That folder contains a verified `site-before-cleanup.tar.gz`, the original file
-inventory with checksums and the cleanup plan. Git history was not rewritten.
+The pre-cleanup files, originals and old reports were backed up outside the repository
+(local, not published). Git history was not rewritten.

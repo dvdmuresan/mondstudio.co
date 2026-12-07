@@ -1,17 +1,28 @@
 # MOND 2.0 migration build
 
-    python3 scripts/migration/build_v2.py "<MOND 2.0 folder>"     # always development (noindex)
-    python3 scripts/check-migration.py [--production | --rebuild "<MOND 2.0 folder>"]
-    python3 scripts/migration/set_indexing.py production           # approved launch commit only
-    python3 scripts/release_gate.py --ref <release commit>         # mandatory before deployment
+    python3 scripts/build-site.py --baseline                     # full production rebuild in a temp copy, compared with 3554eeb
+    python3 scripts/build-site.py --write                        # controlled write of the rebuilt generated files into the tree
+    python3 scripts/verify-build.py                              # reproducibility and safety tests A-J
+    python3 scripts/inventory.py --check                         # every file classified in scripts/policy.py
+    python3 scripts/make-public-artifact.py --out DIR            # public artifact; then python3 scripts/validate-artifact.py DIR
+    python3 scripts/migration/build_v2.py [source]               # raw build into the working tree, always development (noindex); source defaults to _source/
+    python3 scripts/check-migration.py [--production | --rebuild [source]]
+    python3 scripts/migration/set_indexing.py production         # approved launch commit only
+    python3 scripts/release_gate.py --ref <release commit>       # mandatory before deployment
+
+The design source is `_source/v2/` inside this repository (the folder is not published by
+GitHub Pages because its name starts with an underscore). Inputs that older builds took from
+outside `v2/` are resolved through `dependency-map.json`, which is an input the build reads and never
+rewrites. There is no post-build overlay: `scripts/build-site.py --baseline` rebuilds everything
+from the sources and must equal the production baseline.
 
 Never hand-edit generated files (pages, 404.html, assets/site/, sitemap.production.xml):
 the next build overwrites them and the checks report the difference.
 
 | Generated component | Source of truth |
 |---|---|
-| Page markup, copy, titles, descriptions | `<MOND 2.0>/v2/` |
-| Megamontaj, Visual Identity page, 404 wording | pinned production commit (`publication.json` baseline), layout in `new_pages.py` |
+| Page markup, copy, titles, descriptions | `_source/v2/` |
+| Megamontaj, Visual Identity page, 404 wording | `_source/inherited-pages/` (extracted once from production commit b73b412; the build does not read Git), layout in `new_pages.py` |
 | CSS, JS, media under `assets/site/` | `v2/` and its external dependencies (`dependency-map.json`) |
 | Static Work links | `assets/js/work-taxonomy.js` + `v2-pages.js`, via `prerender_work.js` |
 | Open Graph, Twitter, JSON-LD | `seo.py`, facts and attribution in `seo.json`, text read from the pages |
