@@ -358,7 +358,8 @@
 .about-svc__list { max-width: 52ch; font-size: var(--t-m); line-height: var(--lh-m); }
 .slider { aspect-ratio: 4 / 5; }
 .slider > img { opacity: 0; }
-.slider > img.is-current { opacity: 1; }
+.slider > img.is-current { opacity: 1; z-index: 1; }
+.slider > img.is-leaving { opacity: 1; z-index: 0; } /* stays under the incoming image while the wipe runs (script) */
 .slider__ui { position: absolute; z-index: 1; top: 16px; left: 16px; display: flex; gap: 4px; }
 .slider__ui > * { display: grid; place-items: center; height: 33px; min-width: 36px; padding: 0 10px; border-radius: var(--radius-s); background: rgba(12, 12, 13, .78); color: #fff; font-size: var(--t-ui); font-variant-numeric: tabular-nums; }
 .slider__ui button:hover { background: var(--accent); color: var(--on-accent); }

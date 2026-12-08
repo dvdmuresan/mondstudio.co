@@ -185,11 +185,22 @@
   if (!slider) return;
   const slides = [...slider.querySelectorAll(':scope > img')];
   const count = slider.querySelector('.slider__count');
-  let i = 0;
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let i = 0, wipe = null;
   slider.querySelectorAll('[data-step]').forEach((b) => b.addEventListener('click', () => {
-    slides[i].classList.remove('is-current');
-    i = (i + Number(b.dataset.step) + slides.length) % slides.length;
+    const step = Number(b.dataset.step), prev = slides[i];
+    if (wipe) wipe.cancel();
+    slides.forEach((s) => s.classList.remove('is-leaving'));
+    prev.classList.remove('is-current');
+    i = (i + step + slides.length) % slides.length;
     slides[i].classList.add('is-current');
+    if (!still && slides[i].animate) {
+      // Vertical wipe: forward rises from the bottom, back drops from the top.
+      prev.classList.add('is-leaving');
+      const from = step > 0 ? 'inset(100% 0 0 0)' : 'inset(0 0 100% 0)';
+      wipe = slides[i].animate({ clipPath: [from, 'inset(0 0 0 0)'] }, { duration: 900, easing: 'cubic-bezier(.23, 1, .32, 1)', fill: 'backwards' });
+      wipe.onfinish = () => prev.classList.remove('is-leaving');
+    }
     count.textContent = `${i + 1}/${slides.length}`;
   }));
 })();

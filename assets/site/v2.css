@@ -252,6 +252,7 @@ img, video { display: block; max-width: 100%; }
   transition: opacity 1s var(--ease), visibility 0s linear 1s;
 }
 .slide.is-active { visibility: visible; opacity: 1; z-index: 1; transition: opacity 1s var(--ease), visibility 0s; }
+.slide.is-leaving { visibility: visible; opacity: 1; z-index: 0; } /* stays under the incoming slide while the wipe runs (script) */
 .slide img, .slide video {
   position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
   transition: opacity .6s ease;
@@ -335,8 +336,10 @@ img, video { display: block; max-width: 100%; }
 
 .services__card { padding-top: calc(13 * var(--u)); align-self: start; }
 .services__card .media { aspect-ratio: 360 / 479; }
-.services__card .media img { opacity: 0; transition: opacity .6s ease, transform 1.4s var(--ease); }
-.services__card .media img.is-current { opacity: 1; }
+.services__card .media img { opacity: 0; }
+.services__card .media img.is-leaving { opacity: 1; z-index: 1; }
+.services__card .media img.is-current { opacity: 1; z-index: 2; }
+/* Services image change: vertical wipe, drawn by v2.js (Web Animations API), because the "no motion" rule below disables CSS transitions. */
 .services__caption {
   margin-top: 10px;
   font-size: var(--t-xs); line-height: var(--lh-xs); letter-spacing: var(--track-tight);
@@ -679,7 +682,7 @@ img, video { display: block; max-width: 100%; }
 
 /* ---------- no motion ----------
    The site is static: no reveals, no entrance or hover animation, no smooth scrolling.
-   (The listening shelf's drawer stays interactive; it is drawn by its own script.) */
+   (The listening shelf's drawer stays interactive; it is drawn by its own script. So is the Services image wipe.) */
 html { scroll-behavior: auto !important; }
 *, *::before, *::after { transition: none !important; animation: none !important; }
 .hero__video, .media img, .media video, .slide img, .slide video,

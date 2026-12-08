@@ -31,7 +31,7 @@ concurrency:
 env:
   PYTHONUTF8: "1"           # files are UTF-8 whatever the runner locale is
   LC_ALL: C.UTF-8
-  APPROVED_MANIFEST_DIGEST: 7aa9a36bfd3ec8bd7a62152b6f007d6d292552d196d3faa322eae3f3a459085a
+  APPROVED_MANIFEST_DIGEST: 87506007dedcb11d37ed6f46ac20e4f264e5f2372c3a9f9f0fc38daa6fcd8ec3
   APPROVED_ARTIFACT_FILES: "241"
 
 jobs:

@@ -168,7 +168,7 @@
     const caption = $('.showcase__caption', showcase);
     const title = $('#sc-title'), cat = $('#sc-cat'), idx = $('#sc-index');
     const n = slides.length;
-    let active = 0, timer = null, inView = false, hovering = false;
+    let active = 0, timer = null, inView = false, hovering = false, showcaseWipe = null;
 
     // Five slots: −2 … +2 around the active slide.
     const slots = [-2, -1, 0, 1, 2].map((d) => {
@@ -193,11 +193,20 @@
       if (next === active) return;
       const step = dir ?? (((next - active + n) % n) <= n / 2 ? 1 : -1);
       const prev = slides[active];
+      if (showcaseWipe) showcaseWipe.cancel();
+      slides.forEach((s) => s.classList.remove('is-leaving'));
       prev.classList.remove('is-active');
       const pv = $('video', prev); if (pv) stopVideo(pv);
       active = next;
       const cur = slides[active];
       cur.classList.add('is-active');
+      if (!reduceMotion && cur.animate) {
+        // Vertical wipe: the next project rises from the bottom going forward, drops from the top going back.
+        prev.classList.add('is-leaving');
+        const from = step > 0 ? 'inset(100% 0 0 0)' : 'inset(0 0 100% 0)';
+        showcaseWipe = cur.animate({ clipPath: [from, 'inset(0 0 0 0)'] }, { duration: 900, easing: 'cubic-bezier(.23, 1, .32, 1)', fill: 'backwards' });
+        showcaseWipe.onfinish = () => prev.classList.remove('is-leaving');
+      }
       const cv = $('video', cur); if (cv && inView) playVideo(cv);
 
       caption.classList.add('is-changing');
@@ -264,14 +273,25 @@
     const desc = $('#service-desc');
     const lead = $('#service-lead'), body = $('#service-body'), project = $('#service-project');
     buttons.forEach((b) => { const i = new Image(); i.src = b.dataset.img; }); // preload
-    let swapTimer;
+    let swapTimer, wipeAnim, prev = buttons[0];
     const activate = (btn) => {
       if (btn.classList.contains('is-active')) return;
       buttons.forEach((b) => b.classList.toggle('is-active', b === btn));
       const [cur, next] = imgA.classList.contains('is-current') ? [imgA, imgB] : [imgB, imgA];
+      const back = buttons.indexOf(btn) < buttons.indexOf(prev);
+      prev = btn;
+      if (wipeAnim) wipeAnim.cancel();
+      imgA.classList.remove('is-leaving'); imgB.classList.remove('is-leaving');
       next.src = btn.dataset.img;
       next.classList.add('is-current'); next.removeAttribute('aria-hidden');
       cur.classList.remove('is-current'); cur.setAttribute('aria-hidden', 'true');
+      if (!reduceMotion && next.animate) {
+        // Vertical wipe: the new image rises from the bottom going down the list, and drops from the top going back.
+        cur.classList.add('is-leaving');
+        const from = back ? 'inset(0 0 100% 0)' : 'inset(100% 0 0 0)';
+        wipeAnim = next.animate({ clipPath: [from, 'inset(0 0 0 0)'] }, { duration: 900, easing: 'cubic-bezier(.23, 1, .32, 1)', fill: 'backwards' });
+        wipeAnim.onfinish = () => cur.classList.remove('is-leaving');
+      }
       link.href = btn.dataset.href;
       link.setAttribute('aria-label', `${document.documentElement.lang === 'ro' ? 'Vezi' : 'View'} ${btn.dataset.project}`);
       if (project) project.textContent = btn.dataset.project;
